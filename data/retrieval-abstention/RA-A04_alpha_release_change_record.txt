@@ -1,0 +1,24 @@
+ALPHA RELEASE CHANGE RECORD
+Document ID: RA-A04
+Record status: approved history, not a live deployment feed
+
+ARCHIVED REVISION 3
+Revision 3 applied from 2026-11-01 through 2026-11-30. It assigned 8 percent of eligible traffic to the initial canary and required a 12-minute observation period.
+This entry is retained so that reviewers can interpret November releases correctly. It is not the default rule for December. Searches may retrieve this entry because it uses the same terms as the current policy.
+
+REVISION 4 TRANSITION
+On 2026-12-01 revision 4 took effect. The revision 3 canary settings are superseded for releases on or after that date.
+The transition did not retroactively change recorded traffic assignments. A historical question about a release on 2026-11-20 still refers to revision 3. A question that omits a date and says current refers to revision 4 within this frozen corpus.
+
+DEPLOYMENT REL-88 / 2026-12-02
+Release captain approval: recorded. Selected restore point: RP-17. Restore-point verification: failed because the digest check did not match.
+The deployment coordinator retained the approval record for audit. The approval is not evidence that restoration was safe. The restore-point verification failure is a separate field and must be evaluated against the current rollback requirements.
+
+OBSERVATION SAMPLE REL-89
+Canary error rate was 1.4 percent in each of three consecutive two-minute windows.
+The sample has the measurements needed to apply the error-rate pause rule. It does not contain a later controller action or a completion timestamp. A conclusion about what the rule requires is different from a claim about what the controller actually did.
+
+RECORD LIMITS
+This file has no production deployment event after 2026-12-02. It contains no completion time for REL-88, no signed live controller status, and no traffic forecast for January 2027. Historical and policy records cannot establish a present-tense operational state without a newer source.
+
+Related link terminology appears in the policy: diagnostic bundle and customer export. A request for the expiry of just the download link does not identify which of these two artifact types the user means.

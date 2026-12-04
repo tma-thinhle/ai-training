@@ -1,0 +1,35 @@
+{
+  "dataset": "long-documents",
+  "strategies": [
+    "paragraph",
+    "library",
+    "llm"
+  ],
+  "max_cosine_distance": 0.6792535352285882,
+  "reference_time_utc": "2026-12-03T10:29:32.762858+00:00",
+  "cutoff_origin": "Frozen calibration-F1 selection from reports/retrieval-abstention/2026-12-03_081701_UTC/results.json; not tuned on this run.",
+  "max_tokens": 500,
+  "overlap_tokens": 75,
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "top_k": 5,
+  "metric": "cosine_distance",
+  "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+  "corpus_fingerprint": "2012f4e5069f5b4c3b07f57093f083c7c9fb52281a1057549187270f971a4152",
+  "questions_fingerprint": "1358f6cb758bdb34213d8544cddf9984ad9ca92da3ed31b38af2d48673781c06",
+  "implementation_sha256": {
+    "experiment.py": "76a654dfa4ab51037720e33269ce36bf2d2703950a55e38e0c08d61a18a1106c",
+    "run.py": "9cd4cbe869e9328580eb6f119114a90ffeb42a9f224f2d01c59afefcda1da048",
+    "rag.py": "542fe0490bcfe305ca8ac33abf7b4cdff1eff343905c76c147589683ebb944a4",
+    "evaluate.py": "ba84820eb2696e67bb2e464f29ad38f886f3334572ece462132acc3c37018290",
+    "documents.py": "92be81fc56757a5070bc233542e95b2869de307c33cb9ec92e35750e3cba81c0",
+    "search.py": "efc63e62b71ddc48318399ab504323bcdc0c3eb995f31c7fef3384a35fede74b",
+    "chunking/library.py": "76a48d6b0864de9f102e099a3b3662470ee0defc266f97ffb1ebf80cb52e6b4e",
+    "chunking/llm.py": "d290a596e7e2075f53255599b1785e41e0a3695cc2135b93b1deaa0298270bf6",
+    "chunking/compare.py": "b6b560a8df87e3a35f7ff8383446e08f432a033900fcea9e3fb0ef8c234c51a2"
+  },
+  "chunk_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\chunk_embeddings",
+  "query_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\query_embeddings",
+  "finished_at": "2026-12-03T10:34:23.650172+00:00",
+  "active_index": "Last strategy whose ingestion committed; see ingestion.json files."
+}

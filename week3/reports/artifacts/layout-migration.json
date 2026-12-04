@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-04",
+  "all_original_files_preserved_byte_for_byte": true,
+  "original_files": 95,
+  "moves": [
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/analysis.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/analysis.json",
+      "sha256": "1cf43f258a750817e26197554bc8cf4b8d9df50f7a9a493551615965c28bf605"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/comparison.csv",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/comparison.csv",
+      "sha256": "b142ac39cb1ed1facf17e5723c1b3b12b4105c4337afdd0ea5e8ddc6f6e1b9c5"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/comparison.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/comparison.json",
+      "sha256": "7879da12287a874a13a947077246909861424db56717f2e74ca051bca2afb413"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/corpus-manifest.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/corpus-manifest.json",
+      "sha256": "3a951bbbb9087685b7c8119414bfb811fcf44306d87c47ebb4eb2c27ac3e9bf3"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/final-index.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/final-index.json",
+      "sha256": "66176cd558e0ecf185494281924ef33f9355ee211a77c3b0d143776914d1ef5c"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/questions.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/questions.json",
+      "sha256": "97adced02e7e44461c42bf4966634a423a6081c6691ae2995431b3f6a3aff7ff"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/README.md",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/original-README.txt",
+      "sha256": "a3b2cbe0055e8bb33d1c9770bbe273e54b46c40d635f6c7ccb30ddf52b3e621e"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_045715_UTC/run.json",
+      "new": "week3/reports/long-documents/2026-12-03_045715_UTC/artifacts/run.json",
+      "sha256": "012a2317954fd194a8a4af9091484576cc1b39bacf5735a1d0a7d23a017eecbf"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/audit.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/audit.json",
+      "sha256": "c75893f630f38430303a07ac353fc640190eca37bb5a4df48d173ac4ac122367"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/comparison.csv",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/comparison.csv",
+      "sha256": "87cf247f43f2e4ccce95af73171ec509227f403c2dfa63a877c083a601e3a99f"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/comparison.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/comparison.json",
+      "sha256": "8414c35089fc452eab619a7a1a6b708ccde6efc38092c7260459f25d2642d61e"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/corpus-manifest.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/corpus-manifest.json",
+      "sha256": "3a951bbbb9087685b7c8119414bfb811fcf44306d87c47ebb4eb2c27ac3e9bf3"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/final-index.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/final-index.json",
+      "sha256": "738b3f284f315653c4f8bfb13576b0d5b71c124e25c918e33c25a209d031d889"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/questions.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/questions.json",
+      "sha256": "7d4ecba92b25f43ed815c3bc06ce6fd38d6bcbf25aad2dfa5edcf82b03bad8f5"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/README.md",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/original-README.txt",
+      "sha256": "2f675f09fbc2ca7626cfdf5b20f2051e15d20438c5fdb5df1ea299e67740232d"
+    },
+    {
+      "old": "week3/reports/long-documents/2026-12-03_102932_UTC/run.json",
+      "new": "week3/reports/long-documents/2026-12-03_102932_UTC/artifacts/run.json",
+      "sha256": "cf9443b9c931634e421f67043bdbfde3f206ff5d2c7e9afb7acc98d595327e1e"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/analysis.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/analysis.json",
+      "sha256": "4ec4828e40c9829b3857469a425ca0d65d71c16aa4f2bf70f89074de19962deb"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/audit.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/audit.json",
+      "sha256": "60f9dae5ccdcf76e9b7c992901ad5afea1bb407aff3d05fb1b1a4a61967a4f69"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/case-comparison.csv",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/case-comparison.csv",
+      "sha256": "05372a7197078ce267401651528c2d7aa666a7343e17db33a6f50df4d7e97d6b"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/comparison.csv",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/comparison.csv",
+      "sha256": "126154d90871801459393dafef7b43696f4a8602f1ae4c08ad6ff6441f3fb4a5"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/comparison.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/comparison.json",
+      "sha256": "54cef3d2a074090b5b3668d11e88ddc07794a29aefe0f44b123e4044b2716c06"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/corpus-manifest.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/corpus-manifest.json",
+      "sha256": "3a951bbbb9087685b7c8119414bfb811fcf44306d87c47ebb4eb2c27ac3e9bf3"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/question-fixture.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/question-fixture.json",
+      "sha256": "1fa9f5eddbcc83f70b83bef50bab81482d14feb95a13a3aa430fdea8cf9e902e"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/questions.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/questions.json",
+      "sha256": "0b453bfda400dbc4fc9230e260cee38def5bc3541dd7c7318ed1fae8f3258a9c"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/README.md",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/original-README.txt",
+      "sha256": "5940ea58560581f1936726590dc4e4a09910df26dfebf0e1a9cf1ed2384582cf"
+    },
+    {
+      "old": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/run.json",
+      "new": "week3/reports/long-documents-challenging-questions/2026-12-03_120428_UTC/artifacts/run.json",
+      "sha256": "79099e34d403839c911b331f1b5d099869a8bb9c89e91ecf64975606b4a67c37"
+    },
+    {
+      "old": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/benchmark.json",
+      "new": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/artifacts/benchmark.json",
+      "sha256": "fb58ebfc914885372784602ddc47cd69fcdfa09de7741e0b027820ffee07e8bc"
+    },
+    {
+      "old": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/query-after.sql",
+      "new": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/artifacts/query-after.sql",
+      "sha256": "777245f701eb00c7611eff150d49ee51501c2d40ed935e7bbc99f5370f21c525"
+    },
+    {
+      "old": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/query-before.sql",
+      "new": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/artifacts/query-before.sql",
+      "sha256": "b254c1d9f028fa2c3276be5a765be81aa9616e0dc4a99eb18ef05447f6d02ad1"
+    },
+    {
+      "old": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/README.md",
+      "new": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/artifacts/original-README.txt",
+      "sha256": "0b886d5b67e4776d231ff7fafe3a49c3aa4f0025056532027b6426f48f7a9025"
+    },
+    {
+      "old": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/summary.csv",
+      "new": "week3/reports/index-benchmarks/long-documents-project-btree-hnsw/2026-12-03_113259_UTC/artifacts/summary.csv",
+      "sha256": "7bf47dbe72d3aa5b28efba0fee6ca3c9b19b7e9e2864dcfcd6e77605ea18602e"
+    },
+    {
+      "old": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/chunks.json",
+      "new": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/artifacts/chunks.json",
+      "sha256": "5ae6a354ab9c740dcc2324e810a032ebd779bfdd83c40a4a0eabb5e2b6d76f99"
+    },
+    {
+      "old": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/ingestion.json",
+      "new": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/artifacts/ingestion.json",
+      "sha256": "dec7aaa19c5a2da14e3107c9a963ed6066e9fd25f25abfbdac002f913447db16"
+    },
+    {
+      "old": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/results.json",
+      "new": "week3/reports/retrieval-abstention/2026-12-03_081701_UTC/artifacts/results.json",
+      "sha256": "c6d1b756cc398c076a874f99317c0692b9b6b97a645b079449bb499cac7fba88"
+    },
+    {
+      "old": "week3/reports/chunking/20261203T015847398256Z/library.json",
+      "new": "week3/reports/chunking/20261203T015847398256Z/artifacts/library.json",
+      "sha256": "b47dc4e098f37a64a7a28c738f04cc05821e36cd546053811f599d6760bb45b5"
+    },
+    {
+      "old": "week3/reports/chunking/20261203T015847398256Z/paragraph.json",
+      "new": "week3/reports/chunking/20261203T015847398256Z/artifacts/paragraph.json",
+      "sha256": "8b078c2c4a3c8f0c44cab917c7901b94c0c7c7771a7ceea0ba255111dd6e108c"
+    },
+    {
+      "old": "week3/reports/chunking/20261203T015847398256Z/summary.csv",
+      "new": "week3/reports/chunking/20261203T015847398256Z/artifacts/summary.csv",
+      "sha256": "cd48a944ce2f1f99f247b486bbdb45d9d11219e0cc2778b602a96eed77e3ac31"
+    },
+    {
+      "old": "week3/reports/dataset-review/retrieval-abstention-v1.json",
+      "new": "week3/reports/dataset-review/retrieval-abstention-v1/artifacts/retrieval-abstention-v1.json",
+      "sha256": "32cb31b5a9a2481fc1999eb3f78e00d5c7950efe5086e62803c1313ac56e9b33"
+    },
+    {
+      "old": "week3/reports/ingestion-20261203T023954002265Z.json",
+      "new": "week3/reports/short-documents/2026-12-03_023954_UTC/artifacts/ingestion-20261203T023954002265Z.json",
+      "sha256": "71720e85ea190573291166f4a9f4bf4d5bb1138fdb4eb13306b592f577aff727"
+    },
+    {
+      "old": "week3/reports/retrieval-20261203T030513616737Z.json",
+      "new": "week3/reports/short-documents/2026-12-03_030513_UTC/artifacts/retrieval-20261203T030513616737Z.json",
+      "sha256": "7f293487cbbbc1b3fea44ade7b751148e57c9d120c6ed118045f281ab135cea1"
+    },
+    {
+      "old": "week3/reports/retrieval-20261203T030513616737Z.csv",
+      "new": "week3/reports/short-documents/2026-12-03_030513_UTC/artifacts/retrieval-20261203T030513616737Z.csv",
+      "sha256": "c0aa48c085cb97b2cb17923d6316fc295a8bcbfd81c46e8d6262a06ce25e8e42"
+    }
+  ]
+}

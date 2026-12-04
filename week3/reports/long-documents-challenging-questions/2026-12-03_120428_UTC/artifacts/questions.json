@@ -1,0 +1,1991 @@
+[
+  {
+    "query_id": "LONG-HARD-01",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A01",
+    "question": "The incident dashboard is green, but its coordination signal is 21 seconds old. Can an elevated Alpha operator still change data, and what can remain accessible?",
+    "expected_answer": "No exceptional writes: the session becomes read-only after more than 20 seconds without its incident heartbeat. Infrastructure health is a different signal; investigation records can remain readable.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "quote": "Alpha places an elevated session into read-only mode when its incident heartbeat is more than 20 seconds old."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "This rule concerns the incident coordination heartbeat, not the ordinary gateway health probe."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "The session can still show investigation records while the coordination failure is resolved."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 7148,
+        "end_char": 7257,
+        "text": "Alpha places an elevated session into read-only mode when its incident heartbeat is more than 20 seconds old.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 7258,
+        "end_char": 7352,
+        "text": "This rule concerns the incident coordination heartbeat, not the ordinary gateway health probe.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 7465,
+        "end_char": 7557,
+        "text": "The session can still show investigation records while the coordination failure is resolved.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-02",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A01",
+    "question": "Two browser tabs renew Alpha access out of order. A newer renewal has finished when the older response arrives. Which credential should survive, how long is an ordinary lease, and does renewal automatically broaden project access?",
+    "expected_answer": "Keep only the replacement from the newer successful renewal and ignore the obsolete response. A normal lease is 12 minutes; operator and approved project scope stay the same unless the directory changes.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "quote": "A normal Alpha access lease lasts 12 minutes; refreshing it issues a new lease and invalidates the previous refresh handle."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "The replacement keeps the same operator and approved project scope unless the directory has changed."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "The client must retain only the replacement handle after the refresh succeeds. A response that reaches the browser after a newer refresh has already completed is treated as an obsolete response, not as a reason to restore an older handle."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 2686,
+        "end_char": 2809,
+        "text": "A normal Alpha access lease lasts 12 minutes; refreshing it issues a new lease and invalidates the previous refresh handle.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 2810,
+        "end_char": 2910,
+        "text": "The replacement keeps the same operator and approved project scope unless the directory has changed.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 2911,
+        "end_char": 3149,
+        "text": "The client must retain only the replacement handle after the refresh succeeds. A response that reaches the browser after a newer refresh has already completed is treated as an obsolete response, not as a reason to restore an older handle.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-03",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A01",
+    "question": "Support verified a returning Alpha operator and sent recovery email. They show an old project screenshot. Is access restored, and what evidence is still required before closing recovery?",
+    "expected_answer": "Identity verification and email are insufficient. Evaluate membership from the current directory, not a historical screenshot. Completion needs acknowledgement of the replacement binding and a recorded directory decision.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "quote": "Passing the identity check allows the case to continue; it does not restore every project the operator held in the past. The membership decision uses the current directory snapshot."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "The workflow ends only after the replacement binding is acknowledged and the directory decision is recorded."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 4754,
+        "end_char": 4935,
+        "text": "Passing the identity check allows the case to continue; it does not restore every project the operator held in the past. The membership decision uses the current directory snapshot.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 5394,
+        "end_char": 5502,
+        "text": "The workflow ends only after the replacement binding is acknowledged and the directory decision is recorded.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-04",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A01",
+    "question": "An Alpha incident responder wants temporary elevation and later wants to close a deployment rollback when the controller turns green. Who must approve the temporary grant, when does it expire, and what actually permits rollback closure?",
+    "expected_answer": "Both the incident commander and identity duty officer approve a 45-minute emergency grant. Rollback closure separately requires the prior digest on every targeted worker and a passing read-only reconciliation sample; a green controller alone is insufficient.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "quote": "Emergency elevation expires after 45 minutes and requires approval from both the incident commander and the identity duty officer."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 5643,
+        "end_char": 5773,
+        "text": "Emergency elevation expires after 45 minutes and requires approval from both the incident commander and the identity duty officer.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 8639,
+        "end_char": 8779,
+        "text": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A01",
+      "LONG-A04"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-05",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A02",
+    "question": "An Alpha producer resends an accepted identifier with a changed body. Later the deduplication entry is gone. Can we overwrite the old event or conclude it never arrived? Where should reconstruction start?",
+    "expected_answer": "Changed content under an accepted identifier is a review conflict, not replacement. Keys last 96 hours after first acceptance; their absence is not proof of non-acceptance. Use the immutable journal and projection state to reconstruct history.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "quote": "The accepted event's payload digest is stored with the key so that a repeated identifier with a different body becomes a conflict for review instead of silently replacing the earlier accepted change."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "Alpha retains event deduplication keys for 96 hours after the first accepted delivery."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "The key store is a delivery safeguard, not a historical event archive. Once a key is no longer retained, reconstruction relies on the immutable event journal and projection state. Operations teams should not conclude that a missing current key proves an event was never accepted."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 1504,
+        "end_char": 1703,
+        "text": "The accepted event's payload digest is stored with the key so that a repeated identifier with a different body becomes a conflict for review instead of silently replacing the earlier accepted change.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 1237,
+        "end_char": 1323,
+        "text": "Alpha retains event deduplication keys for 96 hours after the first accepted delivery.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 2257,
+        "end_char": 2536,
+        "text": "The key store is a delivery safeguard, not a historical event archive. Once a key is no longer retained, reconstruction relies on the immutable event journal and projection state. Operations teams should not conclude that a missing current key proves an event was never accepted.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-06",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A02",
+    "question": "Alpha replay has shown a 19-minute oldest-event delay for four observations in a row. The next bundle has 300 events and the previous bundle was merely uploaded. What must the operator change before continuing?",
+    "expected_answer": "Pause replay and investigate the consumer and dependency lane. Preserve the remaining manifest and checkpoint. Split into batches of at most 250 events and require the preceding batch to have a recorded outcome before proceeding; upload alone is insufficient.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "quote": "Alpha pauses replay after four consecutive monitoring intervals show an oldest-event lag greater than 18 minutes."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "A pause preserves the remaining manifest and the last completed acceptance reference."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "An Alpha replay submission contains at most 250 events per batch."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "Work proceeds only after the preceding batch has a recorded outcome."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 6359,
+        "end_char": 6472,
+        "text": "Alpha pauses replay after four consecutive monitoring intervals show an oldest-event lag greater than 18 minutes.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 6473,
+        "end_char": 6558,
+        "text": "A pause preserves the remaining manifest and the last completed acceptance reference.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 4825,
+        "end_char": 4890,
+        "text": "An Alpha replay submission contains at most 250 events per batch.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 6134,
+        "end_char": 6202,
+        "text": "Work proceeds only after the preceding batch has a recorded outcome.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-07",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A02",
+    "question": "After Alpha replay, the source and projection contain equal numbers of entities. May we declare them equivalent and choose an easy sample afterward? What check is actually required?",
+    "expected_answer": "Equal totals do not establish content correctness. Compare entity identities and state digests from the approved range against projection acknowledgements, with the sample chosen independently of the outcome.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "quote": "Counts alone do not establish content correctness. Two projections may contain the same number of entities while disagreeing about which versions are current. The reconciliation sample includes entity identifiers and state digests from the approved journal range. Operators check those values against the projection's acknowledgement records before closing the case."
+      },
+      {
+        "doc_id": "LONG-A02",
+        "quote": "The sample is selected independently of the eventual outcome; it is not adjusted afterward to contain only entities that happened to reconcile cleanly."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 7881,
+        "end_char": 8247,
+        "text": "Counts alone do not establish content correctness. Two projections may contain the same number of entities while disagreeing about which versions are current. The reconciliation sample includes entity identifiers and state digests from the approved journal range. Operators check those values against the projection's acknowledgement records before closing the case.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 8248,
+        "end_char": 8399,
+        "text": "The sample is selected independently of the eventual outcome; it is not adjusted afterward to contain only entities that happened to reconcile cleanly.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-08",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A02",
+    "question": "An Alpha review treats a received replay bundle and an accepted rollback command as completed recoveries. What separate downstream confirmation is missing in each workflow?",
+    "expected_answer": "Replay transport acceptance is separate from projection acknowledgement; events can still wait on dependencies. Rollback command acceptance is separate from observing the prior digest on every worker and a passing read-only reconciliation sample.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "quote": "The worker reports transport acceptance separately from projection acknowledgement. A batch can be received while individual events still wait for dependency checks."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 5838,
+        "end_char": 6003,
+        "text": "The worker reports transport acceptance separately from projection acknowledgement. A batch can be received while individual events still wait for dependency checks.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 8639,
+        "end_char": 8779,
+        "text": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A02",
+      "LONG-A04"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-09",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A03",
+    "question": "An Alpha export is 19 hours past publication and under investigation hold. Support resends its notice. Does either action make the old link usable, and can the deletion worker remove it after an earlier planner marked it eligible?",
+    "expected_answer": "No: the link expires 18 hours after publication and notification retries do not restart it. A hold blocks removal without extending download access. The worker rechecks expired grace and absence of an active hold against current records immediately before removal.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "quote": "An Alpha export download link expires 18 hours after artifact publication."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "Retrying a notification does not publish another artifact or restart the access window."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "It prevents the scheduled removal from proceeding while the case remains active, but it does not extend download access."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "The deletion worker may remove an artifact only when its grace period has ended and no active investigation hold exists. It checks both conditions against current records immediately before removal."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 4643,
+        "end_char": 4717,
+        "text": "An Alpha export download link expires 18 hours after artifact publication.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 4909,
+        "end_char": 4996,
+        "text": "Retrying a notification does not publish another artifact or restart the access window.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 7088,
+        "end_char": 7208,
+        "text": "It prevents the scheduled removal from proceeding while the case remains active, but it does not extend download access.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 7483,
+        "end_char": 7681,
+        "text": "The deletion worker may remove an artifact only when its grace period has ended and no active investigation hold exists. It checks both conditions against current records immediately before removal.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-10",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A03",
+    "question": "Three Alpha jobs failed respectively while building a file, sending its notice, and removing it. Should every retry rebuild the export? Give the correct starting point for each failure.",
+    "expected_answer": "Build recovery starts from the approved revision and filters; notification recovery starts from the existing publication; deletion recovery starts from the reviewed removal instruction. Restarting the entire lifecycle can duplicate artifacts and confuse receipts.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "quote": "Recovery of a failed build starts from the approved source revision and filters. Recovery of a failed notification starts from the existing artifact publication. Recovery of a failed deletion starts from the reviewed removal instruction."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "Repeating the entire lifecycle for every failure can create duplicate artifacts and confusing receipts."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 9436,
+        "end_char": 9673,
+        "text": "Recovery of a failed build starts from the approved source revision and filters. Recovery of a failed notification starts from the existing artifact publication. Recovery of a failed deletion starts from the reviewed removal instruction.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 9724,
+        "end_char": 9827,
+        "text": "Repeating the entire lifecycle for every failure can create duplicate artifacts and confusing receipts.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-11",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A03",
+    "question": "An Alpha export matches its file digest and row-group counts, but nobody checked the requested selection. What did these checks establish, and where must approval of the selected data come from?",
+    "expected_answer": "Digest and counts check integrity and missing or extra groups; they do not approve the filters. Scope correctness comes from the approved request and selection logic, so review both request and artifact identity.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "quote": "A digest comparison detects a changed file, while a count comparison can detect a missing or extra row group. Neither check establishes that the requested filters were appropriate."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "Scope correctness comes from the approved request and its selection logic."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 3239,
+        "end_char": 3419,
+        "text": "A digest comparison detects a changed file, while a count comparison can detect a missing or extra row group. Neither check establishes that the requested filters were appropriate.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 3420,
+        "end_char": 3494,
+        "text": "Scope correctness comes from the approved request and its selection logic.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-12",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A03",
+    "question": "An Alpha operator confuses three clocks: ordinary sign-in renewal, exported-file access, and exported-file deletion. State the duration and starting event for each, including what happens if receipt has not been confirmed.",
+    "expected_answer": "A normal access lease is 12 minutes and refreshing issues a new lease. Export download access lasts 18 hours from publication. Deletion grace is seven days from confirmed recipient receipt; without it, the export stays in the undelivered workflow.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "quote": "A normal Alpha access lease lasts 12 minutes; refreshing it issues a new lease and invalidates the previous refresh handle."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "An Alpha export download link expires 18 hours after artifact publication."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "Alpha's deletion grace period is seven days after a confirmed recipient receipt."
+      },
+      {
+        "doc_id": "LONG-A03",
+        "quote": "An export with no confirmed receipt remains in the undelivered workflow instead of acquiring an invented delivery time."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 2686,
+        "end_char": 2809,
+        "text": "A normal Alpha access lease lasts 12 minutes; refreshing it issues a new lease and invalidates the previous refresh handle.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 4643,
+        "end_char": 4717,
+        "text": "An Alpha export download link expires 18 hours after artifact publication.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 6565,
+        "end_char": 6645,
+        "text": "Alpha's deletion grace period is seven days after a confirmed recipient receipt.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 6717,
+        "end_char": 6836,
+        "text": "An export with no confirmed receipt remains in the undelivered workflow instead of acquiring an invented delivery time.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A01",
+      "LONG-A03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-13",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A04",
+    "question": "Alpha canary HTTP errors rise, mostly from intentionally forbidden requests. Its invalid business-result rate is 2.1 percentage points above the comparison group for one five-minute interval. Has the documented rollback trigger fired?",
+    "expected_answer": "Not yet on the stated evidence: the excess must exceed two percentage points for two consecutive five-minute windows. Use classified business results, keeping expected permission denials separate from that calculation.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Alpha triggers rollback when the candidate's invalid-result rate exceeds the comparison group by two percentage points in two consecutive five-minute windows."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "The calculation uses classified business results rather than every HTTP error. Expected permission denials remain in their own category."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 6664,
+        "end_char": 6822,
+        "text": "Alpha triggers rollback when the candidate's invalid-result rate exceeds the comparison group by two percentage points in two consecutive five-minute windows.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 6823,
+        "end_char": 6959,
+        "text": "The calculation uses classified business results rather than every HTTP error. Expected permission denials remain in their own category.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A04"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-14",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A04",
+    "question": "A rollback command was accepted and one Alpha process restarted. The proposed completion report omits unreachable workers and keeps the new configuration with the old binary. Is this an approved rollback completion?",
+    "expected_answer": "No. Keep pending and failed targets in the total, restore the reviewed artifact/configuration pair, and confirm the prior digest on every targeted worker plus a passing read-only reconciliation sample.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "quote": "The controller retains pending and failed targets in the total."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Rolling executable code back while preserving an incompatible new configuration would not restore the previous state. The controller checks the artifact pair selected in the rollback record and rejects an unreviewed combination."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 7875,
+        "end_char": 7938,
+        "text": "The controller retains pending and failed targets in the total.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 8225,
+        "end_char": 8453,
+        "text": "Rolling executable code back while preserving an incompatible new configuration would not restore the previous state. The controller checks the artifact pair selected in the rollback record and rejects an unreviewed combination.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 8639,
+        "end_char": 8779,
+        "text": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A04"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-15",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A04",
+    "question": "The latest Alpha branch has green tests, but those tests used another configuration. The rollback reader cannot load a new field. Which identities and compatibility behavior must the release gate actually verify?",
+    "expected_answer": "Match the build digest and selected configuration revision, not a moving branch label. The rollback reader must understand data possible after partial rollout; success from another build/configuration does not establish readiness.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "quote": "A candidate is identified by its build digest and the configuration revision selected for the exercise. A branch name alone is not sufficient because its contents can change after a review."
+      },
+      {
+        "doc_id": "LONG-A04",
+        "quote": "Compatibility evidence covers the current state reader and the rollback reader. The exercise uses a reversible data change, and the rollback reader must understand the data that could exist after partial rollout."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 722,
+        "end_char": 911,
+        "text": "A candidate is identified by its build digest and the configuration revision selected for the exercise. A branch name alone is not sufficient because its contents can change after a review.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 3173,
+        "end_char": 3385,
+        "text": "Compatibility evidence covers the current state reader and the rollback reader. The exercise uses a reversible data change, and the rollback reader must understand the data that could exist after partial rollout.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A04"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-16",
+    "project_id": "ALPHA",
+    "primary_doc_id": "LONG-A04",
+    "question": "An Alpha negative-access test times out during release preflight. After identity-service recovery, one allowed read succeeds. Can either observation certify the access boundary and recovery by itself?",
+    "expected_answer": "No. A timeout is operational failure, not explicit denial. Recovery needs both an authorized read and a deliberately denied cross-project probe.",
+    "evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "quote": "A request that times out does not demonstrate a successful denial. Reviewers distinguish explicit rejection from unavailable infrastructure so that a broken dependency cannot accidentally satisfy a negative test."
+      },
+      {
+        "doc_id": "LONG-A01",
+        "quote": "A recovery run that merely stops timing out still needs an authorized read to establish basic service behavior. It also needs a denied cross-project request to exercise the expected boundary."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 2895,
+        "end_char": 3107,
+        "text": "A request that times out does not demonstrate a successful denial. Reviewers distinguish explicit rejection from unavailable infrastructure so that a broken dependency cannot accidentally satisfy a negative test.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 8459,
+        "end_char": 8650,
+        "text": "A recovery run that merely stops timing out still needs an authorized read to establish basic service behavior. It also needs a denied cross-project request to exercise the expected boundary.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-A04",
+      "LONG-A01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-17",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B01",
+    "question": "A Beta parcel was scanned at the destination at 09:00, its seal image arrived at 09:05, and the receiver acknowledged at 09:12. Which evidence makes acceptance possible, who must act, and when does custody time begin?",
+    "expected_answer": "Acceptance requires the receiving-station scan and recorded seal photograph; the receiver acknowledges under their own active station session. Custody begins at 09:12, not at the earlier scan.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "quote": "A Beta custody handover requires both a receiving-station parcel scan and a recorded seal photograph."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "The receiving operator must acknowledge custody under their own active station session."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "Beta starts the receiving team's custody clock at the receiver's acceptance timestamp."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 6509,
+        "end_char": 6610,
+        "text": "A Beta custody handover requires both a receiving-station parcel scan and a recorded seal photograph.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 6958,
+        "end_char": 7045,
+        "text": "The receiving operator must acknowledge custody under their own active station session.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 7414,
+        "end_char": 7500,
+        "text": "Beta starts the receiving team's custody clock at the receiver's acceptance timestamp.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-18",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B01",
+    "question": "A Beta scanner reconnects with three weeks of retained envelopes. Should all history become new parcel movements? Distinguish which sequences to submit and how to handle the same sequence with different contents.",
+    "expected_answer": "Acknowledged envelopes are retained for 21 days separately from pending scans. Handshake to identify missing sequences and submit only missing envelopes under existing identities. A repeated sequence with changed contents is a conflict for review.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "quote": "Beta retains acknowledged offline scan envelopes for 21 days on the device. Retention concerns the envelope history needed for reconciliation; it is separate from the queue of scans still waiting to upload."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "The service identifies which sequences it has accepted and which sequences it still needs. The device submits missing envelopes under their existing identities instead of replaying the entire retained history as new work."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "A repeated sequence with different contents becomes a review conflict."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 2635,
+        "end_char": 2841,
+        "text": "Beta retains acknowledged offline scan envelopes for 21 days on the device. Retention concerns the envelope history needed for reconciliation; it is separate from the queue of scans still waiting to upload.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 4623,
+        "end_char": 4844,
+        "text": "The service identifies which sequences it has accepted and which sequences it still needs. The device submits missing envelopes under their existing identities instead of replaying the entire retained history as new work.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 3376,
+        "end_char": 3446,
+        "text": "A repeated sequence with different contents becomes a review conflict.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-19",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B01",
+    "question": "A Beta scanner is online and its queue looks empty, but a parcel is awaiting an earlier observation. May support clear the issue by editing the receiving custody screen? What records distinguish delivery from movement completeness?",
+    "expected_answer": "No direct custody edit: missing predecessors stay visible in the dependency lane. Network connectivity is not warehouse acceptance; inspect per-envelope acknowledgement references and keep dependency and custody states separate.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "quote": "A successful connection to the network is not the same as acceptance by the warehouse service. Operators inspect the per-envelope acknowledgement reference before clearing a queue."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "An event waiting on a missing predecessor remains visible in a dependency lane. Operators can inspect its reason without editing the receiving station's custody view directly."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 4177,
+        "end_char": 4357,
+        "text": "A successful connection to the network is not the same as acceptance by the warehouse service. Operators inspect the per-envelope acknowledgement reference before clearing a queue.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 5155,
+        "end_char": 5330,
+        "text": "An event waiting on a missing predecessor remains visible in a dependency lane. Operators can inspect its reason without editing the receiving station's custody view directly.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-20",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B01",
+    "question": "For Beta, a receiving parcel scan is visible and a customer has received an address-approval notice. Do these observations prove custody acceptance and a changed active destination? Name the missing gates for each.",
+    "expected_answer": "No. Custody needs scan plus recorded seal photograph and receiver acknowledgement. A destination update needs a carrier acceptance reference linked to the specific normalized proposal; a delivered approval notice cannot replace it.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "quote": "A Beta custody handover requires both a receiving-station parcel scan and a recorded seal photograph."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "The receiving operator must acknowledge custody under their own active station session."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "The approved change must carry a carrier acceptance reference before the parcel's active destination is updated. This reference belongs to the specific normalized proposal."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "A delivered approval notice cannot substitute for a missing carrier acceptance reference."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 6509,
+        "end_char": 6610,
+        "text": "A Beta custody handover requires both a receiving-station parcel scan and a recorded seal photograph.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 6958,
+        "end_char": 7045,
+        "text": "The receiving operator must acknowledge custody under their own active station session.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 7976,
+        "end_char": 8148,
+        "text": "The approved change must carry a carrier acceptance reference before the parcel's active destination is updated. This reference belongs to the specific normalized proposal.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 9646,
+        "end_char": 9735,
+        "text": "A delivered approval notice cannot substitute for a missing carrier acceptance reference.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B01",
+      "LONG-B03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-21",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B02",
+    "question": "A Beta supplier changes an item from one package unit to another without a reviewed conversion. Upload and parsing succeeded. Can we publish it, and what later observations are needed after correction?",
+    "expected_answer": "Quarantine it outside the published catalog for the unmapped normalized unit change. Correction review and an approved mapping remain necessary; then two consecutive validated snapshots with distinct source identities must agree on the normalized unit.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "quote": "A Beta item enters unit-change quarantine when its normalized package unit changes without a matching conversion mapping."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "Quarantined rows remain outside the published catalog while retaining their source and validation evidence."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "Beta promotes a corrected catalog item only after two consecutive validated supplier snapshots agree on its normalized unit. The snapshots must carry distinct source identities; replaying the same file is not another independent observation."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "This rule applies after the correction's review and does not eliminate the need for an approved conversion mapping."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 3174,
+        "end_char": 3295,
+        "text": "A Beta item enters unit-change quarantine when its normalized package unit changes without a matching conversion mapping.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 4640,
+        "end_char": 4747,
+        "text": "Quarantined rows remain outside the published catalog while retaining their source and validation evidence.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 6528,
+        "end_char": 6769,
+        "text": "Beta promotes a corrected catalog item only after two consecutive validated supplier snapshots agree on its normalized unit. The snapshots must carry distinct source identities; replaying the same file is not another independent observation.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 6770,
+        "end_char": 6885,
+        "text": "This rule applies after the correction's review and does not eliminate the need for an approved conversion mapping.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-22",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B02",
+    "question": "A corrected Beta feed is uploaded three times under the same filename and identical digest. Does that satisfy the two-observation publication gate? What if the same filename later contains changed bytes?",
+    "expected_answer": "No: repeated identical content is not independent evidence; the gate needs two consecutive validated snapshots with distinct source identities and agreeing normalized units. Changed content under a reused filename creates another import identity.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "quote": "Beta promotes a corrected catalog item only after two consecutive validated supplier snapshots agree on its normalized unit. The snapshots must carry distinct source identities; replaying the same file is not another independent observation."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "Reusing a file name with different contents produces another import identity."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 6528,
+        "end_char": 6769,
+        "text": "Beta promotes a corrected catalog item only after two consecutive validated supplier snapshots agree on its normalized unit. The snapshots must carry distinct source identities; replaying the same file is not another independent observation.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 874,
+        "end_char": 951,
+        "text": "Reusing a file name with different contents produces another import identity.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-23",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B02",
+    "question": "A Beta catalog builder finished, but consumers still show the older revision. Is that automatically a failed build? What separates readiness from availability, including after a rollback command is acknowledged?",
+    "expected_answer": "Not automatically. Consumers retain the previous revision until an independently recorded active-revision switch. Rollback acknowledgement proves the switch was accepted, not that all readers refreshed; confirm which readers observed the restored revision.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "quote": "Consumers keep using the previous revision until the new one is made active. This separation prevents an incomplete background build from appearing as the live catalog. The active-revision switch is recorded independently of the builder's progress so that a reviewer can distinguish readiness from actual availability to warehouse users."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "A controller acknowledgement only establishes that the switch was accepted. It does not establish that every dependent view has refreshed or that an interrupted reader resumed with the intended revision."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 7188,
+        "end_char": 7525,
+        "text": "Consumers keep using the previous revision until the new one is made active. This separation prevents an incomplete background build from appearing as the live catalog. The active-revision switch is recorded independently of the builder's progress so that a reviewer can distinguish readiness from actual availability to warehouse users.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 8818,
+        "end_char": 9021,
+        "text": "A controller acknowledgement only establishes that the switch was accepted. It does not establish that every dependent view has refreshed or that an interrupted reader resumed with the intended revision.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-24",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B02",
+    "question": "A Beta dashboard counts repeated supplier-file uploads and repeated scanner uploads as fresh independent evidence. Why is that wrong in both cases, and which identities should the respective workflows use?",
+    "expected_answer": "Catalog publication needs distinct source identities, not repeat uploads of the same file. Scanner reconnection submits missing envelopes with existing device/sequence identities; retransmission is linked to original acceptance rather than a new movement.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "quote": "The snapshots must carry distinct source identities; replaying the same file is not another independent observation."
+      },
+      {
+        "doc_id": "LONG-B01",
+        "quote": "Each offline envelope contains a stable device identifier, a local sequence, and a payload digest. Reconnecting the device does not assign new identities to its pending scans. The receiving service can recognize a retransmission and link it to the original acceptance."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 6653,
+        "end_char": 6769,
+        "text": "The snapshots must carry distinct source identities; replaying the same file is not another independent observation.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 3107,
+        "end_char": 3375,
+        "text": "Each offline envelope contains a stable device identifier, a local sequence, and a payload digest. Reconnecting the device does not assign new identities to its pending scans. The receiving service can recognize a retransmission and link it to the original acceptance.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B02",
+      "LONG-B01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-25",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B03",
+    "question": "Beta push has no acknowledgement after ten minutes, but the customer has not opted into SMS. May a general push outage authorize a text anyway? If fallback is later allowed, does it create another parcel transition?",
+    "expected_answer": "No SMS without opt-in: fallback requires push unacknowledged for nine minutes and current customer consent. Allowed fallback communicates the existing parcel event, without creating another parcel status change.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "quote": "Beta switches to SMS only after push remains unacknowledged for 9 minutes and the customer has opted in."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "A general channel-outage alert does not by itself authorize messaging a customer through an unapproved channel."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "Fallback does not create a second parcel status change. It is another attempt to communicate the existing event."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 4699,
+        "end_char": 4803,
+        "text": "Beta switches to SMS only after push remains unacknowledged for 9 minutes and the customer has opted in.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 4926,
+        "end_char": 5037,
+        "text": "A general channel-outage alert does not by itself authorize messaging a customer through an unapproved channel.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 5157,
+        "end_char": 5269,
+        "text": "Fallback does not create a second parcel status change. It is another attempt to communicate the existing event.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-26",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B03",
+    "question": "A Beta address edit looked eligible when opened, but a dispatch lock appeared while approval was pending. Can the stale screen or earlier validation authorize application? What should the workflow do?",
+    "expected_answer": "No. Eligibility requires no dispatch-lock event and the server rechecks at submission. A lock appearing while waiting is a recorded blocker requiring review; earlier eligibility is not permanent authority.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "quote": "Beta accepts an address-change proposal only while the parcel has no dispatch-lock event."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "The server therefore evaluates the condition again when the proposal is submitted."
+      },
+      {
+        "doc_id": "LONG-B03",
+        "quote": "If a dispatch lock appears while a proposal is waiting, the workflow records the new blocker and requests review. Earlier eligibility is not treated as permanent authority over later parcel state."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 7040,
+        "end_char": 7129,
+        "text": "Beta accepts an address-change proposal only while the parcel has no dispatch-lock event.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 7335,
+        "end_char": 7417,
+        "text": "The server therefore evaluates the condition again when the proposal is submitted.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 8978,
+        "end_char": 9174,
+        "text": "If a dispatch lock appears while a proposal is waiting, the workflow records the new blocker and requests review. Earlier eligibility is not treated as permanent authority over later parcel state.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-27",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B03",
+    "question": "The carrier accepted a Beta address proposal, but saving the local destination failed. Should support resubmit a slightly renamed address? State the recovery lane and the evidence a retry must inspect.",
+    "expected_answer": "Keep the original accepted proposal in an explicit reconciliation lane; do not create a differently spelled proposal. Inspect the accepted proposal and parcel revision before retrying application.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "quote": "If carrier acceptance arrives but the local update fails, the request remains in an explicit reconciliation lane. Operators do not create another proposal with a slightly different spelling to force progress. They inspect the original accepted proposal and the parcel revision before retrying application."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 8505,
+        "end_char": 8810,
+        "text": "If carrier acceptance arrives but the local update fails, the request remains in an explicit reconciliation lane. Operators do not create another proposal with a slightly different spelling to force progress. They inspect the original accepted proposal and the parcel revision before retrying application.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-28",
+    "project_id": "BETA",
+    "primary_doc_id": "LONG-B03",
+    "question": "Can a Beta contact destination edit grant project access, or a project column inside a supplier upload broaden its supplier permissions? Where must each workflow obtain its boundary?",
+    "expected_answer": "Neither can grant scope. Notification selection and operator checks use parcel project scope; catalog import permissions come from server-managed supplier configuration, and foreign-project rows are rejected.",
+    "evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "quote": "Staff cannot grant project access by replacing that destination. Both the message-selection query and the operator's access check use the parcel's project scope."
+      },
+      {
+        "doc_id": "LONG-B02",
+        "quote": "The service derives a supplier's permitted project scope from server-managed configuration. A project column inside an uploaded file cannot broaden that scope. Rows outside the configured project are rejected with a classified reason."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 1441,
+        "end_char": 1602,
+        "text": "Staff cannot grant project access by replacing that destination. Both the message-selection query and the operator's access check use the parcel's project scope.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 1207,
+        "end_char": 1441,
+        "text": "The service derives a supplier's permitted project scope from server-managed configuration. A project column inside an uploaded file cannot broaden that scope. Rows outside the configured project are rejected with a classified reason.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-B03",
+      "LONG-B02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-29",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G01",
+    "question": "A Gamma owner stopped reporting 26 minutes ago while the rig process remains healthy. Can the scheduler immediately allocate that rig to someone else? What distinguishes eligibility from a completed release?",
+    "expected_answer": "The 25-minute owner-heartbeat loss makes it eligible for release review only. Health probes are separate. Availability requires sealed workload artifacts and a passing cleanup verification attached to release.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Owner activity is represented by a reservation heartbeat associated with the checkout identity. The rig's infrastructure health probe is tracked separately."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Gamma reserves a checked-out rig for 25 minutes after owner-heartbeat loss before making it eligible for release review. Eligibility for review does not itself return the rig to the pool."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Gamma returns a rig to the available pool only after workload artifacts are sealed and the cleanup verification record passes."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 5024,
+        "end_char": 5180,
+        "text": "Owner activity is represented by a reservation heartbeat associated with the checkout identity. The rig's infrastructure health probe is tracked separately.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 6440,
+        "end_char": 6627,
+        "text": "Gamma reserves a checked-out rig for 25 minutes after owner-heartbeat loss before making it eligible for release review. Eligibility for review does not itself return the rig to the pool.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 7415,
+        "end_char": 7541,
+        "text": "Gamma returns a rig to the available pool only after workload artifacts are sealed and the cleanup verification record passes.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-30",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G01",
+    "question": "A Gamma rig has a passing historical readiness result for the same fixture but a different workload image. Its infrastructure probe is green. Is checkout readiness established, and what happens when the image changes?",
+    "expected_answer": "No. Both fixture ID and workload-image revision must match the reservation. A changed image requires another recorded revision and readiness evaluation; green infrastructure alone does not establish the intended fixture.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Gamma treats a readiness calibration as applicable only when both the fixture ID and workload-image revision match the reservation."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "If the workload image changes, the service records another revision and evaluates readiness again."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "A green infrastructure probe does not establish that the intended fixture is loaded."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 3050,
+        "end_char": 3181,
+        "text": "Gamma treats a readiness calibration as applicable only when both the fixture ID and workload-image revision match the reservation.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 4143,
+        "end_char": 4241,
+        "text": "If the workload image changes, the service records another revision and evaluates readiness again.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 2734,
+        "end_char": 2818,
+        "text": "A green infrastructure probe does not establish that the intended fixture is loaded.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-31",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G01",
+    "question": "After a completed Gamma release and reassignment, the old owner reconnects from a saved tab and tries to modify the workload. Does former ownership recover control, and which identities must the server compare?",
+    "expected_answer": "No. An obsolete session cannot reclaim a reassigned rig. Evaluate each modification against current ownership and compare its intended checkout identity with the active assignment; reject a mismatch.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "quote": "The service evaluates ownership on every reservation-modification request. A saved browser tab cannot extend a reservation after it has been reassigned. The request includes the intended checkout identity, and the server compares it with the active assignment. A mismatch produces an explicit rejection."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "A rig already reassigned through a completed release cannot be reclaimed by an obsolete session."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 5493,
+        "end_char": 5796,
+        "text": "The service evaluates ownership on every reservation-modification request. A saved browser tab cannot extend a reservation after it has been reassigned. The request includes the intended checkout identity, and the server compares it with the active assignment. A mismatch produces an explicit rejection.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 7185,
+        "end_char": 7281,
+        "text": "A rig already reassigned through a completed release cannot be reclaimed by an obsolete session.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-32",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G01",
+    "question": "In Gamma, stopping a workload is described as both freeing its rig and clearing its reserved training credits. Which confirmation is needed before each of those statements becomes true?",
+    "expected_answer": "Rig availability requires sealed artifacts and passing cleanup verification. A credit reservation keeps contributing its estimate until its completion is reconciled; stopping execution alone establishes neither.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Gamma returns a rig to the available pool only after workload artifacts are sealed and the cleanup verification record passes."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "A reservation contributes its estimate until its completion is reconciled; it is not treated as already measured consumption."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 7415,
+        "end_char": 7541,
+        "text": "Gamma returns a rig to the available pool only after workload artifacts are sealed and the cleanup verification record passes.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 9263,
+        "end_char": 9388,
+        "text": "A reservation contributes its estimate until its completion is reconciled; it is not treated as already measured consumption.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G01",
+      "LONG-G02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-33",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G02",
+    "question": "Gamma has a 2,000-credit training pool, 900 credits of measured consumption and 550 of outstanding estimates. Is another workload admitted? Do existing workloads stop, and when can an estimate leave the calculation?",
+    "expected_answer": "Unreserved capacity is 2000 - 900 - 550 = 550, below 600, so new admission pauses. Existing reservations continue. An estimate contributes until completion is reconciled.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Gamma computes unreserved capacity by subtracting both measured consumption and outstanding reservation estimates from the training pool."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Gamma pauses admission of new workloads when unreserved capacity falls below 600 training credits."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "An admission pause leaves running reservations active under their own recorded conditions."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "A reservation contributes its estimate until its completion is reconciled; it is not treated as already measured consumption."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 9125,
+        "end_char": 9262,
+        "text": "Gamma computes unreserved capacity by subtracting both measured consumption and outstanding reservation estimates from the training pool.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 3193,
+        "end_char": 3291,
+        "text": "Gamma pauses admission of new workloads when unreserved capacity falls below 600 training credits.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 3690,
+        "end_char": 3780,
+        "text": "An admission pause leaves running reservations active under their own recorded conditions.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 9263,
+        "end_char": 9388,
+        "text": "A reservation contributes its estimate until its completion is reconciled; it is not treated as already measured consumption.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-34",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G02",
+    "question": "A Gamma interval manifest closed 74 hours ago, but a worker says its correction is timely because the delayed observation just arrived. Which clock governs, and what path is available now without changing historical timestamps?",
+    "expected_answer": "The ordinary window is 72 hours after recorded manifest closure, not delayed receipt. At 74 hours a separately reviewed exception is needed; preserve original closure and arrival times.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Gamma accepts usage corrections for 72 hours after the interval manifest is closed. The window begins at the recorded closure event, not when a worker first started or when a delayed message was received."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Corrections submitted after the ordinary window require a separately reviewed exception case. The case preserves the original closure and arrival times rather than editing them to make the correction appear timely."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 7138,
+        "end_char": 7342,
+        "text": "Gamma accepts usage corrections for 72 hours after the interval manifest is closed. The window begins at the recorded closure event, not when a worker first started or when a delayed message was received.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 8088,
+        "end_char": 8302,
+        "text": "Corrections submitted after the ordinary window require a separately reviewed exception case. The case preserves the original closure and arrival times rather than editing them to make the correction appear timely.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-35",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G02",
+    "question": "Gamma received the same metering interval twice, then a third copy with changed contents, while a different expected interval never arrived. Should these become three workload intervals and a zero-consumption interval?",
+    "expected_answer": "No. Identical identity/digest repeats link to original acceptance; changed digest under the same identity is a conflict, not independent work. The absent interval remains an explicit measurement gap, not assumed zero.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Repeated deliveries with the same interval identity and payload digest are linked to the original acceptance. A changed digest under the same identity becomes a conflict for review. Neither behavior creates another independent workload interval."
+      },
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Missing observations remain explicit gaps in the interval manifest. The reconciler does not assume zero consumption simply because no meter record arrived."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 5225,
+        "end_char": 5470,
+        "text": "Repeated deliveries with the same interval identity and payload digest are linked to the original acceptance. A changed digest under the same identity becomes a conflict for review. Neither behavior creates another independent workload interval.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 5697,
+        "end_char": 5852,
+        "text": "Missing observations remain explicit gaps in the interval manifest. The reconciler does not assume zero consumption simply because no meter record arrived.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G02"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-36",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G02",
+    "question": "A Gamma team uses the newest live ledger total and the newest available archive to reproduce an older experiment. Which frozen identities make that comparison meaningful, and why are the live values insufficient?",
+    "expected_answer": "Use the closed interval manifest/snapshot and its interpretation revision, plus the source seal of the artifacts actually released for the experiment. Later observations, corrections or newer archives do not rewrite the historical inputs.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "quote": "Closure selects a stable interval manifest and records the interpretation revision used to calculate its total. Newer observations remain outside that closed snapshot until an explicit correction process considers them."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "The workspace retains the source seal identity with released artifacts. Later readers can identify which snapshot an experiment used even after a newer archive becomes available. A new restoration does not rewrite that historical association."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 6655,
+        "end_char": 6874,
+        "text": "Closure selects a stable interval manifest and records the interpretation revision used to calculate its total. Newer observations remain outside that closed snapshot until an explicit correction process considers them.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 9106,
+        "end_char": 9348,
+        "text": "The workspace retains the source seal identity with released artifacts. Later readers can identify which snapshot an experiment used even after a newer archive becomes available. A new restoration does not rewrite that historical association.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G02",
+      "LONG-G03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-37",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G03",
+    "question": "A Gamma restoration copied all expected bytes and the file count matches, but one expected identity was replaced by an unrelated file. What validations block release, and what approval remains even after content validation passes?",
+    "expected_answer": "Check manifest digest and declared row counts, with identity-level missing/mismatched/unexpected lists rather than total file count alone. A second reviewer must separately approve the actual target workspace project scope before release.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "quote": "Gamma requires both a matching manifest digest and matching declared row counts before a staged restoration can be released."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "Validation preserves missing, mismatched, and unexpected artifact identities as separate diagnostic lists. A matching total count cannot hide one missing source artifact replaced by an unrelated object."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "Gamma also requires a second reviewer to approve the restored workspace's project scope before release."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 6655,
+        "end_char": 6779,
+        "text": "Gamma requires both a matching manifest digest and matching declared row counts before a staged restoration can be released.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 7631,
+        "end_char": 7833,
+        "text": "Validation preserves missing, mismatched, and unexpected artifact identities as separate diagnostic lists. A matching total count cannot hide one missing source artifact replaced by an unrelated object.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 8101,
+        "end_char": 8204,
+        "text": "Gamma also requires a second reviewer to approve the restored workspace's project scope before release.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-38",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G03",
+    "question": "Gamma sends an availability notice 97 hours after creating a restoration ticket. Does the fresh notice renew authority or mean the sealed archive was deleted? How can the requester continue?",
+    "expected_answer": "The ticket expires 96 hours after creation; a delayed notice does not restart it and ticket expiry is separate from archive retention. Use a new reviewed request referencing the expired one, preserving the original creation timestamp.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "quote": "A Gamma restoration ticket expires 96 hours after its creation event. The ticket's expiry controls the ordinary restoration workflow and is separate from retention of the sealed archive itself. A delayed availability notice does not restart the ticket window."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "An expired ticket can be referenced by a new reviewed request, but its creation timestamp is never edited to make it appear current."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 3220,
+        "end_char": 3479,
+        "text": "A Gamma restoration ticket expires 96 hours after its creation event. The ticket's expiry controls the ordinary restoration workflow and is separate from retention of the sealed archive itself. A delayed availability notice does not restart the ticket window.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 3719,
+        "end_char": 3851,
+        "text": "An expired ticket can be referenced by a new reviewed request, but its creation timestamp is never edited to make it appear current.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-39",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G03",
+    "question": "A restored Gamma table exactly matches its sealed source, but the team wants to use it for a different research question and a workspace whose project assignment changed. Does the successful validator authorize both uses?",
+    "expected_answer": "No. Restoration establishes recovery of the selected snapshot, not semantic suitability for new analysis. Target scope needs separate approval tied to the actual workspace; a changed target cannot inherit approval for a different destination.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "quote": "Restoration validation establishes that the intended snapshot was recovered. It does not establish that a downstream analysis will be valid."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "The approval references the actual target workspace identity, so a later target change cannot silently inherit a review performed for a different destination."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 7330,
+        "end_char": 7470,
+        "text": "Restoration validation establishes that the intended snapshot was recovered. It does not establish that a downstream analysis will be valid.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 8409,
+        "end_char": 8567,
+        "text": "The approval references the actual target workspace identity, so a later target change cannot silently inherit a review performed for a different destination.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G03"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  },
+  {
+    "query_id": "LONG-HARD-40",
+    "project_id": "GAMMA",
+    "primary_doc_id": "LONG-G03",
+    "question": "A Gamma restoration validator and a rig readiness checker both show success from earlier runs. What input identities must match before either result supports the current restoration release or reservation?",
+    "expected_answer": "Restoration content checks reference the selected archive manifest and need separate approval for the actual target workspace. Rig readiness must match both fixture ID and workload-image revision of the reservation; historical green results are not universal grants.",
+    "evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "quote": "The validation report links the observations to the selected archive manifest so that the outcome can be reproduced independently of a transient staging screen."
+      },
+      {
+        "doc_id": "LONG-G03",
+        "quote": "The approval references the actual target workspace identity, so a later target change cannot silently inherit a review performed for a different destination."
+      },
+      {
+        "doc_id": "LONG-G01",
+        "quote": "Gamma treats a readiness calibration as applicable only when both the fixture ID and workload-image revision match the reservation."
+      }
+    ],
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 6974,
+        "end_char": 7134,
+        "text": "The validation report links the observations to the selected archive manifest so that the outcome can be reproduced independently of a transient staging screen.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 8409,
+        "end_char": 8567,
+        "text": "The approval references the actual target workspace identity, so a later target change cannot silently inherit a review performed for a different destination.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 3050,
+        "end_char": 3181,
+        "text": "Gamma treats a readiness calibration as applicable only when both the fixture ID and workload-image revision match the reservation.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "relevant_doc_ids": [
+      "LONG-G03",
+      "LONG-G01"
+    ],
+    "expected_action": "answer",
+    "evidence_match": "all_spans_covered_by_returned_source_chunks"
+  }
+]
