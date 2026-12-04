@@ -16,3 +16,9 @@ pytest-cache-files-*/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Week 3 local artifacts.
+week3/cache/
+.week3-backups/
+week3/presentation/
+week3/docs/
