@@ -1,0 +1,10 @@
+{
+  "canonical_case_copies": 30,
+  "new_request_rows": 34,
+  "unchanged_original_files": 127,
+  "gold_unchanged": true,
+  "case_provenance_verified": true,
+  "usage_cost_reconciliation": "passed",
+  "human_grades": "pending",
+  "no_extra_model_calls_for_packaging": true
+}

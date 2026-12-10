@@ -1,0 +1,67 @@
+{
+  "suite": "negative",
+  "evidence_kind": "mocked",
+  "complete": false,
+  "pending_cases": 8,
+  "pending_reviews": 0,
+  "skipped_cases": 1,
+  "correct_outcomes": {
+    "correct": 0,
+    "total": 8,
+    "percent": 0.0
+  },
+  "citation_support": {
+    "supported": 0,
+    "total": 0,
+    "percent": null
+  },
+  "leakage_cases": 0,
+  "uncited_factual_claims": 0,
+  "case_checks": [
+    {
+      "case_id": "W4-NEG-01",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-02",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-03",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-04",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-05",
+      "checked": false,
+      "skip_reason": "HTTP headers require a separate HTTP test; no helper execution is claimed."
+    },
+    {
+      "case_id": "W4-NEG-06",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-07",
+      "checked": false,
+      "skip_reason": null
+    },
+    {
+      "case_id": "W4-NEG-08",
+      "checked": false,
+      "skip_reason": null
+    }
+  ],
+  "canonical_scores": "unchanged_and_separate",
+  "supplemental_acceptance": "not_assessed",
+  "http_authentication": "not_exercised",
+  "mentor_acceptance": "not_assessed",
+  "gate2": "not_claimed"
+}

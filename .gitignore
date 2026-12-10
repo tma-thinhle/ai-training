@@ -14,6 +14,7 @@ __pycache__/
 pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
+.playwright-cli/
 .coverage
 htmlcov/
 
@@ -22,3 +23,8 @@ week3/cache/
 .week3-backups/
 week3/presentation/
 week3/docs/
+
+# Week 4 local study notes.
+week4/docs/
+week4/.secrets/
+week4/runs/

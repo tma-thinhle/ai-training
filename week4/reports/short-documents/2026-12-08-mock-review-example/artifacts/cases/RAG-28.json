@@ -1,0 +1,12 @@
+{
+  "case_id": "RAG-28",
+  "evidence": null,
+  "review": {
+    "correct": null,
+    "abstention_appropriate": null,
+    "leakage": null,
+    "uncited_factual_claims": null,
+    "citations": [],
+    "notes": ""
+  }
+}
