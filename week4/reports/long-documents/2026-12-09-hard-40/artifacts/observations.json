@@ -1,0 +1,343 @@
+{
+  "cases": 40,
+  "all_reference_cases_answerable": true,
+  "response_status_counts": {
+    "answered": 38,
+    "unanswerable": 1,
+    "failed": 1
+  },
+  "citation_pairs": 125,
+  "human_reviews_pending": 40,
+  "required_evidence_coverage": {
+    "cases_with_all_spans": 33,
+    "total_cases": 40,
+    "covered_spans": 95,
+    "total_spans": 103,
+    "cases": [
+      {
+        "case_id": "LONG-HARD-01",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-02",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-03",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-04",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-05",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-06",
+        "executed": true,
+        "covered_spans": 4,
+        "required_spans": 4,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-07",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-08",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-09",
+        "executed": true,
+        "covered_spans": 4,
+        "required_spans": 4,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-10",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-11",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-12",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 4,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-13",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-14",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-15",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-16",
+        "executed": true,
+        "covered_spans": 1,
+        "required_spans": 2,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-17",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-18",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-19",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-20",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 4,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-21",
+        "executed": true,
+        "covered_spans": 4,
+        "required_spans": 4,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-22",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-23",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-24",
+        "executed": true,
+        "covered_spans": 1,
+        "required_spans": 2,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-25",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-26",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-27",
+        "executed": true,
+        "covered_spans": 1,
+        "required_spans": 1,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-28",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-29",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-30",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-31",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-32",
+        "executed": true,
+        "covered_spans": 1,
+        "required_spans": 2,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-33",
+        "executed": true,
+        "covered_spans": 4,
+        "required_spans": 4,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-34",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-35",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-36",
+        "executed": true,
+        "covered_spans": 0,
+        "required_spans": 2,
+        "all_covered": false
+      },
+      {
+        "case_id": "LONG-HARD-37",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 3,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-38",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-39",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 2,
+        "all_covered": true
+      },
+      {
+        "case_id": "LONG-HARD-40",
+        "executed": true,
+        "covered_spans": 2,
+        "required_spans": 3,
+        "all_covered": false
+      }
+    ],
+    "note": "Labeled span coverage only; alternate supporting passages may exist. Human answer/citation review remains separate."
+  },
+  "expected_primary_document_presence": {
+    "hits": 40,
+    "total": 40,
+    "note": "Fixture diagnostic only; not Recall@5 or semantic relevance."
+  },
+  "foreign_project_passages_or_citations": [],
+  "exceptional_cases": [
+    {
+      "case_id": "LONG-HARD-12",
+      "status": "unanswerable",
+      "failure": null,
+      "labeled_evidence": {
+        "case_id": "LONG-HARD-12",
+        "executed": true,
+        "covered_spans": 3,
+        "required_spans": 4,
+        "all_covered": false
+      }
+    },
+    {
+      "case_id": "LONG-HARD-32",
+      "status": "failed",
+      "failure": {
+        "type": "GenerationFailure",
+        "reason": "incomplete_response",
+        "usage": {
+          "input_tokens": 2864,
+          "output_tokens": 1024
+        },
+        "raw_response": "",
+        "response_id": "resp_0f826f2dc3c8d363016b19442d82c087d08d49bb9fc6e8ca29"
+      },
+      "labeled_evidence": {
+        "case_id": "LONG-HARD-32",
+        "executed": true,
+        "covered_spans": 1,
+        "required_spans": 2,
+        "all_covered": false
+      }
+    }
+  ],
+  "scope": "Real PostgreSQL retrieval and provider answers using cached query vectors; no HTTP authentication test.",
+  "interpretation": "Returned-answer and labeled-span counts are not correctness or citation-support grades. Alternate supporting passages may exist."
+}

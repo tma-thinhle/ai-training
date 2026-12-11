@@ -1,0 +1,48 @@
+{
+  "case_id": "LONG-NAT-12",
+  "project_id": "W4-LONG-ALPHA",
+  "question": "I'm trying to explain three different deadlines to support. How long does a normal sign-in last when it's issued or renewed, how long can a recipient open a file once it's made available, and how long do we keep it before it can be removed? What if nobody has confirmed they got the file?",
+  "http_status": 502,
+  "timing_ns": {
+    "db_connect": 1937595700,
+    "access": 3453489300,
+    "rewrite": 30061952800,
+    "retrieve": 30061959100,
+    "end_to_end": 33931500300
+  },
+  "response": null,
+  "requests": [
+    {
+      "local_request_id": "019608cac45f43318371157c40a02ae5",
+      "started_at_utc": "2026-12-11T04:22:07.476371+00:00",
+      "operation": "rewrite",
+      "requested_model": "gpt-6-luna",
+      "reference_id": "api-59a5b74f728743ce8dc3d7fb13c8bd34",
+      "project_id": "W4-LONG-ALPHA",
+      "evidence_kind": "real_provider",
+      "status": "failed",
+      "error_type": "RewriteFailure",
+      "finished_at_utc": "2026-12-11T04:22:37.536481+00:00",
+      "model": null,
+      "provider_request_id": null,
+      "response_id": null,
+      "service_tier": null,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "cost_status": "unknown_usage",
+      "pricing_checked_on": "2026-12-08",
+      "rates": {
+        "input_per_million": "0.10",
+        "cached_input_per_million": "0.01",
+        "cache_write_per_million": "0.125",
+        "output_per_million": "0.50",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "pricing_basis": "Standard synchronous text requests; public list rates, excluding taxes, credits and regional premiums.",
+      "currency": "USD"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Orchid demonstration operations note
+
+This synthetic note describes a training service named Orchid. Its purpose is to demonstrate document chunking, source positions, and overlapping passages. It is separate from the canonical training corpus and is not a reference answer for the course evaluation.
+
+Orchid accepts synthetic event records through a small internal API. Each record contains an event identifier, an event type, and a creation time. The service rejects a missing identifier before attempting to save the event, so incomplete requests do not create partial database rows.
+
+The demonstration database is PostgreSQL. The API stores events in one table and reads recent records for a review screen. Engineers inspect the table definition before adding columns, because a field that appears convenient in a response may require a careful migration for existing rows.
+
+Database migrations are reviewed separately from application requests. A migration explains the current schema, the proposed schema, and the expected effect on old records. The reviewer checks whether the change can be reversed and whether the demonstration data remains readable during the transition.
+
+Before a rehearsal, the operator loads a fixed collection of synthetic events. The operator records the fixture version with the rehearsal notes. Repeating the same rehearsal should use the same fixture version, because changed source data can otherwise make two runs difficult to compare.
+
+The review screen shows event identifiers and validation outcomes. It does not need access to database credentials. The backend reads credentials from local configuration, and the operator keeps those values out of screenshots, source documents, and saved demonstration reports.
+
+The rehearsal includes both accepted and rejected requests. An accepted request should return the saved event identifier. A rejected request should explain the input problem without including private configuration. A successful demonstration should make those two outcomes easy for a reviewer to distinguish.
+
+Release preparation begins with a readable test report. The report identifies the application version, the fixture version, and the command used to run the checks. It lists failures alongside successes so that a missing check cannot be mistaken for a passing result.
+
+A release requires approval from the release coordinator. The coordinator reads the test report and verifies that the rehearsal used synthetic data. Approval applies to the reviewed application version; a later code change needs another review before the revised version is released.
+
+If the rehearsal fails, the operator records the failing request and its expected behavior. The engineer reproduces the problem with a focused check before changing the implementation. After the fix, the operator repeats the relevant checks and preserves the earlier failure as part of the explanation.
+
+The rollback procedure restores the previously reviewed application version. It also checks whether the database schema still supports that version. Restoring application code alone is insufficient if a migration removed a column that the older code expects to read.
+
+After the rehearsal, the operator stores the report with its application and fixture versions. Temporary screenshots and scratch files can be removed once the retained evidence is checked. The final walkthrough should show a request, its validation, the stored event, and the source of each reported result.
+
+All names and operational details in this note are invented for teaching. The note does not authorize access to any real service. Its paragraphs are intentionally long enough to demonstrate grouping while remaining below the example chunk limit.

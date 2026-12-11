@@ -1,0 +1,48 @@
+{
+  "case_id": "LONG-NAT-08",
+  "project_id": "W4-LONG-ALPHA",
+  "question": "The system took the file with the old messages and also said yes to putting the last release back. My lead wants to close both tickets. What would actually tell us each job is finished?",
+  "http_status": 502,
+  "timing_ns": {
+    "db_connect": 1834488000,
+    "access": 3277978000,
+    "rewrite": 30088445400,
+    "retrieve": 30088456600,
+    "end_to_end": 33733128300
+  },
+  "response": null,
+  "requests": [
+    {
+      "local_request_id": "28934bd4726649e993c70ef660e97ace",
+      "started_at_utc": "2026-12-11T04:21:44.146577+00:00",
+      "operation": "rewrite",
+      "requested_model": "gpt-6-luna",
+      "reference_id": "api-f4aaea9d023f49f8a2163cf85a2c388f",
+      "project_id": "W4-LONG-ALPHA",
+      "evidence_kind": "real_provider",
+      "status": "failed",
+      "error_type": "RewriteFailure",
+      "finished_at_utc": "2026-12-11T04:22:14.232742+00:00",
+      "model": null,
+      "provider_request_id": null,
+      "response_id": null,
+      "service_tier": null,
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "cost_status": "unknown_usage",
+      "pricing_checked_on": "2026-12-08",
+      "rates": {
+        "input_per_million": "0.10",
+        "cached_input_per_million": "0.01",
+        "cache_write_per_million": "0.125",
+        "output_per_million": "0.50",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "pricing_basis": "Standard synchronous text requests; public list rates, excluding taxes, credits and regional premiums.",
+      "currency": "USD"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "doc_id": "W4-ALPHA-01",
+    "project_id": "ALPHA",
+    "title": "Alpha release plan",
+    "body": "Planned release: 2026-12-03.\n\nAll dates are synthetic training data."
+  },
+  {
+    "doc_id": "W4-BETA-01",
+    "project_id": "BETA",
+    "title": "Beta release plan",
+    "body": "Planned release: 2026-12-08.\n\nAll dates are synthetic training data."
+  }
+]

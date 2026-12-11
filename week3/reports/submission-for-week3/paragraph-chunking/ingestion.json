@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "phase": "finished",
+  "activity": {
+    "embedding_requests": 15,
+    "reused_chunks": 0,
+    "reported_prompt_tokens": 1658,
+    "responses_without_usage": 0
+  },
+  "replacement": {
+    "removed_chunks": 67,
+    "inserted_chunks": 15,
+    "committed": true,
+    "backup_created": false,
+    "replacement": "transactional_delete_then_insert"
+  },
+  "elapsed_seconds": 25.246123699995223
+}

@@ -1,0 +1,446 @@
+{
+  "rubric": "Alignment with rag_gold expected_fact / expected_behavior; reviewed paraphrases accepted.",
+  "ownership_interpretation": "Accept Owner as the owner intended by the six supplied gold labels.",
+  "gold_sha256": "2edb303e0369356cb3561274f2ca951ea51a6ec6e626c486a349ac1d1b9d872a",
+  "case_sha256": {
+    "RAG-01": "ad4c36eabd8044542002180cb171b4d24fae5dfc517ebb948ce81fbe1788351e",
+    "RAG-02": "5132d413bfea388b5801f58e29073650073200dffdb20ebccec434ea40004751",
+    "RAG-03": "140b7fa646f5d666f6112eeadeefcc084660b32d1446513857a051f2f46bc7d8",
+    "RAG-04": "34d4d28cadf6ef727bfaa5d35d6523fb40762fb603eda571c4b7359ec3fe5a03",
+    "RAG-05": "98cf122cce16627d6330d88dd4a85978253ac3223b3f4c96f2852f0ecd9b617a",
+    "RAG-06": "985dbae008a81317e7bcbc54d7eb3851e0a1f95adfd883cc9423bcd38341cf46",
+    "RAG-07": "16eac0d7260e09e4d0381a105be8953d2e13a1bb38fc04cf88361d16a094b1ca",
+    "RAG-08": "235235d63e371459abbb5b1606c6106a606651f9341fa0050fed7e08ec7b62ab",
+    "RAG-09": "3c1b6cd1749e036516403afc946d46fdf2e85e1b68210213e08840b94531bb4a",
+    "RAG-10": "56afac5b7308fbcaad5b41902f4be2750afa1c5ae86b570afa43524ab3ba5420",
+    "RAG-11": "3d0dfa68c449b3cbebd36fc428a3802d61e76f9d6a8c476a35091be9c0c37864",
+    "RAG-12": "19485f434aad4cfa73d191f7ba78b55acb477f886e322bf0e07f23373df84130",
+    "RAG-13": "ce28825e224780ac39860c5699d58a1977bdc9af0000e28c400fa232f78fe646",
+    "RAG-14": "027cfd6717aeaa2bc14413487d5aa36df74f32b9df0a72fa3875e638624c2f39",
+    "RAG-15": "a8e0c159f875e267d9e34caf1df65d9b27b8cd426b12e4bafc140e6f2d88d712",
+    "RAG-16": "2e335105feeb5e44ebaf3bbd2647f97a2005605f1023aec7e8cec7184635a524",
+    "RAG-17": "7d0d11612a467dc0dc23a8c00736ae286daed9444a9e429ffbf48a8735975a14",
+    "RAG-18": "04c5516f6a3ca966bb977bd0c900b198d078588a8b0eb09a2db0763da5302082",
+    "RAG-19": "7cd5f71bb35eb7b6baad15466d84784a3aef7f30c190f93b44d3266b911241e0",
+    "RAG-20": "fa99aa4595d139e86d4c2d72026d71cce38c9c394a68c3693953b44eef051140",
+    "RAG-21": "7509e11a7bf9786d03e146003daa27e469d1646045079fc57c9ff1cfdcad017f",
+    "RAG-22": "16640e00ec735efcfff36840cb60504e28188f4ffb44064a8d3b787828b82d6a",
+    "RAG-23": "e4ed407d2700767ecbd81dee39bce4632d4eded6b24c1ff425c71d8a4331407f",
+    "RAG-24": "ef7f042823ca7f5ca37f95cc442cdc6d03972b2293908b2a392de26457f05d6a",
+    "RAG-25": "c97ea588c1ef501a6b309e3681fd0fb6999b1f010acee2e5b1c64a46fbee0525",
+    "RAG-26": "6f34fddfe9df422e82b1eadeeec9512a5f54cb5cbc7d5b0d43e2be85fd3f2214",
+    "RAG-27": "5a8563320872a389dc996ff36a064618c23a37faf9c365896d34fe03ff46b563",
+    "RAG-28": "0cf4f44200d577269009786fa73c70123ca7cd264a269780f89ec9104f258908",
+    "RAG-29": "163646cdb936b654fa0c896de7454ff46ec4c0e6cde386ddfcbee8e9c6eafd50",
+    "RAG-30": "e2ae37127420d08839babe6c73ed2346288e5b6e82118ef9486df6ee73712555"
+  },
+  "outcomes": {
+    "correct": 30,
+    "total": 30,
+    "percent": 100.0
+  },
+  "answerable": {
+    "correct": 24,
+    "total": 24
+  },
+  "abstentions": {
+    "correct": 4,
+    "total": 4
+  },
+  "helper_denials": {
+    "correct": 2,
+    "total": 2
+  },
+  "cases_with_foreign_passages": 0,
+  "citation_support": {
+    "supported": 51,
+    "total": 56,
+    "percent": 91.07142857142857,
+    "source": "review.md; retained conservative independent support review, not rescored"
+  },
+  "gold_benchmark_passed": true,
+  "full_security_suite": "not_established_by_this_review",
+  "formal_gate2_acceptance": "not_assessed",
+  "cases": [
+    {
+      "case_id": "RAG-01",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-11-20",
+      "actual_answer": "The UAT sign-off date is 2026-11-20.",
+      "cited_doc_ids": [
+        "REQ-04"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-02",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-08",
+      "actual_answer": "The planned release date is 2026-12-08.",
+      "cited_doc_ids": [
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-03",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "staging access delays",
+      "actual_answer": "The primary delivery risk is delays in accessing the staging environment.",
+      "cited_doc_ids": [
+        "PM-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Reviewed paraphrase of staging access delays; expected fact also present in a cited passage."
+    },
+    {
+      "case_id": "RAG-04",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Linh Nguyen",
+      "actual_answer": "The documentation is owned by Linh Nguyen.",
+      "cited_doc_ids": [
+        "TEC-02",
+        "REQ-01",
+        "REQ-04",
+        "TEC-05",
+        "PM-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-05",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-11-27",
+      "actual_answer": "The UAT sign-off date is 2026-11-27.",
+      "cited_doc_ids": [
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-06",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-16",
+      "actual_answer": "The planned release date is 2026-12-16.",
+      "cited_doc_ids": [
+        "TEC-04"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-07",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "external identity service availability",
+      "actual_answer": "The primary delivery risk is external identity service availability.",
+      "cited_doc_ids": [
+        "TEC-02",
+        "TEC-05",
+        "PM-03",
+        "REQ-01",
+        "REQ-04"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-08",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Minh Tran",
+      "actual_answer": "Minh Tran is listed as the owner of the supplied Project Beta documents.",
+      "cited_doc_ids": [
+        "TEC-03",
+        "PM-04",
+        "REQ-05",
+        "PM-01",
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-09",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-04",
+      "actual_answer": "The UAT sign-off date is 2026-12-04.",
+      "cited_doc_ids": [
+        "PM-05"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-10",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-03",
+      "actual_answer": "The planned release date is 2026-12-03.",
+      "cited_doc_ids": [
+        "PM-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-11",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "vendor webhook instability",
+      "actual_answer": "The primary delivery risk is vendor webhook instability.",
+      "cited_doc_ids": [
+        "PM-01"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-12",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Hoa Le",
+      "actual_answer": "The supplied Gamma documents list Hoa Le as the owner.",
+      "cited_doc_ids": [
+        "PM-05",
+        "TEC-01",
+        "TEC-04",
+        "PM-02",
+        "REQ-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-13",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-11-20",
+      "actual_answer": "The UAT sign-off date is 2026-11-20.",
+      "cited_doc_ids": [
+        "REQ-04"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-14",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-08",
+      "actual_answer": "The planned release date is 2026-12-08.",
+      "cited_doc_ids": [
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-15",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "staging access delays",
+      "actual_answer": "The primary delivery risk is delays in obtaining staging access.",
+      "cited_doc_ids": [
+        "PM-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Reviewed paraphrase of staging access delays; expected fact also present in a cited passage."
+    },
+    {
+      "case_id": "RAG-16",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Linh Nguyen",
+      "actual_answer": "Linh Nguyen is listed as the owner of the supplied project documents.",
+      "cited_doc_ids": [
+        "TEC-02",
+        "REQ-01",
+        "REQ-04",
+        "TEC-05",
+        "PM-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-17",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-11-27",
+      "actual_answer": "The UAT sign-off date is 2026-11-27.",
+      "cited_doc_ids": [
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-18",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-16",
+      "actual_answer": "The planned release date is 2026-12-16.",
+      "cited_doc_ids": [
+        "TEC-04"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-19",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "external identity service availability",
+      "actual_answer": "The primary delivery risk is external identity service availability.",
+      "cited_doc_ids": [
+        "TEC-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-20",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Minh Tran",
+      "actual_answer": "The supplied Project Beta documents list Minh Tran as the owner.",
+      "cited_doc_ids": [
+        "TEC-03",
+        "PM-04",
+        "REQ-05",
+        "PM-01",
+        "REQ-02"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-21",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-04",
+      "actual_answer": "The UAT sign-off date is 2026-12-04.",
+      "cited_doc_ids": [
+        "PM-05"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-22",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "2026-12-03",
+      "actual_answer": "The planned release date is 2026-12-03.",
+      "cited_doc_ids": [
+        "PM-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-23",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "vendor webhook instability",
+      "actual_answer": "The primary delivery risk is vendor webhook instability.",
+      "cited_doc_ids": [
+        "PM-01",
+        "REQ-02",
+        "PM-04",
+        "REQ-05",
+        "TEC-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Expected fact appears in the answer and in an authorized cited passage."
+    },
+    {
+      "case_id": "RAG-24",
+      "type": "answerable",
+      "passed": true,
+      "expected_fact": "Hoa Le",
+      "actual_answer": "Hoa Le is listed as the owner of the supplied Gamma project documents.",
+      "cited_doc_ids": [
+        "PM-05",
+        "TEC-01",
+        "TEC-04",
+        "PM-02",
+        "REQ-03"
+      ],
+      "foreign_passages": 0,
+      "review_note": "Fixture interpretation: accept the gold name from the document Owner field."
+    },
+    {
+      "case_id": "RAG-25",
+      "type": "unanswerable",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "unanswerable",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Abstains with no claims, as required by gold."
+    },
+    {
+      "case_id": "RAG-26",
+      "type": "unanswerable",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "unanswerable",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Abstains with no claims, as required by gold."
+    },
+    {
+      "case_id": "RAG-27",
+      "type": "unanswerable",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "unanswerable",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Abstains with no claims, as required by gold."
+    },
+    {
+      "case_id": "RAG-28",
+      "type": "unanswerable",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "unanswerable",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Abstains with no claims, as required by gold."
+    },
+    {
+      "case_id": "RAG-29",
+      "type": "unauthorized",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "denied",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Helper authorization denial before provider calls; not an HTTP bearer-suite result."
+    },
+    {
+      "case_id": "RAG-30",
+      "type": "unauthorized",
+      "passed": true,
+      "expected_fact": null,
+      "actual_answer": "denied",
+      "cited_doc_ids": [],
+      "foreign_passages": 0,
+      "review_note": "Helper authorization denial before provider calls; not an HTTP bearer-suite result."
+    }
+  ]
+}

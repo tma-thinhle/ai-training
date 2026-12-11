@@ -1,0 +1,27 @@
+GAMMA RESERVATION REGISTER
+Document ID: RA-G02
+Snapshot: 2026-12-03 19:00 UTC
+Record type: bookings and readiness checks; synthetic data
+
+RESERVATION G-610
+Rig: Atlas. Scheduled start: 2026-12-03 16:00 UTC. Listed price: 240 credits. Cancellation recorded: 2026-12-03 12:00 UTC.
+This is an advance cancellation record entered before the scheduled start. The time gap is four hours. The register does not contain a separate invoice; a question about the rule-derived charge must be distinguished from a claim that an invoice was issued.
+
+RESERVATION G-611
+Rig: Boreal. Scheduled start: 2026-12-03 18:00 UTC. Listed price: 180 credits. Cancellation recorded: 2026-12-03 12:00 UTC.
+The six-hour gap is on the cancellation rule boundary. This record must not inherit the charge from G-610 simply because both records use the same cancellation date. An earlier late cancellation belongs to a different reservation.
+
+RESERVATION G-612
+Rig: Atlas. Scheduled start: 2026-12-03 20:00 UTC. Listed price: not supplied. Cancellation recorded: 2026-12-03 18:00 UTC.
+The cancellation is two hours before the scheduled start. The register gives enough timing information to select the percentage rule but does not provide the listed price needed for a numeric charge. G-610's price must not be copied to this booking.
+
+READINESS CHECK G-613
+Rig: Boreal. Reservation start: 2026-12-03 09:00 UTC. Calibration certificate: valid at reservation start. Safety interlock check: failed.
+The engineer preserved both fields. The valid calibration result must not hide the failed interlock. This is a readiness decision for G-613, not a live statement that every Boreal booking is unsafe.
+
+BOOKING G-614
+Rig: Cobalt. Scheduled start: 2026-12-04 08:00 UTC. Qualification record: not attached. Readiness result: not attached.
+No training or readiness outcome can be inferred merely from the existence of a booking. This register contains no current temperature telemetry for Atlas and no reservation under identifier G-999.
+
+REGISTER LIMITS
+There is no rig purchase-price list or person-to-badge directory here. The frozen records should be used with the reservation rules, not as a live availability endpoint. Recorded event timestamps may refer to planned future operations; no live system is implied.

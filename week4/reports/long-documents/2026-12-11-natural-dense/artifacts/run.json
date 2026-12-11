@@ -1,0 +1,96 @@
+{
+  "questions": 40,
+  "cached_questions": 0,
+  "control_questions": 40,
+  "new_embedding_requests": 1,
+  "estimated_new_input_tokens": 1951,
+  "generation_requests": 0,
+  "questions_sha256": "c39cf20b5f882ce6c7226993a0c643d8314635e28d06684e6e09280188c21f86",
+  "long_suite_sha256": "dd71f7f8499580803dc189c21ba4ad2870c5ee60f2c88675a6313abb3f06e4b4",
+  "control_cache_sha256": "75f8b39d989b729560f5834ad16676c69e774f4fe2166dc1a423987eb9236d52",
+  "embedding_model": "text-embedding-3-small",
+  "top_k": 5,
+  "saved_candidate_depth": 20,
+  "documents": [
+    {
+      "doc_id": "LONG-A01",
+      "project_id": "W4-LONG-ALPHA",
+      "version": 1,
+      "content_hash": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-A02",
+      "project_id": "W4-LONG-ALPHA",
+      "version": 1,
+      "content_hash": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-A03",
+      "project_id": "W4-LONG-ALPHA",
+      "version": 1,
+      "content_hash": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-A04",
+      "project_id": "W4-LONG-ALPHA",
+      "version": 1,
+      "content_hash": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-B01",
+      "project_id": "W4-LONG-BETA",
+      "version": 1,
+      "content_hash": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-B02",
+      "project_id": "W4-LONG-BETA",
+      "version": 1,
+      "content_hash": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-B03",
+      "project_id": "W4-LONG-BETA",
+      "version": 1,
+      "content_hash": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-G01",
+      "project_id": "W4-LONG-GAMMA",
+      "version": 1,
+      "content_hash": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-G02",
+      "project_id": "W4-LONG-GAMMA",
+      "version": 1,
+      "content_hash": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    },
+    {
+      "doc_id": "LONG-G03",
+      "project_id": "W4-LONG-GAMMA",
+      "version": 1,
+      "content_hash": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "chunk_count": 5
+    }
+  ]
+}

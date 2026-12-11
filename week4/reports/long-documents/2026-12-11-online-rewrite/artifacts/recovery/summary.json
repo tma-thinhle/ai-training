@@ -1,0 +1,1095 @@
+{
+  "expected_cases": 40,
+  "attempted_cases": 40,
+  "http_statuses": {
+    "200": 40
+  },
+  "answer_statuses": {
+    "answered": 38,
+    "unanswerable": 2
+  },
+  "complete_cases": {
+    "dense_selected": 35,
+    "rewrite_candidates": 40,
+    "rewrite_selected": 33
+  },
+  "covered_spans": {
+    "dense_selected": 97,
+    "rewrite_candidates": 103,
+    "rewrite_selected": 96
+  },
+  "rescued": [],
+  "lost": [
+    "LONG-NAT-12",
+    "LONG-NAT-14"
+  ],
+  "timing": {
+    "rewrite": {
+      "p50_ms": 1675.7067,
+      "p95_ms": 2830.5175
+    },
+    "embed": {
+      "p50_ms": 381.9152,
+      "p95_ms": 919.0452
+    },
+    "search_sql": {
+      "p50_ms": 235.5833,
+      "p95_ms": 463.0688
+    },
+    "rerank": {
+      "p50_ms": 1335.5064,
+      "p95_ms": 2153.4291
+    },
+    "answer": {
+      "p50_ms": 2251.4943,
+      "p95_ms": 3279.7604
+    },
+    "end_to_end": {
+      "p50_ms": 16363.4843,
+      "p95_ms": 18565.1243
+    }
+  },
+  "cases": [
+    {
+      "case_id": "LONG-NAT-01",
+      "spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7148,
+          "end_char": 7257,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7258,
+          "end_char": 7352,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7465,
+          "end_char": 7557,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-02",
+      "spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2810,
+          "end_char": 2910,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2911,
+          "end_char": 3149,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-03",
+      "spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 4754,
+          "end_char": 4935,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5394,
+          "end_char": 5502,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-04",
+      "spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5643,
+          "end_char": 5773,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-05",
+      "spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1504,
+          "end_char": 1703,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1237,
+          "end_char": 1323,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 2257,
+          "end_char": 2536,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-06",
+      "spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6359,
+          "end_char": 6472,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6473,
+          "end_char": 6558,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 4825,
+          "end_char": 4890,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6134,
+          "end_char": 6202,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-07",
+      "spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 7881,
+          "end_char": 8247,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 8248,
+          "end_char": 8399,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-08",
+      "spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 5838,
+          "end_char": 6003,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-09",
+      "spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4909,
+          "end_char": 4996,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7088,
+          "end_char": 7208,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7483,
+          "end_char": 7681,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-10",
+      "spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9436,
+          "end_char": 9673,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9724,
+          "end_char": 9827,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-11",
+      "spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3239,
+          "end_char": 3419,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3420,
+          "end_char": 3494,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-12",
+      "spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6565,
+          "end_char": 6645,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6717,
+          "end_char": 6836,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-13",
+      "spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6664,
+          "end_char": 6822,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6823,
+          "end_char": 6959,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-14",
+      "spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 7875,
+          "end_char": 7938,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8225,
+          "end_char": 8453,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-15",
+      "spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 722,
+          "end_char": 911,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 3173,
+          "end_char": 3385,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-16",
+      "spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 2895,
+          "end_char": 3107,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 8459,
+          "end_char": 8650,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-17",
+      "spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 7414,
+          "end_char": 7500,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-18",
+      "spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 2635,
+          "end_char": 2841,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4623,
+          "end_char": 4844,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3376,
+          "end_char": 3446,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-19",
+      "spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4177,
+          "end_char": 4357,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 5155,
+          "end_char": 5330,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-20",
+      "spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7976,
+          "end_char": 8148,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 9646,
+          "end_char": 9735,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-21",
+      "spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 3174,
+          "end_char": 3295,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 4640,
+          "end_char": 4747,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6770,
+          "end_char": 6885,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-22",
+      "spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 874,
+          "end_char": 951,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-23",
+      "spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 7188,
+          "end_char": 7525,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 8818,
+          "end_char": 9021,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-24",
+      "spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6653,
+          "end_char": 6769,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3107,
+          "end_char": 3375,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-25",
+      "spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4699,
+          "end_char": 4803,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4926,
+          "end_char": 5037,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 5157,
+          "end_char": 5269,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-26",
+      "spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7040,
+          "end_char": 7129,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7335,
+          "end_char": 7417,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8978,
+          "end_char": 9174,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-27",
+      "spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8505,
+          "end_char": 8810,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-28",
+      "spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 1441,
+          "end_char": 1602,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 1207,
+          "end_char": 1441,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-29",
+      "spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5024,
+          "end_char": 5180,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 6440,
+          "end_char": 6627,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-30",
+      "spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 4143,
+          "end_char": 4241,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 2734,
+          "end_char": 2818,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-31",
+      "spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5493,
+          "end_char": 5796,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7185,
+          "end_char": 7281,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-32",
+      "spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-33",
+      "spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9125,
+          "end_char": 9262,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3193,
+          "end_char": 3291,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3690,
+          "end_char": 3780,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-34",
+      "spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 7138,
+          "end_char": 7342,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 8088,
+          "end_char": 8302,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-35",
+      "spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5225,
+          "end_char": 5470,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5697,
+          "end_char": 5852,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-36",
+      "spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 6655,
+          "end_char": 6874,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": false
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 9106,
+          "end_char": 9348,
+          "dense_selected": false,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-37",
+      "spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6655,
+          "end_char": 6779,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7631,
+          "end_char": 7833,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8101,
+          "end_char": 8204,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-38",
+      "spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3220,
+          "end_char": 3479,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3719,
+          "end_char": 3851,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-39",
+      "spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7330,
+          "end_char": 7470,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-40",
+      "spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6974,
+          "end_char": 7134,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "dense_selected": true,
+          "rewrite_candidates": true,
+          "rewrite_selected": true
+        }
+      ]
+    }
+  ],
+  "costs": {
+    "currency": "USD",
+    "requests": 122,
+    "evidence_kinds": [
+      "real_provider"
+    ],
+    "known_subtotal_usd": "0.025260960",
+    "estimated_total_usd": null,
+    "unknown_cost_requests": 2,
+    "cache_assumption_requests": 0,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  },
+  "retried_cases": [
+    "LONG-NAT-08",
+    "LONG-NAT-12"
+  ],
+  "temporary_tokens_revoked": 4
+}

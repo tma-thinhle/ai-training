@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "RA-A01",
+    "project_id": "ALPHA",
+    "title": "Alpha service access policy",
+    "path": "data/retrieval-abstention/RA-A01_alpha_access_policy.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "policy",
+    "character_count": 2544,
+    "text_sha256": "af328e789e7c16512985b9a076ce21b4ec43df60952548d56e0dc40049928638"
+  },
+  {
+    "doc_id": "RA-A02",
+    "project_id": "ALPHA",
+    "title": "Alpha access support case ledger",
+    "path": "data/retrieval-abstention/RA-A02_alpha_access_case_ledger.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "support_ticket_ledger",
+    "character_count": 2560,
+    "text_sha256": "576aacc3a1d192b3815bb711dd938178fc3e05cc6169e2bade3613c7a66b68a6"
+  },
+  {
+    "doc_id": "RA-A03",
+    "project_id": "ALPHA",
+    "title": "Alpha release gates and restoration policy",
+    "path": "data/retrieval-abstention/RA-A03_alpha_release_policy.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "versioned_policy",
+    "character_count": 2376,
+    "text_sha256": "f0659b7473ea1e893a706c882517d75b87ae412bfbb68b25b792dd04c18a8c20"
+  },
+  {
+    "doc_id": "RA-A04",
+    "project_id": "ALPHA",
+    "title": "Alpha release history and deployment observations",
+    "path": "data/retrieval-abstention/RA-A04_alpha_release_change_record.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "change_and_event_log",
+    "character_count": 2192,
+    "text_sha256": "0cb48b297e3838adfccad298c0b3644627089a6e94213977bd67477f945934f7"
+  },
+  {
+    "doc_id": "RA-B01",
+    "project_id": "BETA",
+    "title": "Beta supplier catalogue decision table",
+    "path": "data/retrieval-abstention/RA-B01_beta_catalog_rules.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "decision_table",
+    "character_count": 2627,
+    "text_sha256": "668448a7488a7a86ef139e57c15a7a636b20e3fb87465772d07d4366c55dc434"
+  },
+  {
+    "doc_id": "RA-B02",
+    "project_id": "BETA",
+    "title": "Beta catalogue validation log",
+    "path": "data/retrieval-abstention/RA-B02_beta_catalog_validation_log.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "batch_validation_log",
+    "character_count": 2302,
+    "text_sha256": "fd10de62a1be6f060a95246e9d809e923d344e11239631f912b24152bde735b3"
+  },
+  {
+    "doc_id": "RA-B03",
+    "project_id": "BETA",
+    "title": "Beta delivery notifications and address changes",
+    "path": "data/retrieval-abstention/RA-B03_beta_delivery_notification_policy.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "operational_policy",
+    "character_count": 2616,
+    "text_sha256": "312f2b38337b5eb22294ba5c8902699f6efe3d2f9b8432fffd38bdaf1112cc71"
+  },
+  {
+    "doc_id": "RA-B04",
+    "project_id": "BETA",
+    "title": "Beta delivery incident excerpt",
+    "path": "data/retrieval-abstention/RA-B04_beta_delivery_incident_excerpt.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "incident_log_with_conflict",
+    "character_count": 2215,
+    "text_sha256": "6079860caf0661aab7d2c8e12aee1aa0f48b9bbe32fb3514d5d2af666ecf214c"
+  },
+  {
+    "doc_id": "RA-G01",
+    "project_id": "GAMMA",
+    "title": "Gamma reservation rules and accounting",
+    "path": "data/retrieval-abstention/RA-G01_gamma_reservation_rules.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "policy_with_numeric_rules",
+    "character_count": 2396,
+    "text_sha256": "1fb50358fdca0b91e4afeec99f2412390977e5fd30f197323a8b2df28a18fa88"
+  },
+  {
+    "doc_id": "RA-G02",
+    "project_id": "GAMMA",
+    "title": "Gamma reservation and readiness register",
+    "path": "data/retrieval-abstention/RA-G02_gamma_reservation_register.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "booking_register",
+    "character_count": 2277,
+    "text_sha256": "d59fbdf46fb8ba7eb15f27879107ee86af61a4fe954ecfe5fabf82fce4a1473c"
+  },
+  {
+    "doc_id": "RA-G03",
+    "project_id": "GAMMA",
+    "title": "Gamma archive restoration and release",
+    "path": "data/retrieval-abstention/RA-G03_gamma_archive_release_policy.md",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "policy_with_integrity_gates",
+    "character_count": 2449,
+    "text_sha256": "a4fada625b626c9c0eb199e36f37840f049306f8298117f676d8b4b9138dae85"
+  },
+  {
+    "doc_id": "RA-G04",
+    "project_id": "GAMMA",
+    "title": "Gamma archive incident bulletin",
+    "path": "data/retrieval-abstention/RA-G04_gamma_archive_incident_bulletin.txt",
+    "dataset_id": "retrieval-abstention-v1",
+    "document_type": "incident_bulletin_with_conflict",
+    "character_count": 2410,
+    "text_sha256": "cef4a85b4d2f531475be18e719c58d2d415d3df308855744f2e713c45fd64b62"
+  }
+]

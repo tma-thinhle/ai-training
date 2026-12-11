@@ -1,0 +1,449 @@
+{
+  "strategy": "paragraph",
+  "status": "completed",
+  "records": [
+    {
+      "doc_id": "REQ-01",
+      "project_id": "ALPHA",
+      "source": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 493,
+      "source_sha256": "3e9f9fa8f381651c9b74b0b91bcdd2cd48287b77519e8f28472df92b3cb251df",
+      "source_tokens": 111,
+      "elapsed_seconds": 0.000561100008781068,
+      "chunks": [
+        {
+          "doc_id": "REQ-01",
+          "project_id": "ALPHA",
+          "title": "Alpha – Scope and acceptance",
+          "source": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 493,
+          "text": "# Alpha – Scope and acceptance\n\nDocument ID: REQ-01\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis requirements document addresses scope and acceptance for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 111,
+          "chunk_id": "REQ-01:text:0:493",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "REQ-02",
+      "project_id": "BETA",
+      "source": "data/documents/REQ-02_beta_release_readiness.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 481,
+      "source_sha256": "3bd43af9928e55ddd4ba9de6ea1c1f3022d937f2820d1523c0a17c0ef9cedb4e",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0004606000002240762,
+      "chunks": [
+        {
+          "doc_id": "REQ-02",
+          "project_id": "BETA",
+          "title": "Beta – Release readiness",
+          "source": "data/documents/REQ-02_beta_release_readiness.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 481,
+          "text": "# Beta – Release readiness\n\nDocument ID: REQ-02\n\nProject ID: BETA\n\nOwner: Minh Tran\n\nUAT sign-off date: 2026-11-27.\n\nPlanned release: 2026-12-08.\n\nThe main delivery risk is vendor webhook instability.\n\nApplication technology: Node.js + Azure Functions.\n\nFormal sign-off roles: Delivery Lead and Product Owner.\n\nThis requirements document addresses release readiness for Project Beta.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "REQ-02:text:0:481",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "REQ-03",
+      "project_id": "GAMMA",
+      "source": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 484,
+      "source_sha256": "67a32e500eada04933e946040648b8566db564d1664cd9f6b47446f9907a2375",
+      "source_tokens": 111,
+      "elapsed_seconds": 0.0004992999893147498,
+      "chunks": [
+        {
+          "doc_id": "REQ-03",
+          "project_id": "GAMMA",
+          "title": "Gamma – Non-functional expectations",
+          "source": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 484,
+          "text": "# Gamma – Non-functional expectations\n\nDocument ID: REQ-03\n\nProject ID: GAMMA\n\nOwner: Hoa Le\n\nUAT sign-off date: 2026-12-04.\n\nPlanned release: 2026-12-16.\n\nThe main delivery risk is staging access delays.\n\nApplication technology: Python + AWS ECS.\n\nFormal sign-off roles: QA lead and Delivery Manager.\n\nThis requirements document addresses non-functional expectations for Project Gamma.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 111,
+          "chunk_id": "REQ-03:text:0:484",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "REQ-04",
+      "project_id": "ALPHA",
+      "source": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 485,
+      "source_sha256": "6c8a16b92b48016380c08f11de2ede01bd96bb10285318e877c8a8e0aaca2661",
+      "source_tokens": 115,
+      "elapsed_seconds": 0.0005871999892406166,
+      "chunks": [
+        {
+          "doc_id": "REQ-04",
+          "project_id": "ALPHA",
+          "title": "Alpha – UAT and sign-off",
+          "source": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 485,
+          "text": "# Alpha – UAT and sign-off\n\nDocument ID: REQ-04\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis requirements document addresses uat and sign-off for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 115,
+          "chunk_id": "REQ-04:text:0:485",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "REQ-05",
+      "project_id": "BETA",
+      "source": "data/documents/REQ-05_beta_integration_requirements.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 495,
+      "source_sha256": "530e324edb7543698ab08b1b1e69b149dda7cdc29c438a526ba5d932f3b66b62",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0004093000025022775,
+      "chunks": [
+        {
+          "doc_id": "REQ-05",
+          "project_id": "BETA",
+          "title": "Beta – Integration requirements",
+          "source": "data/documents/REQ-05_beta_integration_requirements.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 495,
+          "text": "# Beta – Integration requirements\n\nDocument ID: REQ-05\n\nProject ID: BETA\n\nOwner: Minh Tran\n\nUAT sign-off date: 2026-11-27.\n\nPlanned release: 2026-12-08.\n\nThe main delivery risk is vendor webhook instability.\n\nApplication technology: Node.js + Azure Functions.\n\nFormal sign-off roles: Delivery Lead and Product Owner.\n\nThis requirements document addresses integration requirements for Project Beta.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "REQ-05:text:0:495",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "TEC-01",
+      "project_id": "GAMMA",
+      "source": "data/documents/TEC-01_gamma_api_design.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 447,
+      "source_sha256": "f9ca8ee56710c216fd7416911f092590863c111b9ce20f73f52c3d6af6dcf20f",
+      "source_tokens": 110,
+      "elapsed_seconds": 0.0004293999954825267,
+      "chunks": [
+        {
+          "doc_id": "TEC-01",
+          "project_id": "GAMMA",
+          "title": "Gamma – API design",
+          "source": "data/documents/TEC-01_gamma_api_design.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 447,
+          "text": "# Gamma – API design\n\nDocument ID: TEC-01\n\nProject ID: GAMMA\n\nOwner: Hoa Le\n\nUAT sign-off date: 2026-12-04.\n\nPlanned release: 2026-12-16.\n\nThe main delivery risk is staging access delays.\n\nApplication technology: Python + AWS ECS.\n\nFormal sign-off roles: QA lead and Delivery Manager.\n\nThis technical document addresses api design for Project Gamma.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 110,
+          "chunk_id": "TEC-01:text:0:447",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "TEC-02",
+      "project_id": "ALPHA",
+      "source": "data/documents/TEC-02_alpha_security_architecture.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 492,
+      "source_sha256": "e6766794faa789d6465184289f368993699f41c42e035dd8e39135ba49c3c65f",
+      "source_tokens": 110,
+      "elapsed_seconds": 0.0004028999974252656,
+      "chunks": [
+        {
+          "doc_id": "TEC-02",
+          "project_id": "ALPHA",
+          "title": "Alpha – Security architecture",
+          "source": "data/documents/TEC-02_alpha_security_architecture.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 492,
+          "text": "# Alpha – Security architecture\n\nDocument ID: TEC-02\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis technical document addresses security architecture for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 110,
+          "chunk_id": "TEC-02:text:0:492",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "TEC-03",
+      "project_id": "BETA",
+      "source": "data/documents/TEC-03_beta_data_architecture.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 478,
+      "source_sha256": "954f2e37aa0622421431eaf728f31882059b00930eb03c8e08b99efa8ab7b859",
+      "source_tokens": 110,
+      "elapsed_seconds": 0.00041960000817198306,
+      "chunks": [
+        {
+          "doc_id": "TEC-03",
+          "project_id": "BETA",
+          "title": "Beta – Data architecture",
+          "source": "data/documents/TEC-03_beta_data_architecture.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 478,
+          "text": "# Beta – Data architecture\n\nDocument ID: TEC-03\n\nProject ID: BETA\n\nOwner: Minh Tran\n\nUAT sign-off date: 2026-11-27.\n\nPlanned release: 2026-12-08.\n\nThe main delivery risk is vendor webhook instability.\n\nApplication technology: Node.js + Azure Functions.\n\nFormal sign-off roles: Delivery Lead and Product Owner.\n\nThis technical document addresses data architecture for Project Beta.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 110,
+          "chunk_id": "TEC-03:text:0:478",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "TEC-04",
+      "project_id": "GAMMA",
+      "source": "data/documents/TEC-04_gamma_ci_and_staging.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 455,
+      "source_sha256": "b6a1317f595447c2a5cf8c3fe9714a5399654779eab74ab8fa5186079c63cdfa",
+      "source_tokens": 112,
+      "elapsed_seconds": 0.0005287999956635758,
+      "chunks": [
+        {
+          "doc_id": "TEC-04",
+          "project_id": "GAMMA",
+          "title": "Gamma – CI and staging",
+          "source": "data/documents/TEC-04_gamma_ci_and_staging.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 455,
+          "text": "# Gamma – CI and staging\n\nDocument ID: TEC-04\n\nProject ID: GAMMA\n\nOwner: Hoa Le\n\nUAT sign-off date: 2026-12-04.\n\nPlanned release: 2026-12-16.\n\nThe main delivery risk is staging access delays.\n\nApplication technology: Python + AWS ECS.\n\nFormal sign-off roles: QA lead and Delivery Manager.\n\nThis technical document addresses ci and staging for Project Gamma.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 112,
+          "chunk_id": "TEC-04:text:0:455",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "TEC-05",
+      "project_id": "ALPHA",
+      "source": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+      "page": null,
+      "start_char": 0,
+      "end_char": 502,
+      "source_sha256": "66c60eb1a20e7f3e91ed8c3f9196e1e0b55b1495ee4da8ec554cae931e1eadfd",
+      "source_tokens": 114,
+      "elapsed_seconds": 0.0005132000078447163,
+      "chunks": [
+        {
+          "doc_id": "TEC-05",
+          "project_id": "ALPHA",
+          "title": "Alpha – Observability and recovery",
+          "source": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+          "page": null,
+          "start_char": 0,
+          "end_char": 502,
+          "text": "# Alpha – Observability and recovery\n\nDocument ID: TEC-05\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis technical document addresses observability and recovery for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 114,
+          "chunk_id": "TEC-05:text:0:502",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "PM-01",
+      "project_id": "BETA",
+      "source": "data/documents/PM-01_beta_delivery_plan.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 462,
+      "source_sha256": "3d367147e3839cca448208febad2f40b12e9900511842063c61aac67f877dab3",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0004047999973408878,
+      "chunks": [
+        {
+          "doc_id": "PM-01",
+          "project_id": "BETA",
+          "title": "Beta – Delivery plan",
+          "source": "data/documents/PM-01_beta_delivery_plan.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 462,
+          "text": "# Beta – Delivery plan\n\nDocument ID: PM-01\n\nProject ID: BETA\n\nOwner: Minh Tran\n\nUAT sign-off date: 2026-11-27.\n\nPlanned release: 2026-12-08.\n\nThe main delivery risk is vendor webhook instability.\n\nApplication technology: Node.js + Azure Functions.\n\nFormal sign-off roles: Delivery Lead and Product Owner.\n\nThis pm document addresses delivery plan for Project Beta.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "PM-01:text:0:462",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "PM-02",
+      "project_id": "GAMMA",
+      "source": "data/documents/PM-02_gamma_risk_register.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 445,
+      "source_sha256": "eadc79b3829658ff4ec44f056724360fa762e0a4d0f35b1bab48d7b7495c8624",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0004091000009793788,
+      "chunks": [
+        {
+          "doc_id": "PM-02",
+          "project_id": "GAMMA",
+          "title": "Gamma – Risk register",
+          "source": "data/documents/PM-02_gamma_risk_register.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 445,
+          "text": "# Gamma – Risk register\n\nDocument ID: PM-02\n\nProject ID: GAMMA\n\nOwner: Hoa Le\n\nUAT sign-off date: 2026-12-04.\n\nPlanned release: 2026-12-16.\n\nThe main delivery risk is staging access delays.\n\nApplication technology: Python + AWS ECS.\n\nFormal sign-off roles: QA lead and Delivery Manager.\n\nThis pm document addresses risk register for Project Gamma.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "PM-02:text:0:445",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "PM-03",
+      "project_id": "ALPHA",
+      "source": "data/documents/PM-03_alpha_sprint_goals.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 466,
+      "source_sha256": "531510d3ffb82befd5315d7fe094431d0b2258ca36fd1e7903b6632fa3382955",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0006030000076862052,
+      "chunks": [
+        {
+          "doc_id": "PM-03",
+          "project_id": "ALPHA",
+          "title": "Alpha – Sprint goals",
+          "source": "data/documents/PM-03_alpha_sprint_goals.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 466,
+          "text": "# Alpha – Sprint goals\n\nDocument ID: PM-03\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis pm document addresses sprint goals for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "PM-03:text:0:466",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "PM-04",
+      "project_id": "BETA",
+      "source": "data/documents/PM-04_beta_weekly_project_notes.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 476,
+      "source_sha256": "102e07b5a025a65143d86e674a9c96379cf2a98ce758c1cccff8963dbcaa3fc3",
+      "source_tokens": 111,
+      "elapsed_seconds": 0.00040949998947326094,
+      "chunks": [
+        {
+          "doc_id": "PM-04",
+          "project_id": "BETA",
+          "title": "Beta – Weekly project notes",
+          "source": "data/documents/PM-04_beta_weekly_project_notes.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 476,
+          "text": "# Beta – Weekly project notes\n\nDocument ID: PM-04\n\nProject ID: BETA\n\nOwner: Minh Tran\n\nUAT sign-off date: 2026-11-27.\n\nPlanned release: 2026-12-08.\n\nThe main delivery risk is vendor webhook instability.\n\nApplication technology: Node.js + Azure Functions.\n\nFormal sign-off roles: Delivery Lead and Product Owner.\n\nThis pm document addresses weekly project notes for Project Beta.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 111,
+          "chunk_id": "PM-04:text:0:476",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    },
+    {
+      "doc_id": "PM-05",
+      "project_id": "GAMMA",
+      "source": "data/documents/PM-05_gamma_approval_workflow.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 453,
+      "source_sha256": "c1f82a985757cdc8d5cc801bdb6cce5190d87d5e4d20800c028ea21a259f70b1",
+      "source_tokens": 109,
+      "elapsed_seconds": 0.0004785999917658046,
+      "chunks": [
+        {
+          "doc_id": "PM-05",
+          "project_id": "GAMMA",
+          "title": "Gamma – Approval workflow",
+          "source": "data/documents/PM-05_gamma_approval_workflow.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 453,
+          "text": "# Gamma – Approval workflow\n\nDocument ID: PM-05\n\nProject ID: GAMMA\n\nOwner: Hoa Le\n\nUAT sign-off date: 2026-12-04.\n\nPlanned release: 2026-12-16.\n\nThe main delivery risk is staging access delays.\n\nApplication technology: Python + AWS ECS.\n\nFormal sign-off roles: QA lead and Delivery Manager.\n\nThis pm document addresses approval workflow for Project Gamma.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+          "token_count": 109,
+          "chunk_id": "PM-05:text:0:453",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        }
+      ]
+    }
+  ],
+  "activity": {
+    "requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "responses_without_usage": 0,
+    "response_models": []
+  },
+  "started_at": "2026-12-04T02:01:43.493327+00:00",
+  "settings": {
+    "max_tokens": 500,
+    "overlap_tokens": 75,
+    "token_encoding": "cl100k_base",
+    "tiktoken_version": "0.14.0"
+  },
+  "limitations": [
+    "Chunk statistics do not measure semantic or retrieval quality.",
+    "Runtime is one sequential observation, not a repeated benchmark.",
+    "Timing excludes extraction/imports/tokenizer warmup; includes client setup, splitting and validation.",
+    "Overlap is an upper bound; boundaries can produce less overlap."
+  ],
+  "elapsed_seconds": 0.007157699990784749,
+  "summary": {
+    "strategy": "paragraph",
+    "status": "completed",
+    "source_records": 15,
+    "completed_records": 15,
+    "chunks": 15,
+    "chunk_tokens": 1658,
+    "min_chunk_tokens": 109,
+    "max_chunk_tokens": 115,
+    "mean_chunk_tokens": 110.53333333333333,
+    "overlap_chars": 0,
+    "overlap_tokens": 0,
+    "elapsed_seconds": 0.007157699990784749,
+    "model_requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}
