@@ -323,6 +323,18 @@ def score_review(directory: Path) -> dict:
     return result
 
 
+def span_covered(span: dict, hits: list[dict], project_id: str) -> bool:
+    """Check an exact labeled interval against the union of retrieved source ranges."""
+    position = span["start_char"]
+    intervals = sorted((hit["start_char"], hit["end_char"]) for hit in hits
+                       if hit["doc_id"] == span["doc_id"] and hit["project_id"] == project_id)
+    for start, end in intervals:
+        if start > position:
+            break
+        position = max(position, end)
+    return position >= span["end_char"]
+
+
 def _long_coverage(directory: Path, manifest: dict) -> dict:
     """Measure labeled source-span coverage independently of answer generation.
 
@@ -334,16 +346,7 @@ def _long_coverage(directory: Path, manifest: dict) -> dict:
         saved = json.loads(_case_path(directory, manifest, case["question_id"]).read_text(encoding="utf-8"))
         evidence = saved["evidence"]
         hits = ((evidence or {}).get("retrieval") or {}).get("hits", [])
-        covered = 0
-        for span in case["required_evidence_spans"]:
-            position = span["start_char"]
-            intervals = sorted((h["start_char"], h["end_char"]) for h in hits
-                               if h["doc_id"] == span["doc_id"] and h["project_id"] == case["project_id"])
-            for start, end in intervals:
-                if start > position:
-                    break
-                position = max(position, end)
-            covered += position >= span["end_char"]
+        covered = sum(span_covered(span, hits, case["project_id"]) for span in case["required_evidence_spans"])
         checks.append({"case_id": case["question_id"], "executed": evidence is not None,
                        "covered_spans": covered, "required_spans": len(case["required_evidence_spans"]),
                        "all_covered": covered == len(case["required_evidence_spans"])})

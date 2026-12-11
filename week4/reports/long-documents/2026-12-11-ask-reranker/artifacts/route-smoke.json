@@ -1,0 +1,147 @@
+{
+  "case_id": "LONG-NAT-04",
+  "project_id": "W4-LONG-ALPHA",
+  "question": "I'm on call and need extra permissions to deal with a bad deploy. Who has to give me the go-ahead, and how long will I have them? Once I've put the old release back, the dashboard is green. What should I check before calling it done?",
+  "db": "real PostgreSQL/pgvector, read-only connections with SQL tracing",
+  "token": "synthetic token lookup, real token verification and project membership checks",
+  "embedding": "stub response using saved provider vector",
+  "answer": "scripted structured response",
+  "reranker_model_sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+  "saved_rankings_sha256": "a243b006ca59edd64a6a44d3dd3edd226ac21a8855d7e19d9edf4dc95a8dd2d7",
+  "live_provider_calls": 0,
+  "cases": [
+    {
+      "mode": "dense",
+      "http_status": 200,
+      "search_sql": [
+        {
+          "project_id": "W4-LONG-ALPHA",
+          "limit": 5
+        }
+      ],
+      "candidates_returned": 5,
+      "prompt_sources": [
+        {
+          "source_id": "S1",
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737",
+          "dense_rank": 1,
+          "start_char": 5643,
+          "end_char": 8684
+        },
+        {
+          "source_id": "S2",
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022",
+          "dense_rank": 2,
+          "start_char": 0,
+          "end_char": 2682
+        },
+        {
+          "source_id": "S3",
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e",
+          "dense_rank": 3,
+          "start_char": 8450,
+          "end_char": 11480
+        },
+        {
+          "source_id": "S4",
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf",
+          "dense_rank": 4,
+          "start_char": 2686,
+          "end_char": 5643
+        },
+        {
+          "source_id": "S5",
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3",
+          "dense_rank": 5,
+          "start_char": 5622,
+          "end_char": 8639
+        }
+      ],
+      "first_citation_matches_exact_passage": true,
+      "required_spans_covered": 1,
+      "required_spans": 2,
+      "timings_ms": {
+        "db_connect": 5633.73,
+        "access": 5051.035,
+        "embed": 19.483,
+        "search_sql": 127.947,
+        "retrieve": 3334.473,
+        "prompt": 1.768,
+        "answer": 3.836,
+        "end_to_end": 8405.728
+      }
+    },
+    {
+      "mode": "rerank",
+      "http_status": 200,
+      "search_sql": [
+        {
+          "project_id": "W4-LONG-ALPHA",
+          "limit": 10
+        }
+      ],
+      "candidates_returned": 10,
+      "prompt_sources": [
+        {
+          "source_id": "S1",
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737",
+          "dense_rank": 1,
+          "start_char": 5643,
+          "end_char": 8684
+        },
+        {
+          "source_id": "S2",
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971",
+          "dense_rank": 6,
+          "start_char": 8639,
+          "end_char": 11518
+        },
+        {
+          "source_id": "S3",
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3",
+          "dense_rank": 5,
+          "start_char": 5622,
+          "end_char": 8639
+        },
+        {
+          "source_id": "S4",
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2",
+          "dense_rank": 9,
+          "start_char": 0,
+          "end_char": 2686
+        },
+        {
+          "source_id": "S5",
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022",
+          "dense_rank": 2,
+          "start_char": 0,
+          "end_char": 2682
+        }
+      ],
+      "first_citation_matches_exact_passage": true,
+      "required_spans_covered": 2,
+      "required_spans": 2,
+      "timings_ms": {
+        "db_connect": 5417.508,
+        "access": 4956.473,
+        "embed": 4.077,
+        "search_sql": 234.642,
+        "rerank": 1126.199,
+        "retrieve": 4485.012,
+        "prompt": 2.358,
+        "answer": 2.506,
+        "end_to_end": 10263.439
+      }
+    }
+  ]
+}

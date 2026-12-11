@@ -97,6 +97,30 @@ requests to spend: it is not a whole-service spending cap. Keep it disabled unti
 calls are explicitly authorized. CLI execution approval and spending approval
 are separate.
 
+## Optional /ask reranker
+
+Set `WEEK4_ENABLE_RERANKER=1` in the server environment or root `.env`.
+Omit it or set `0` to use dense top 5. When enabled, the existing authorized SQL
+query uses `LIMIT 10` once. Local MiniLM orders the candidates, and the first
+five go into the prompt with their original passage metadata.
+
+For the optional runtime, install `numpy onnxruntime tokenizers` and place
+`onnx/model.onnx` (as `model.onnx`) and `tokenizer.json` from the
+[pinned MiniLM revision](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a)
+in `week4/runs/offline-minilm-l6-233902d/`. Override that folder with
+`WEEK4_RERANKER_MODEL_DIR` if needed. The server validates both checksums and
+loads the model on the first authorized, enabled request, then caches it in
+the process. An enabled reranker that fails to load or score returns 503.
+
+## Optional query rewriting
+
+Set `WEEK4_ENABLE_QUERY_REWRITE=1` to rewrite the question before embedding.
+Omit the flag or set `0` to embed the original question. The configured answer
+model makes one additional bounded call using the question text. The original
+question still goes to the reranker and answer model. SQL permissions and
+the selected project use the authenticated request. A failed rewrite returns
+502 before embedding.
+
 ## Measure /ask latency
 
 ```powershell
@@ -107,7 +131,8 @@ python -m week4.benchmark --case RAG-01 --samples 5 --execute
 The first command previews the work. Execution uses the usual database/model setup
 and a project-authorized `WEEK4_BEARER_TOKEN` in the process environment. It
 repeats one canonical question through the real FastAPI route in the Python
-process. Five requests can make up to ten billed provider calls. Each request
+process. Five requests can make up to ten billed provider calls, or fifteen
+with query rewriting enabled. Each request
 uses the usual cost log under `runs/api-*/`. The run measures application latency
 with its configured database and provider connections. A deployed-client latency
 test would also include the web server, network and any proxy.
@@ -116,9 +141,11 @@ test would also include the web server, network and any proxy.
 | --- | --- |
 | `end_to_end` | The full in-process POST, including request handling and response construction |
 | `access` | The API's token and project checks before and after model work |
-| `retrieve` | Question embedding, retrieval-side authorization, database work and hit validation |
+| `retrieve` | Query rewriting if enabled, embedding, retrieval-side authorization, database work, hit validation and any reranking |
+| `rewrite` | The bounded search-query rewrite call when enabled |
 | `embed` | The embedding call and its local validation and cost logging |
 | `search_sql` | Client-side execute/fetch of the evidence SQL, including the database round trip |
+| `rerank` | Tokenization, local inference and selection of five chunks when enabled |
 | `db_connect` | Sum of connection-open times for that request, including those inside access and retrieval |
 | `prompt` | Building and token-counting the model input |
 | `answer` | The answer step, including model latency when called and local response handling |

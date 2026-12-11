@@ -251,12 +251,17 @@ def test_explicit_blank_provider_key_does_not_use_fallback(monkeypatch):
 def test_service_settings_process_values_override_literal_file_values(monkeypatch):
     monkeypatch.setenv("WEEK4_ENABLE_MODEL_CALLS", "0")
     monkeypatch.setenv("WEEK4_ANSWER_MODEL", "")
+    monkeypatch.setenv("WEEK4_ENABLE_RERANKER", "0")
+    monkeypatch.delenv("WEEK4_RERANKER_MODEL_DIR", raising=False)
+    monkeypatch.delenv("WEEK4_ENABLE_QUERY_REWRITE", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     config = Mock(return_value={"WEEK4_ENABLE_MODEL_CALLS": "1", "WEEK4_ANSWER_MODEL": "file-model",
-                                "OPENAI_API_KEY": "dummy-${literal}"})
+                                "OPENAI_API_KEY": "dummy-${literal}", "WEEK4_ENABLE_RERANKER": "1",
+                                "WEEK4_RERANKER_MODEL_DIR": "local-model"})
     monkeypatch.setattr(provider, "dotenv_values", config)
     assert provider.load_settings() == {"WEEK4_ENABLE_MODEL_CALLS": "0", "WEEK4_ANSWER_MODEL": "",
-                                         "OPENAI_API_KEY": "dummy-${literal}"}
+                                         "OPENAI_API_KEY": "dummy-${literal}", "WEEK4_ENABLE_RERANKER": "0",
+                                         "WEEK4_RERANKER_MODEL_DIR": "local-model", "WEEK4_ENABLE_QUERY_REWRITE": None}
     config.assert_called_once_with(provider.CONFIG_PATH, interpolate=False)
 
 

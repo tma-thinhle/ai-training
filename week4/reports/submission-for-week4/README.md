@@ -17,6 +17,7 @@ Models: text-embedding-3-small and gpt-6-luna.
 
 Evidence:
 
+- [Gold-alignment review: 30/30 expected facts/behaviors match; canonical benchmark PASS](gold_alignment_review.md). This accepts the supplied gold names for documentation ownership and two reviewed paraphrases. Citation support retains the conservative 51/56 review. Full security-suite and formal Gate 2 acceptance remain separate.
 - [Independent baseline review of all 30 outcomes and 56 claim–citation pairs](review.md)
 - [Answers and source passages](artifacts/canonical/report.md)
 - [Case provenance](artifacts/canonical/provenance.json)

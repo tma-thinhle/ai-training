@@ -16,6 +16,7 @@ import pytest
 from week4 import api, benchmark
 from week4.infra import database, embeddings, provider
 from week4.ingestion.documents import PROJECT_ROOT, hash_text, load_documents
+from week4.rag import rerank, search
 
 TOKEN = "A" * 43
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
@@ -98,11 +99,105 @@ def test_authenticated_question_returns_claim_with_exact_reviewable_passage(flow
 def test_benchmark_captures_stages_through_the_actual_route(flow):
     status, sample = benchmark.sample_ask(flow.http, BODY, TOKEN)
     assert status == 200
-    assert set(sample) == set(benchmark.STAGES) - {"db_connect"}
+    assert set(sample) == set(benchmark.STAGES) - {"db_connect", "rerank", "rewrite"}
     assert sample["end_to_end"] >= sample["access"] + sample["retrieve"] + sample["prompt"] + sample["answer"]
     assert sample["retrieve"] >= sample["embed"] + sample["search_sql"] > 0
     flow.embed.assert_called_once()
     flow.generate.assert_called_once()
+
+
+def test_query_rewrite_changes_only_embedding_input(flow, monkeypatch):
+    flow.settings.return_value.update(WEEK4_ENABLE_QUERY_REWRITE="1", WEEK4_ENABLE_RERANKER="1")
+    rewritten = "ALPHA planned production release date"
+    flow.generate.side_effect = [
+        SimpleNamespace(status="completed", output_text=json.dumps({"query": rewritten})),
+        flow.response,
+    ]
+    ranker = Mock()
+    ranker.rank.return_value = ([0], [1.0], 0)
+    monkeypatch.setattr(rerank, "load_reranker", Mock(return_value=ranker))
+
+    response = post(flow)
+
+    assert response.status_code == 200
+    rewrite_call, answer_call = flow.generate.call_args_list
+    assert rewrite_call.kwargs["input"][1] == {"role": "user", "content": BODY["question"]}
+    assert rewrite_call.kwargs["text"]["format"]["name"] == "search_query"
+    assert flow.embed.call_args.kwargs["input"] == [rewritten]
+    ranker.rank.assert_called_once_with(BODY["question"], [flow.row["text"]])
+    assert json.loads(answer_call.kwargs["input"][1]["content"])["question"] == BODY["question"]
+    selects = [call for call in flow.cursors[3].execute.call_args_list if call.args[0] == search.SEARCH_SQL]
+    assert len(selects) == 1 and selects[0].args[1][1:] == ("ALPHA", "linh", 10)
+
+
+@pytest.mark.parametrize("output", ['{"query":" "}', '{"query":"release date","project_id":"BETA"}'])
+def test_bad_query_rewrite_stops_before_embedding(flow, output):
+    flow.settings.return_value["WEEK4_ENABLE_QUERY_REWRITE"] = "1"
+    flow.generate.return_value = SimpleNamespace(status="completed", output_text=output)
+
+    response = post(flow)
+
+    assert response.status_code == 502
+    flow.generate.assert_called_once()
+    flow.embed.assert_not_called()
+
+
+@pytest.mark.parametrize(("flag", "limit"), [(None, 5), ("0", 5), ("1", 10)])
+def test_reranker_toggle_uses_one_search_and_five_prompt_sources(flow, monkeypatch, flag, limit):
+    flow.settings.return_value["WEEK4_ENABLE_RERANKER"] = flag
+    flow.settings.return_value["WEEK4_RERANKER_MODEL_DIR"] = "test-model"
+    rows = [{**flow.row, "doc_id": f"DOC-{index + 1}", "chunk_id": UUID(int=index + 1),
+             "distance": index / 10} for index in range(limit)]
+    flow.cursors[3].fetchall.return_value = rows
+    ranker = Mock()
+    ranker.rank.return_value = (list(reversed(range(limit))), [], 0)
+    loader = Mock(return_value=ranker)
+    monkeypatch.setattr(rerank, "load_reranker", loader)
+
+    response = post(flow)
+
+    assert response.status_code == 200
+    selects = [call for call in flow.cursors[3].execute.call_args_list if call.args[0] == search.SEARCH_SQL]
+    assert len(selects) == 1 and selects[0].args[1][-1] == limit
+    expected = [row["doc_id"] for row in (rows[::-1] if flag == "1" else rows)[:5]]
+    user_message = json.loads(flow.generate.call_args.kwargs["input"][1]["content"])
+    assert [source["doc_id"] for source in user_message["sources"]] == expected
+    assert response.json()["claims"][0]["citations"][0]["doc_id"] == expected[0]
+    flow.embed.assert_called_once()
+    flow.generate.assert_called_once()
+    if flag == "1":
+        loader.assert_called_once_with("test-model")
+        ranker.rank.assert_called_once_with(BODY["question"], [row["text"] for row in rows])
+    else:
+        loader.assert_not_called()
+        ranker.rank.assert_not_called()
+
+
+def test_enabled_reranker_unavailable_stops_before_embedding(flow, monkeypatch):
+    flow.settings.return_value["WEEK4_ENABLE_RERANKER"] = "1"
+    monkeypatch.setattr(rerank, "load_reranker", Mock(side_effect=rerank.RerankError("private model path")))
+
+    response = post(flow)
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Reranking is unavailable."}
+    flow.factory.assert_not_called()
+    flow.embed.assert_not_called()
+
+
+def test_enabled_reranker_scoring_error_stops_before_generation(flow, monkeypatch):
+    flow.settings.return_value["WEEK4_ENABLE_RERANKER"] = "1"
+    ranker = Mock()
+    ranker.rank.side_effect = rerank.RerankError("private model detail")
+    monkeypatch.setattr(rerank, "load_reranker", Mock(return_value=ranker))
+
+    response = post(flow)
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Reranking is unavailable."}
+    flow.embed.assert_called_once()
+    flow.generate.assert_not_called()
+    flow.client.close.assert_called_once()
 
 
 def test_missing_token_rejects_before_database_or_provider_configuration(flow):
@@ -152,13 +247,19 @@ def test_answering_stays_disabled_without_explicit_server_settings(flow, setting
     flow.embed.assert_not_called()
 
 
-def test_empty_retrieval_abstains_without_answer_generation(flow):
+@pytest.mark.parametrize("enabled", [False, True])
+def test_empty_retrieval_abstains_without_answer_generation(flow, monkeypatch, enabled):
+    if enabled:
+        flow.settings.return_value["WEEK4_ENABLE_RERANKER"] = "1"
+    ranker = Mock()
+    monkeypatch.setattr(rerank, "load_reranker", Mock(return_value=ranker))
     flow.cursors[3].fetchall.return_value = []
     response = post(flow)
     assert response.status_code == 200
     assert response.json() == {"project_id": "ALPHA", "status": "unanswerable", "claims": []}
     flow.embed.assert_called_once()
     flow.generate.assert_not_called()
+    ranker.rank.assert_not_called()
 
 
 def test_model_abstention_remains_distinct_from_provider_failure(flow):

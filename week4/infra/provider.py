@@ -7,7 +7,8 @@ from openai import OpenAI
 
 from week4.infra.database import CONFIG_PATH
 
-SETTING_NAMES = ("OPENAI_API_KEY", "WEEK4_ENABLE_MODEL_CALLS", "WEEK4_ANSWER_MODEL")
+SETTING_NAMES = ("OPENAI_API_KEY", "WEEK4_ENABLE_MODEL_CALLS", "WEEK4_ANSWER_MODEL",
+                 "WEEK4_ENABLE_RERANKER", "WEEK4_RERANKER_MODEL_DIR", "WEEK4_ENABLE_QUERY_REWRITE")
 
 
 def load_settings() -> dict[str, str | None]:

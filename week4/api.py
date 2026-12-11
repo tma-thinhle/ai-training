@@ -1,6 +1,6 @@
 """Authenticated project Q&A; model work is disabled unless an operator enables it."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Iterator
 from uuid import UUID, uuid4
@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from argon2.exceptions import HashingError
 import psycopg
 
-from week4.rag import answer, prompt, search
+from week4.rag import answer, prompt, rerank, rewrite, search
 from week4 import accounts, auth
 from week4.infra import costs, database, embeddings, provider
 from week4.ingestion.chunking import count_tokens
@@ -202,6 +202,8 @@ class AskRuntime:
     user_id: str
     client: OpenAI
     model: str
+    reranker: rerank.MiniLMRanker | None = None
+    rewrite_enabled: bool = False
 
 
 def _check_project_access(user_id: str, project_id: str) -> None:
@@ -218,14 +220,23 @@ def get_ask_runtime(request: AskRequest, user_id: str = Depends(get_current_user
         model = settings.get("WEEK4_ANSWER_MODEL")
         if settings.get("WEEK4_ENABLE_MODEL_CALLS") != "1" or not isinstance(model, str) or not model.strip():
             raise HTTPException(503, "Question answering is not enabled.")
+        flag = settings.get("WEEK4_ENABLE_RERANKER")
+        if flag not in (None, "0", "1"):
+            raise rerank.RerankError("WEEK4_ENABLE_RERANKER accepts 0 or 1.")
+        rewrite_flag = settings.get("WEEK4_ENABLE_QUERY_REWRITE")
+        if rewrite_flag not in (None, "0", "1"):
+            raise ValueError("WEEK4_ENABLE_QUERY_REWRITE accepts 0 or 1.")
+        ranker = rerank.load_reranker(settings.get("WEEK4_RERANKER_MODEL_DIR")) if flag == "1" else None
         client = provider.create_client(settings)
     except PermissionError:
         raise HTTPException(403, "Project access denied.") from None
+    except rerank.RerankError:
+        raise HTTPException(503, "Reranking is unavailable.") from None
     except (database.DatabaseConfigurationError, database.DatabaseConnectionError,
             psycopg.Error, ValueError, OSError, UnicodeError):
         raise HTTPException(503, "Question answering is unavailable.") from None
     try:
-        yield AskRuntime(user_id, client, model.strip())
+        yield AskRuntime(user_id, client, model.strip(), ranker, rewrite_flag == "1")
     finally:
         client.close()
 
@@ -237,9 +248,21 @@ def ask(request: AskRequest, runtime: AskRuntime = Depends(get_ask_runtime),
         directory = COST_RUNS_ROOT / ("api-" + uuid4().hex)
         with costs.CostLog(directory) as cost_log:
             with measure("retrieve"):
+                search_query = None
+                if runtime.rewrite_enabled:
+                    with measure("rewrite"):
+                        search_query = rewrite.rewrite_question(
+                            request.question, client=runtime.client, model=runtime.model,
+                            cost_log=cost_log, reference_id=directory.name, project_id=request.project_id)
+                candidate_k = rerank.CANDIDATES if runtime.reranker is not None else search.DEFAULT_TOP_K
                 retrieved = search.retrieve(request.question, user_id=runtime.user_id, project_id=request.project_id,
                                             client=runtime.client, max_input_tokens=MAX_QUESTION_TOKENS,
-                                            cost_log=cost_log, reference_id=directory.name)
+                                            top_k=candidate_k, cost_log=cost_log, reference_id=directory.name,
+                                            search_query=search_query)
+                if runtime.reranker is not None and retrieved.hits:
+                    with measure("rerank"):
+                        order, _, _ = runtime.reranker.rank(retrieved.question, [hit.text for hit in retrieved.hits])
+                        retrieved = replace(retrieved, hits=tuple(retrieved.hits[i] for i in order[:search.DEFAULT_TOP_K]))
             with measure("prompt"):
                 prepared = prompt.build_prompt(retrieved)
             with measure("answer"):
@@ -264,8 +287,10 @@ def ask(request: AskRequest, runtime: AskRuntime = Depends(get_ask_runtime),
         raise HTTPException(503, "Retrieved evidence exceeds the configured context limit.") from None
     except PermissionError:
         raise HTTPException(403, "Project access denied.") from None
-    except (embeddings.EmbeddingRequestError, answer.GenerationFailure):
+    except (embeddings.EmbeddingRequestError, answer.GenerationFailure, rewrite.RewriteFailure):
         raise HTTPException(502, "The model did not return a usable response.") from None
+    except rerank.RerankError:
+        raise HTTPException(503, "Reranking is unavailable.") from None
     except (database.DatabaseConfigurationError, database.DatabaseConnectionError,
             psycopg.Error, ValueError, KeyError, TypeError, costs.CostLoggingError):
         raise HTTPException(503, "Question answering is unavailable.") from None

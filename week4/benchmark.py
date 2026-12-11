@@ -10,7 +10,7 @@ from week4.api import app
 from week4.evaluation.evaluate import suite_data
 from week4.infra.timing import capture, measure
 
-STAGES = ("end_to_end", "access", "retrieve", "embed", "search_sql", "db_connect", "prompt", "answer")
+STAGES = ("end_to_end", "access", "retrieve", "rewrite", "embed", "search_sql", "rerank", "db_connect", "prompt", "answer")
 
 
 def sample_ask(client: TestClient, body: dict[str, str], token: str) -> tuple[int, dict[str, int]]:
@@ -42,7 +42,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"{args.case} / {case['project_id']}: {args.samples} sequential in-process /ask requests")
     if not args.execute:
-        print(f"Plan only. With --execute: at most {2 * args.samples} provider calls. Configure the usual /ask settings.")
+        print(f"Plan only. With --execute: at most {2 * args.samples} provider calls, plus {args.samples} "
+              "if query rewriting is enabled. Configure the usual /ask settings.")
         return 0
     token = os.environ.get("WEEK4_BEARER_TOKEN", "").strip()
     if not token:

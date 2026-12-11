@@ -122,7 +122,8 @@ def search_project(connection: Connection, *, user_id: str, project_id: str,
 
 def retrieve(question: str, *, user_id: str, project_id: str, client: OpenAI | None = None,
              max_input_tokens: int = 0, top_k: int = DEFAULT_TOP_K,
-             cost_log: costs.CostLog | None = None, reference_id: str | None = None) -> RetrievalResult:
+             cost_log: costs.CostLog | None = None, reference_id: str | None = None,
+             search_query: str | None = None) -> RetrievalResult:
     """Check access, embed one question, then recheck access and retrieve evidence.
 
     No client is constructed here. The token limit defaults to zero; enabling it
@@ -134,17 +135,20 @@ def retrieve(question: str, *, user_id: str, project_id: str, client: OpenAI | N
         raise ValueError("Question must contain text.")
     if type(max_input_tokens) is not int or max_input_tokens < 0:
         raise ValueError("Question embedding limit must be a nonnegative integer.")
-    tokens = count_tokens(question)
+    query = question if search_query is None else search_query
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Search query must contain text.")
+    tokens = count_tokens(query)
     if tokens > embeddings.MAX_TEXT_TOKENS:
         raise ValueError("Question exceeds the embedding input limit.")
     with database.connect_database() as connection:
         connection.read_only = True
         auth.require_project_access(connection, user_id, project_id)
     # Check permissions before any provider work, including work that later fails.
-    key = hash_text(question)
+    key = hash_text(query)
     with measure("embed"):
         batch = embeddings.create_missing_embeddings(
-            client, {key: question}, max_texts=1, max_input_tokens=max_input_tokens,
+            client, {key: query}, max_texts=1, max_input_tokens=max_input_tokens,
             cost_log=cost_log, reference_id=reference_id, project_id=project_id)
     with database.connect_database() as connection:
         connection.read_only = True
