@@ -24,6 +24,28 @@ const original = ['A','B','C','D','E'].map((text,i)=>({text,id:`c0${i+1}`,vector
 const updated = [{text:'A',id:'c01',vector:'vA'},{text:'C',id:'c03',vector:'vC',cls:'blue'},{text:'B2',id:'c06',vector:'vB2',cls:'blue'},{text:'E',id:'c05',vector:'vE',cls:'blue'},{text:'A',id:'c07',vector:'vA',cls:'blue'}];
 const canonicalPath = 'submission-for-week4';
 const longPath = 'long-documents/2026-12-11-';
+const saveDiagram = `<svg class="save-diagram" viewBox="0 0 1100 625" role="img" aria-labelledby="save-diagram-title save-diagram-desc">
+<title id="save-diagram-title">Luồng save_document</title>
+<desc id="save-diagram-desc">Đầu vào đã có document, kế hoạch chunks và vectors. Kiểm tra đầu vào trước transaction. Trong transaction: ghi document và kiểm tra version, khóa và kiểm tra chunks, lưu và kiểm tra vectors, xóa chunks cũ, cập nhật vị trí, thêm chunks mới. Thành công thì commit và trả version; lỗi trong transaction thì rollback rồi báo lỗi.</desc>
+<defs><marker id="save-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#275de5"/></marker></defs>
+<rect class="save-boundary" x="15" y="130" width="780" height="350" rx="14"/>
+<text x="550" y="161" class="save-label">Transaction</text>
+<g class="save-paths"><path d="M355 42H410"/><path d="M690 42H810"/><path d="M550 74V105H147V185"/><path d="M255 217H295"/><path d="M510 217H550"/><path d="M657 250V310"/><path d="M550 342H510"/><path d="M295 342H255"/><path d="M147 375V525"/><path d="M255 555H295"/><path d="M795 342H845"/><path d="M950 310V74"/></g>
+<text x="751" y="99" class="save-condition">Không hợp lệ</text>
+<text x="950" y="412" class="save-condition">Có lỗi trong transaction</text>
+<g class="save-box"><rect x="35" y="10" width="320" height="64" rx="8"/><text x="195" y="36"><tspan x="195">Document · kế hoạch chunks</tspan><tspan x="195" dy="25">Vectors đã chuẩn bị</tspan></text></g>
+<g class="save-box"><rect x="410" y="10" width="280" height="64" rx="8"/><text x="550" y="48">Kiểm tra đầu vào</text></g>
+<g class="save-box"><rect x="810" y="10" width="240" height="64" rx="8"/><text x="930" y="48">Báo lỗi</text></g>
+<g class="save-box"><rect x="40" y="185" width="215" height="65" rx="8"/><text x="147" y="211"><tspan x="147">1 · Ghi document</tspan><tspan x="147" dy="25">Kiểm tra version</tspan></text></g>
+<g class="save-box"><rect x="295" y="185" width="215" height="65" rx="8"/><text x="402" y="211"><tspan x="402">2 · Khóa và kiểm tra</tspan><tspan x="402" dy="25">chunks hiện tại</tspan></text></g>
+<g class="save-box"><rect x="550" y="185" width="215" height="65" rx="8"/><text x="657" y="211"><tspan x="657">3 · Lưu vectors mới</tspan><tspan x="657" dy="25">Kiểm tra đủ vectors</tspan></text></g>
+<g class="save-box"><rect x="550" y="310" width="215" height="65" rx="8"/><text x="657" y="336"><tspan x="657">4 · Xóa chunks</tspan><tspan x="657" dy="23">không còn dùng</tspan></text></g>
+<g class="save-box"><rect x="295" y="310" width="215" height="65" rx="8"/><text x="402" y="348">5 · Sửa vị trí chunks</text></g>
+<g class="save-box"><rect x="40" y="310" width="215" height="65" rx="8"/><text x="147" y="348">6 · Thêm chunks mới</text></g>
+<g class="save-box save-success"><rect x="40" y="525" width="215" height="60" rx="8"/><text x="147" y="562">Commit</text></g>
+<g class="save-box"><rect x="295" y="525" width="250" height="60" rx="8"/><text x="420" y="562">Trả version mới</text></g>
+<g class="save-box save-rollback"><rect x="845" y="310" width="210" height="65" rx="8"/><text x="950" y="348">Rollback</text></g>
+</svg>`;
 const html = [
 slide('rag','Week 4 — RAG',rag(),true),
 slide('pipeline','Luồng RAG',`<div class="lane"><span class="lane-label">Dữ liệu</span>${flow(['JSON','Chunk','Embedding','PostgreSQL'])}</div>${rag()}<div class="actions">${action('pipeline','Xem các bước')}${badge('FastAPI · /ask')}${badge('pgvector · EC2')}</div>`),
@@ -40,9 +62,10 @@ slide('rerank','Reranking',`<div class="flow tool-flow">${node('10 đoạn','Cù
 slide('comparison','Kết hợp các cải tiến',`<div class="tabs" role="group" aria-label="Giai đoạn đo"><button data-compare="0" aria-pressed="true">10 candidates</button><button data-compare="1" aria-pressed="false">5 passage cuối</button></div><div id="comparison-bars" aria-live="polite"></div><div class="actions">${badge('40 câu tự nhiên · đủ evidence')}${action('comparison','Phạm vi so sánh')}</div>`),
 slide('demo','Hỏi đáp và nguồn',`<div class="case-label">${badge('Kết quả thật đã lưu','blue')}<a href="http://127.0.0.1:8004/login" target="_blank" rel="noopener">Mở ứng dụng ↗</a></div><div class="paper"><div id="demo-question" class="question"></div><div id="demo-answer" class="big-answer"></div><details class="citation"><summary>REQ-04 · v1 · 0–485</summary><pre id="demo-passage"></pre></details></div><div class="actions">${action('demo','Các thao tác demo')}${source(canonicalPath+'/artifacts/canonical/cases/RAG-01.json','Case RAG-01')}</div>`),
 slide('evaluation','Kết quả 30 cases',`<div class="score-cards"><div class="score-card"><h3>Khớp rag_gold</h3><div class="score-value">${E.gold_alignment.outcomes.percent}<small>% · ${E.gold_alignment.outcomes.correct}/${E.gold_alignment.outcomes.total}</small></div>${dots(E.gold_alignment.outcomes.correct,30)}<div class="threshold"><div class="fill" style="width:${E.gold_alignment.outcomes.percent}%"></div><i class="target" style="left:85%"></i></div><div class="threshold-label"><span>24 fact · 4 abstain · 2 deny</span><span>Mục tiêu ≥85%</span></div></div><div class="score-card"><h3>Citation support</h3><div class="score-value">${E.gold_alignment.citation_support.percent.toLocaleString('vi-VN',{maximumFractionDigits:1})}<small>% · 51/56</small></div><div class="threshold"><div class="fill" style="width:${E.gold_alignment.citation_support.percent}%"></div><i class="target" style="left:90%"></i></div><div class="threshold-label"><span>51/56</span><span>Mục tiêu ≥90%</span></div></div></div><div class="actions">${badge('PASS · rag_gold','blue')}${badge('4/4 abstain')}${badge('2/2 denial · helper')}${badge('0/30 foreign passages')}${action('evaluation','Cách chấm')}${source(canonicalPath+'/gold_alignment_review.md','Đối chiếu 30 cases')}</div>`),
-slide('gate','Độ trễ và chi phí',`<div class="tabs" role="group" aria-label="Số liệu vận hành"><button data-metrics="latency" aria-pressed="true">Độ trễ</button><button data-metrics="cost" aria-pressed="false">Chi phí</button></div><div id="metrics-table" aria-live="polite"></div>`)
+slide('gate','Độ trễ và chi phí',`<div class="tabs" role="group" aria-label="Số liệu vận hành"><button data-metrics="latency" aria-pressed="true">Độ trễ</button><button data-metrics="cost" aria-pressed="false">Chi phí</button></div><div id="metrics-table" aria-live="polite"></div>`),
+slide('appendix','Phụ lục',`<div class="tabs" role="group" aria-label="Nội dung phụ lục"><button data-appendix="transaction" aria-pressed="true">Transaction</button><button data-appendix="save" aria-pressed="false">save_document</button></div><div id="appendix-transaction"><div class="transaction">${flow(['Cập nhật document','Xóa chunks không còn dùng','Thêm chunks mới'])}</div><div class="branches"><div class="branch"><strong>Commit</strong><span>Tất cả thành công</span></div><div class="branch fail"><strong>Rollback</strong><span>Có lỗi → giữ dữ liệu trước đó</span></div></div><div class="actions">${action('transaction-appendix','Giải thích')}</div></div><div id="appendix-save" hidden><div class="svg-scroll">${saveDiagram}</div><div class="actions">${action('save-document','Luồng lưu')}<a href="../ingestion/storage.py" target="_blank" rel="noopener">Code save_document</a></div></div>`)
 ];
-const presentationOrder = ['evaluation','rag','pipeline','generation','uncertainty','demo','permissions','rewrite','rerank','comparison','database','create','update','unchanged','delete','gate'];
+const presentationOrder = ['evaluation','rag','pipeline','generation','uncertainty','demo','permissions','rewrite','rerank','comparison','database','create','update','unchanged','delete','gate','appendix'];
 const slideHtml = new Map(sectionList.map((section, i) => [section.id, html[i]]));
 sectionList.sort((a,b) => presentationOrder.indexOf(a.id)-presentationOrder.indexOf(b.id));
 document.querySelector('#slides').innerHTML = sectionList.map(section => slideHtml.get(section.id)).join('');
@@ -50,6 +73,8 @@ document.querySelector('#position').textContent = `01 / ${sectionList.length}`;
 
 // Details stay out of the presentation's main reading path.
 const details = {
+ 'transaction-appendix':['Transaction',`<p>Khi cập nhật document, hệ thống có thể phải sửa nội dung, xóa các chunk cũ và thêm chunk mới. Những thay đổi này cần được lưu cùng nhau để dữ liệu khớp với nhau.</p><p>Nếu document đã cập nhật nhưng chunks chưa được cập nhật đầy đủ, tìm kiếm có thể trả nội dung cũ hoặc thiếu dữ liệu.</p><p>Transaction bao quanh các thao tác ghi của một document: tất cả thành công thì commit; có lỗi thì rollback, giữ trạng thái trước đó. Phần chia chunk và chuẩn bị embedding được làm trước khi mở transaction lưu.</p>`],
+ 'save-document':['Luồng save_document',`<ol><li>Kiểm tra document, project, kế hoạch chunks, vectors và connection trước khi lưu.</li><li>Mở transaction; thêm hoặc cập nhật document theo version dự kiến.</li><li>Khóa và kiểm tra chunks hiện tại khớp kế hoạch đã chuẩn bị.</li><li>Lưu vectors mới và kiểm tra đủ vectors cho các chunks.</li><li>Xóa bản ghi chunk không còn dùng, sửa vị trí các chunk giữ lại và thêm chunk mới. Chunk không đổi không bị ghi lại.</li><li>Thành công thì commit, trả version mới. Bất kỳ lỗi trong transaction đều rollback toàn bộ thay đổi của lượt lưu này.</li></ol><p>Hàm chỉ lưu database, không gọi model tạo embedding. Mỗi document được lưu riêng.</p>`],
  pipeline:['Luồng RAG',`<p>Retrieval: kiểm tra user/project, rewrite tùy chọn, embed và truy xuất trong SQL, rerank tùy chọn. Augmentation: gắn source labels vào prompt có giới hạn context. Generation: model sinh claims, Python kiểm tra cấu trúc và resolve citations.</p><p>Baseline là exact cosine, không dùng HNSW/cutoff Week 3.</p><div class="sources"><a href="../api.py">API</a><a href="../rag/search.py">Search</a></div>`],
  permissions:['Luồng token',`<p>Đăng ký hoặc đăng nhập: server trả token gốc cho trình duyệt, lưu trong localStorage; DB chỉ lưu hash token.</p><p>Mỗi request gửi token lên. Server hash lại để tra DB, kiểm tra còn hạn/chưa thu hồi, xác định user và kiểm tra quyền project. SQL tìm trong project được phép trước top-k.</p><p>Token không hợp lệ: 401. Không có quyền project: 403.</p>`],
  schema:['Schema Week 4',`<pre>${esc(E.schema)}</pre>`],
@@ -146,3 +171,10 @@ function metricsTable(kind){
 }
 document.querySelectorAll('[data-metrics]').forEach(b=>b.addEventListener('click',()=>metricsTable(b.dataset.metrics)));
 metricsTable('latency');
+
+document.querySelectorAll('[data-appendix]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.appendix;
+  pressed('[data-appendix]',selected);
+  document.querySelector('#appendix-transaction').hidden=selected!=='transaction';
+  document.querySelector('#appendix-save').hidden=selected!=='save';
+}));

@@ -1,0 +1,15 @@
+{
+  "evidence_kind": "mocked",
+  "suite": "supplemental",
+  "as_of": "2026-12-11",
+  "fixtures_sha256": "c7e08f72d0434e836e22748e99f7a3f099ec3ecf5dfce7d546abf13f1ed9b810",
+  "issues_sha256": "bbb4f6913ec9fae731bdd6685ce22c85cf65c474f743b812846caad0c710dd38",
+  "fixture_limit": "Generated public natural-language scenarios; not hidden mentor cases.",
+  "identity_method": "Scripted trusted actors; helper access checks. HTTP bearer auth is tested separately.",
+  "authorization_setup": "authorized=false uses a reader with no membership; labels are setup only.",
+  "budget": {
+    "max_requests": 0,
+    "max_input_tokens": 0,
+    "max_output_tokens": 0
+  }
+}

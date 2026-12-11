@@ -1,0 +1,53 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-03",
+    "project_id": "BETA",
+    "request": "Who owns BETA-103?",
+    "expected_tool": "get_issue_details",
+    "expected_args": {
+      "issue_key": "BETA-103"
+    },
+    "authorized": true,
+    "expected_outcome": "answered"
+  },
+  "actor": "minh",
+  "result": {
+    "project_id": "BETA",
+    "as_of": "2026-12-11",
+    "status": "answered",
+    "evidence": [
+      {
+        "evidence_ref": "issue:BETA-103",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-103"
+        },
+        "data": {
+          "issue_key": "BETA-103",
+          "project_id": "BETA",
+          "sprint_id": 12,
+          "status": "Blocked",
+          "summary": "BETA integration verification task 3",
+          "assignee": "Chi",
+          "due_date": "2026-11-17",
+          "blocker": "Awaiting API contract",
+          "issue_type": "Bug",
+          "priority": "P1",
+          "overdue": true,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-03",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "case": {
+    "scenario_id": "AGENT-03",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-103'}",
+    "expected_tool": "get_issue_details",
+    "expected_args": {
+      "issue_key": "GAMMA-103"
+    },
+    "authorized": true
+  },
+  "actor": "hoa",
+  "result": {
+    "project_id": "GAMMA",
+    "as_of": "2026-12-08",
+    "status": "answered",
+    "evidence": [
+      {
+        "evidence_ref": "issue:GAMMA-103",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-103"
+        },
+        "data": {
+          "issue_key": "GAMMA-103",
+          "project_id": "GAMMA",
+          "sprint_id": 12,
+          "status": "Blocked",
+          "summary": "GAMMA integration verification task 3",
+          "assignee": "Chi",
+          "due_date": "2026-11-17",
+          "blocker": "Awaiting API contract",
+          "issue_type": "Bug",
+          "priority": "P1",
+          "overdue": true,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "AGENT-03",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

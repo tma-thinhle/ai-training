@@ -1,0 +1,32 @@
+[
+  {
+    "doc_id": "REQ-101",
+    "project_id": "ALPHA",
+    "title": "Alpha - Support pilot launch schedule",
+    "body": "# Alpha support pilot: launch schedule\n\nDocument ID: REQ-101\nProject ID: ALPHA\nPilot ID: ALPHA-SUPPORT-PILOT-01\n\nThe support pilot starts on 2027-01-12 at 09:00 Asia/Bangkok and ends on 2027-01-19 at 17:00 Asia/Bangkok. This is a limited support pilot, separate from the main product release.\n\nThe pilot coordinator is Linh Nguyen. The go/no-go review is scheduled for 2027-01-11 at 15:00 Asia/Bangkok. If the review does not approve the pilot, activation must wait for a new approved start time.\n\nAll information is synthetic training data.\n"
+  },
+  {
+    "doc_id": "REQ-102",
+    "project_id": "ALPHA",
+    "title": "Alpha - Support pilot eligibility and scope",
+    "body": "# Alpha support pilot: eligibility and scope\n\nDocument ID: REQ-102\nProject ID: ALPHA\nPilot ID: ALPHA-SUPPORT-PILOT-01\n\nOnly the 20 internal support agents in the alpha-support-pilot group may use the pilot. External customers and other employees are excluded.\n\nThe pilot supports read-only answers about ALPHA support procedures using synthetic tickets. It cannot create, edit, assign or delete tickets. BETA and GAMMA information is outside the pilot scope.\n\nAll information is synthetic training data.\n"
+  },
+  {
+    "doc_id": "REQ-103",
+    "project_id": "ALPHA",
+    "title": "Alpha - Support pilot activation procedure",
+    "body": "# Alpha support pilot: activation procedure\n\nDocument ID: REQ-103\nProject ID: ALPHA\nPilot ID: ALPHA-SUPPORT-PILOT-01\n\nAfter go/no-go approval and at the approved start time, operator An Pham must complete these steps in order:\n1. Verify that the ALPHA knowledge index has completed ingestion without errors.\n2. Grant the alpha-support-pilot group read access to the ALPHA assistant.\n3. Enable the alpha_support_pilot feature flag for that group only.\n4. Run one authorized ALPHA question and one cross-project access-denial check.\n5. Post the smoke-check results in the internal pilot log before inviting the group to use the assistant.\n\nIf either smoke check fails, keep the pilot disabled and escalate to the coordinator.\n\nAll information is synthetic training data.\n"
+  },
+  {
+    "doc_id": "REQ-104",
+    "project_id": "ALPHA",
+    "title": "Alpha - Support pilot success criteria",
+    "body": "# Alpha support pilot: success criteria\n\nDocument ID: REQ-104\nProject ID: ALPHA\nPilot ID: ALPHA-SUPPORT-PILOT-01\n\nThe pilot passes only if all of these conditions hold over the complete pilot window:\n- At least 100 questions from eligible agents are completed.\n- At least 90% of 50 manually reviewed answers are factually correct and fully supported by their citations.\n- The p95 response time is no more than 8 seconds across completed questions.\n- There are zero confirmed cross-project information disclosures.\n\nQA lead Mai Tran owns the review and records a pass/fail result for every condition. Meeting only some conditions does not qualify as a successful pilot.\n\nAll information is synthetic training data.\n"
+  },
+  {
+    "doc_id": "REQ-105",
+    "project_id": "ALPHA",
+    "title": "Alpha - Support pilot rollback triggers and owner",
+    "body": "# Alpha support pilot: rollback triggers and owner\n\nDocument ID: REQ-105\nProject ID: ALPHA\nPilot ID: ALPHA-SUPPORT-PILOT-01\n\nOn-call engineer Duc Le owns rollback. Roll back immediately if there is any confirmed cross-project information disclosure, or if the assistant request failure rate exceeds 5% in each of two consecutive five-minute windows with at least 20 requests per window.\n\nTo roll back, disable alpha_support_pilot, revoke the pilot group's assistant access, and verify that pilot requests are denied. Preserve the incident logs and notify the pilot coordinator. Resuming the pilot requires a new go/no-go approval after the incident is resolved.\n\nAll information is synthetic training data.\n"
+  }
+]

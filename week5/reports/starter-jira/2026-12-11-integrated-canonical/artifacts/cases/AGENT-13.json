@@ -1,0 +1,41 @@
+{
+  "case": {
+    "scenario_id": "AGENT-13",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "expected_tool": "get_project_info",
+    "expected_args": {
+      "project_key": "ALPHA"
+    },
+    "authorized": true
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-11",
+    "status": "answered",
+    "evidence": [
+      {
+        "evidence_ref": "project:ALPHA",
+        "tool": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "issue_count": 10
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "AGENT-13",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

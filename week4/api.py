@@ -294,3 +294,10 @@ def ask(request: AskRequest, runtime: AskRuntime = Depends(get_ask_runtime),
     except (database.DatabaseConfigurationError, database.DatabaseConnectionError,
             psycopg.Error, ValueError, KeyError, TypeError, costs.CostLoggingError):
         raise HTTPException(503, "Question answering is unavailable.") from None
+
+
+# Week 5 extends this app; account, web and RAG routes keep their existing helpers.
+from week5.api import create_router as _create_jira_router
+
+app.include_router(_create_jira_router(authenticate=get_current_user,
+                                      check_access=_check_project_access, bearer=bearer))
