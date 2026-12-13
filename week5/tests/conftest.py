@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from week5.jira.client import JiraClient
-from week5.jira.tools import ToolService, ToolTrace
+from week5.jira.tools import RequestContext, ToolTrace
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -37,7 +37,7 @@ def service(tmp_path, issues):
         return httpx.Response(200, json={"project_key": project, "issue_count": len(rows)})
 
     client = JiraClient(transport=httpx.MockTransport(handle), sleep=Mock())
-    result = ToolService(project_id="ALPHA", as_of=date(2026, 12, 8), client=client,
+    result = RequestContext(project_id="ALPHA", as_of=date(2026, 12, 8), jira_client=client,
         authorize=Mock(), trace=ToolTrace(tmp_path / "tools.jsonl"))
     result.requests = requests
     yield result

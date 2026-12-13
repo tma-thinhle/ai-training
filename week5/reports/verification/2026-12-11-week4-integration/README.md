@@ -1,4 +1,8 @@
-# Week 5 - integration with current Week 4
+# Historical Week 5 integration — retired
+
+Current rule: Week 5 is standalone. Never connect it to Week 4; reference Week 4's
+logic only at the user's explicit request. The following measurements describe the
+old architecture, not the current app. Original artifacts are unchanged.
 
 Data: latest Week 4 application at 36fac18, 30 unchanged starter Jira issues,
 20 canonical agent cases and nine separately generated supplemental cases.

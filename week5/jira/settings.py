@@ -1,15 +1,16 @@
-"""Jira-only opt-in; Week 4 answering permission never enables agent calls."""
+"""Week 5 configuration, loaded only from its own .env and process environment."""
 
 import os
+from pathlib import Path
 
 from dotenv import dotenv_values
 from openai import AsyncOpenAI
 
-from week4.infra.database import CONFIG_PATH
-from .agent import CallBudget
+from .runtime import CallBudget
 
-NAMES = ("OPENAI_API_KEY", "WEEK5_ENABLE_MODEL_CALLS", "WEEK5_AGENT_MODEL", "WEEK4_ANSWER_MODEL",
-         "OPENAI_MODEL", "WEEK5_MAX_REQUESTS", "WEEK5_MAX_INPUT_TOKENS", "WEEK5_MAX_OUTPUT_TOKENS",
+CONFIG_PATH = Path(__file__).resolve().parents[1] / ".env"
+NAMES = ("OPENAI_API_KEY", "WEEK5_ENABLE_MODEL_CALLS", "WEEK5_AGENT_MODEL",
+         "WEEK5_MAX_REQUESTS", "WEEK5_MAX_INPUT_TOKENS", "WEEK5_MAX_OUTPUT_TOKENS",
          "JIRA_BASE_URL")
 
 
@@ -20,10 +21,6 @@ def load_settings():
 
 def configured_runtime(settings):
     model = settings.get("WEEK5_AGENT_MODEL")
-    if model is None:
-        model = settings.get("WEEK4_ANSWER_MODEL")
-    if model is None:
-        model = settings.get("OPENAI_MODEL")
     if settings.get("WEEK5_ENABLE_MODEL_CALLS") != "1" or not isinstance(model, str) or not model.strip():
         raise ValueError("Jira agent is not enabled.")
     budget = CallBudget(*(int(settings.get(name) or "0") for name in

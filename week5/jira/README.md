@@ -12,6 +12,11 @@ authorization before and after HTTP. Returned keys/project/sprint and data shape
 must match the request. Each API request also rechecks its bearer token before
 each model turn, before/after tools, and before returning results.
 
+The three operations are explicit methods on one `RequestContext`, which holds
+the project, date, Jira client, budget and collected evidence. The SDK binds these
+methods directly. Shared `_read` and `_save` helpers handle repeated checks;
+`invoke`/`invoke_json` remain only as adapters for scripted evaluations and tests.
+
 `analysis.py` computes flags using an explicit calendar date. An issue is overdue
 when unfinished and its due date is earlier than `as_of`; due today is not overdue.
 An unfinished issue is blocked when its status is `Blocked` or its blocker field
@@ -26,6 +31,9 @@ Write/secret requests should be refused; missing IDs should request clarificatio
 Tool text is explicitly untrusted. Real-model refusal and selection quality need
 separate execution; mocked tests do not measure these behaviors in a model.
 
+`runtime.py` contains model-call metering, budget checks and the SDK model adapter.
+They are separate from the tool/conversation flow in `agent.py`.
+
 Jira timeouts and 429/502/503/504 responses have at most three attempts, with two
 small waits. Permanent errors and redirects have no retries. Reads use a five-second
 HTTP timeout, at most 200 issues and a bounded response body. There are at most six
@@ -33,9 +41,13 @@ tool calls per request. SDK turns have explicit request/input/output limits; mod
 calls have no automatic provider retries. Failure is distinct from a valid empty
 result, refusal or request for clarification.
 
-The router in [../api.py](../api.py) receives the current Week 4 bearer and
-membership checks. Database settings, cost logging and price snapshots come from
-`week4/infra/`. The original `/ask` flow, web routes and schema remain in place.
+The standalone app in [../api.py](../api.py) uses Week 5's own bearer token registry
+and project checks in `../auth.py`. Cost logging, token estimates and the price
+snapshot live in `../infra/`. Settings load `week5/.env` and explicit process
+environment values. No database or other week's app is involved.
+
+Never connect Week 5 to Week 4. Refer to Week 4's logic only if the user explicitly
+asks; a teaching reference is not permission to share runtime code or resources.
 
 SDK tracing/export is disabled. Local `tools.jsonl` records validated IDs, tool
 names, outcome and returned issue keys, omitting raw user/model text and secrets.

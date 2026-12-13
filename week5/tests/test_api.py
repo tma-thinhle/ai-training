@@ -1,11 +1,10 @@
-from unittest.mock import AsyncMock, MagicMock, Mock
+from unittest.mock import AsyncMock, Mock
 
 from fastapi.testclient import TestClient
 import pytest
 
-from week4 import api as app_api, auth
-from week4.infra import costs, database
-from week5 import api
+from week5 import api, auth
+from week5.infra import costs
 from week5.jira import agent, settings
 from week5.jira.client import JiraNotFound, JiraUnavailable
 from week5.jira.models import AnalysisResponse
@@ -18,13 +17,7 @@ BODY = {"project_id": "ALPHA", "question": "Find sprint 12 blockers", "as_of": "
 @pytest.fixture
 def flow(monkeypatch, tmp_path):
     authenticate = Mock(return_value="linh")
-    # Keep the actual bearer dependency in the inherited suite. This slice tests
-    # routing/authorization/model lifetime with a controlled authenticated identity.
-    app_api.app.dependency_overrides[app_api.get_current_user] = lambda: "linh"
-    # Runtime rechecks use the real current-user function with fake token storage.
-    connection = MagicMock()
-    monkeypatch.setattr(database, "connect_database", Mock(return_value=connection))
-    monkeypatch.setattr(auth, "find_token_record", Mock(return_value=None))
+    # Keep the real bearer dependency; replace only the local credential lookup.
     monkeypatch.setattr(auth, "verify_token", authenticate)
     gate = Mock()
     monkeypatch.setattr(auth, "require_project_access", gate)
@@ -42,19 +35,18 @@ def flow(monkeypatch, tmp_path):
                                                       status="needs_input", evidence=[]))
     monkeypatch.setattr(agent, "analyze", analyze)
     monkeypatch.setattr(api, "JIRA_RUNS_ROOT", tmp_path / "runs")
-    with TestClient(app_api.app) as http:
+    with TestClient(api.app) as http:
         yield Mock(http=http, gate=gate, authenticate=authenticate, settings=configured,
                    provider=provider, factory=factory, jira=jira, jira_factory=jira_factory,
                    analyze=analyze, root=tmp_path / "runs")
-    app_api.app.dependency_overrides.clear()
 
 
-def test_new_route_preserves_existing_routes_and_keeps_billing_private(flow):
+def test_standalone_route_keeps_billing_private(flow):
     response = flow.http.post("/analyze-jira", json=BODY, headers=HEADERS)
     assert response.status_code == 200
     assert set(response.json()) == {"project_id", "as_of", "status", "evidence"}
     assert "dummy-secret" not in response.text
-    assert set(app_api.app.openapi()["paths"]) >= {"/me", "/ask", "/analyze-jira", "/login", "/signup", "/logout"}
+    assert set(api.app.openapi()["paths"]) == {"/analyze-jira"}
     assert list(flow.root.glob("*/requests.jsonl")) and list(flow.root.glob("*/cost_summary.json"))
     flow.provider.close.assert_awaited_once()
     flow.jira.close.assert_called_once()
@@ -76,6 +68,24 @@ def test_disabled_calls_never_construct_a_provider_or_jira(flow):
     assert response.status_code == 503
     flow.factory.assert_not_called()
     flow.jira_factory.assert_not_called()
+
+
+def test_jira_setup_failure_still_closes_model_client(flow):
+    flow.jira_factory.side_effect = RuntimeError("private setup error")
+    response = flow.http.post("/analyze-jira", json=BODY, headers=HEADERS)
+    assert response.status_code == 503 and "private" not in response.text
+    flow.provider.close.assert_awaited_once()
+    flow.analyze.assert_not_called()
+    assert list(flow.root.glob("*/cost_summary.json"))
+
+
+def test_model_setup_failure_still_finalizes_logs(flow):
+    flow.factory.side_effect = RuntimeError("private credentials")
+    response = flow.http.post("/analyze-jira", json=BODY, headers=HEADERS)
+    assert response.status_code == 503 and "private" not in response.text
+    flow.jira_factory.assert_not_called()
+    flow.analyze.assert_not_called()
+    assert list(flow.root.glob("*/cost_summary.json"))
 
 
 @pytest.mark.parametrize("updates", [{"user_id": "admin"}, {"project_id": "../BETA"},
@@ -100,7 +110,7 @@ def test_upstream_and_provider_errors_are_safe_and_close_both_clients(flow, erro
 
 
 def test_final_revocation_prevents_returning_results(flow):
-    flow.authenticate.side_effect = api.HTTPException(401, "Invalid or inactive token.")
+    flow.authenticate.side_effect = ["linh", PermissionError("Revoked")]
     response = flow.http.post("/analyze-jira", json=BODY, headers=HEADERS)
     assert response.status_code == 401 and "evidence" not in response.json()
 
@@ -117,13 +127,13 @@ def test_tools_recheck_the_actual_bearer_inside_long_request(flow):
         return AnalysisResponse(project_id="ALPHA", as_of="2026-12-08", status="needs_input", evidence=[])
     flow.analyze.side_effect = use_tool
     assert flow.http.post("/analyze-jira", json=BODY, headers=HEADERS).status_code == 200
-    assert flow.authenticate.call_count == 2 and flow.gate.call_count == 3
+    assert flow.authenticate.call_count == 3 and flow.gate.call_count == 3
 
 
-def test_unauthed_jira_route_reuses_real_bearer_dependency_before_settings(monkeypatch):
+def test_unauthed_jira_route_rejects_before_settings(monkeypatch):
     configured = Mock()
     monkeypatch.setattr(settings, "load_settings", configured)
-    with TestClient(app_api.app) as http:
+    with TestClient(api.app) as http:
         response = http.post("/analyze-jira", json=BODY)
     assert response.status_code == 401
     configured.assert_not_called()
@@ -140,10 +150,12 @@ def test_week4_opt_in_cannot_enable_jira_model_work(flag):
             "WEEK4_ENABLE_MODEL_CALLS": "1", "WEEK4_ANSWER_MODEL": "gpt-6-luna"})
 
 
-def test_model_fallback_reuses_week4_settings_but_explicit_blank_fails():
+def test_model_requires_explicit_week5_setting_without_fallback():
     config = {"WEEK5_ENABLE_MODEL_CALLS": "1", "WEEK4_ANSWER_MODEL": "existing-model",
         "WEEK5_MAX_REQUESTS": "4", "WEEK5_MAX_INPUT_TOKENS": "16000", "WEEK5_MAX_OUTPUT_TOKENS": "4096"}
-    assert settings.configured_runtime(config)[0] == "existing-model"
+    with pytest.raises(ValueError):
+        settings.configured_runtime(config)
+    assert settings.configured_runtime({**config, "WEEK5_AGENT_MODEL": "own-model"})[0] == "own-model"
     with pytest.raises(ValueError):
         settings.configured_runtime({**config, "WEEK5_AGENT_MODEL": ""})
 

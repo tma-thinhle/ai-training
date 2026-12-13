@@ -95,6 +95,10 @@ def test_trace_failure_stops_work(service):
     service.trace.append = Mock(side_effect=TraceError("Unavailable"))
     with pytest.raises(TraceError):
         service.invoke("get_project_info", {"project_key": "ALPHA"})
+    assert isinstance(service.failure, TraceError)
+    with pytest.raises(TraceError):
+        service.get_issue_details("ALPHA-103")
+    assert len(service.requests) == 1
 
 
 def test_tool_limit_bounds_repeated_work(service):

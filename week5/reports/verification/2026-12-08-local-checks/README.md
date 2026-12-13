@@ -1,5 +1,9 @@
 # Week 5 - offline verification
 
+Historical record only. Current Week 5 is standalone; never connect it to Week 4.
+Reference Week 4's logic only at the user's explicit request. Measurements below
+do not verify the current architecture.
+
 Data: existing repository tests, 20 unchanged canonical agent cases, nine generated
 supplemental cases and 30 synthetic Jira issues.
 

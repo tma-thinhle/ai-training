@@ -14,8 +14,8 @@ from agents.items import ModelResponse
 from agents.usage import Usage
 from openai.types.responses import ResponseFunctionToolCall, ResponseOutputMessage, ResponseOutputText
 
-from week4.infra import costs
-from week5.jira import agent
+from week5.infra import costs
+from week5.jira import agent, runtime
 
 
 def test_real_sdk_runs_a_tool_then_validates_and_meters_the_final_decision(service, tmp_path, monkeypatch):
@@ -43,8 +43,8 @@ def test_real_sdk_runs_a_tool_then_validates_and_meters_the_final_decision(servi
     from agents.models import openai_responses
     monkeypatch.setattr(openai_responses, "OpenAIResponsesModel", lambda **kwargs: model)
     with costs.CostLog(tmp_path / "sdk-costs", evidence_kind="mocked") as log:
-        result = asyncio.run(agent.analyze("Analyze sprint 12", service, client=Mock(), model="gpt-6-luna",
-            log=log, budget=agent.CallBudget(4, 16000, 4096), reference_id="sdk-test"))
+        result = asyncio.run(agent.analyze("Analyze sprint 12", service, model_client=Mock(), model="gpt-6-luna",
+            log=log, budget=runtime.CallBudget(4, 16000, 4096), reference_id="sdk-test"))
     assert result.status == "answered" and result.evidence[0]["data"]["sprint_id"] == 12
     assert model.calls == 2 and costs.summarize(log.directory)["requests"] == 2
 
@@ -84,8 +84,8 @@ def test_real_sdk_and_openai_client_round_trip_over_local_fake_http(service, tmp
     async def execute(log):
         async with AsyncOpenAI(api_key="public-dummy-key", max_retries=0,
                 http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))) as client:
-            return await agent.analyze("Analyze sprint 12", service, client=client, model="gpt-6-luna",
-                log=log, budget=agent.CallBudget(4, 16000, 4096), reference_id="fake-http")
+            return await agent.analyze("Analyze sprint 12", service, model_client=client, model="gpt-6-luna",
+                log=log, budget=runtime.CallBudget(4, 16000, 4096), reference_id="fake-http")
 
     with costs.CostLog(tmp_path / "fake-http", evidence_kind="mocked") as log:
         result = asyncio.run(execute(log))
@@ -107,8 +107,8 @@ def test_real_sdk_aborts_foreign_tool_before_jira_and_another_model_turn(service
     async def execute(log):
         async with AsyncOpenAI(api_key="public-dummy-key", max_retries=0,
                 http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))) as client:
-            return await agent.analyze("Analyze ALPHA", service, client=client, model="gpt-6-luna",
-                log=log, budget=agent.CallBudget(4, 16000, 4096), reference_id="foreign-tool")
+            return await agent.analyze("Analyze ALPHA", service, model_client=client, model="gpt-6-luna",
+                log=log, budget=runtime.CallBudget(4, 16000, 4096), reference_id="foreign-tool")
 
     with costs.CostLog(tmp_path / "denied-http", evidence_kind="mocked") as log:
         with pytest.raises(PermissionError):

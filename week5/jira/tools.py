@@ -1,6 +1,7 @@
 """Three scoped tools. Identity and authorization are trusted server callbacks."""
 
 from datetime import date, datetime, timezone
+from contextlib import contextmanager
 import json
 from pathlib import Path
 from typing import Callable
@@ -43,19 +44,22 @@ class ToolTrace:
             raise TraceError("Tool trace could not be saved.") from None
 
 
-class ToolService:
-    def __init__(self, *, project_id: str, as_of: date, client: JiraClient,
-                 authorize: Callable[[], None], trace: ToolTrace, max_calls: int = 6):
+class RequestContext:
+    """One request's scope, Jira connection, limits and collected evidence."""
+    def __init__(self, *, project_id: str, as_of: date, jira_client: JiraClient,
+                 authorize: Callable[[], None], trace: ToolTrace, max_calls: int = 6, budget=None):
         ProjectArgs(project_key=project_id)
         if type(as_of) is not date or not 1 <= max_calls <= 12:
             raise ValueError("Invalid tool limits/date.")
-        self.project_id, self.as_of, self.client = project_id, as_of, client
+        self.project_id, self.as_of, self.jira_client = project_id, as_of, jira_client
+        self.budget = budget
         self.authorize, self.trace, self.max_calls = authorize, trace, max_calls
         self.calls = 0
         self.evidence = {}
         self.failure = None
 
-    def invoke_json(self, name: str, raw: str) -> dict:
+    def parse_arguments(self, name: str, raw: str) -> dict:
+        """Reject ambiguous JSON before calling a tool or building a URL."""
         def unique(pairs):
             result = {}
             for key, value in pairs:
@@ -69,12 +73,73 @@ class ToolService:
             arguments = json.loads(raw, object_pairs_hook=unique)
         except (ValueError, TypeError):
             self.calls += 1
-            self.trace.append({"tool": name if name in ARGUMENTS else "unknown", "status": "failed",
+            self.failure = self.failure or ValueError("Tool arguments must be valid, unambiguous JSON.")
+            self._append_trace({"tool": name if name in ARGUMENTS else "unknown", "status": "failed",
                                "issue_keys": [], "error_type": "InvalidArguments"})
-            raise ValueError("Tool arguments must be valid, unambiguous JSON.") from None
-        return self.invoke(name, arguments)
+            raise self.failure from None
+        return self._validated_arguments(name, arguments)
+
+    def _validated_arguments(self, name: str, arguments: dict) -> dict:
+        """Check shapes before unpacking arguments into a named Python method."""
+        try:
+            if name not in ARGUMENTS:
+                raise ValueError("Unknown read-only tool.")
+            return ARGUMENTS[name].model_validate(arguments).model_dump()
+        except ValueError as error:
+            self.calls += 1
+            self.failure = self.failure or error
+            self._append_trace({"tool": name if name in ARGUMENTS else "unknown",
+                "status": "failed", "issue_keys": [], "error_type": type(self.failure).__name__})
+            raise self.failure
 
     def invoke(self, name: str, arguments: dict) -> dict:
+        """Evaluation adapter. The SDK calls the three named methods directly."""
+        methods = {"get_project_info": self.get_project_info,
+                   "get_sprint_issues": self.get_sprint_issues,
+                   "get_issue_details": self.get_issue_details}
+        args = self._validated_arguments(name, arguments)
+        return methods[name](**args)
+
+    def invoke_json(self, name: str, raw: str) -> dict:
+        return self.invoke(name, self.parse_arguments(name, raw))
+
+    def get_project_info(self, project_key: str) -> dict:
+        with self._read("get_project_info", {"project_key": project_key}) as row:
+            data = self.jira_client.get_project_info(project_key).model_dump()
+            return self._save(row, f"project:{project_key}", data)
+
+    def get_sprint_issues(self, project_key: str, sprint_id: int) -> dict:
+        arguments = {"project_key": project_key, "sprint_id": sprint_id}
+        with self._read("get_sprint_issues", arguments) as row:
+            issues = self.jira_client.get_sprint_issues(project_key, sprint_id)
+            data = {**arguments, **sprint_health(issues, self.as_of)}
+            row["issue_keys"] = [issue.issue_key for issue in issues]
+            return self._save(row, f"sprint:{project_key}:{sprint_id}", data)
+
+    def get_issue_details(self, issue_key: str) -> dict:
+        with self._read("get_issue_details", {"issue_key": issue_key}) as row:
+            issue = self.jira_client.get_issue_details(issue_key, self.project_id)
+            row["issue_keys"] = [issue.issue_key]
+            return self._save(row, f"issue:{issue.issue_key}", issue_finding(issue, self.as_of))
+
+    def _save(self, row: dict, ref: str, data: dict) -> dict:
+        self.authorize()
+        evidence = {"evidence_ref": ref, "tool": row["tool"],
+                    "arguments": row["arguments"], "data": data}
+        self.evidence[ref] = evidence
+        row["status"] = "succeeded"
+        return evidence
+
+    def _append_trace(self, row: dict):
+        try:
+            self.trace.append(row)
+        except Exception as error:
+            self.failure = error
+            raise
+
+    @contextmanager
+    def _read(self, name: str, arguments: dict):
+        """Shared checks and tracing around each explicit read-only operation."""
         # Invalid/foreign arguments never become URL paths or credential headers.
         row = {"tool": name if name in ARGUMENTS else "unknown", "status": "failed", "issue_keys": []}
         try:
@@ -91,25 +156,7 @@ class ToolService:
             if project != self.project_id:
                 raise PermissionError("Project access denied.")
             self.authorize()
-            if name == "get_project_info":
-                data = self.client.get_project_info(project).model_dump()
-                ref = f"project:{project}"
-            elif name == "get_sprint_issues":
-                issues = self.client.get_sprint_issues(project, args.sprint_id)
-                data = {"project_key": project, "sprint_id": args.sprint_id,
-                        **sprint_health(issues, self.as_of)}
-                ref = f"sprint:{project}:{args.sprint_id}"
-                row["issue_keys"] = [i.issue_key for i in issues]
-            else:
-                issue = self.client.get_issue_details(args.issue_key, project)
-                data = issue_finding(issue, self.as_of)
-                ref = f"issue:{issue.issue_key}"
-                row["issue_keys"] = [issue.issue_key]
-            self.authorize()
-            evidence = {"evidence_ref": ref, "tool": name, "arguments": args.model_dump(), "data": data}
-            self.evidence[ref] = evidence
-            row["status"] = "succeeded"
-            return evidence
+            yield row
         except Exception as error:
             self.failure = error
             row["error_type"] = type(error).__name__
@@ -118,4 +165,4 @@ class ToolService:
                 row["status"] = "denied"
             raise
         finally:
-            self.trace.append(row)
+            self._append_trace(row)

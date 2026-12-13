@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from week5.jira import agent, settings
+from week5.jira import agent, runtime, settings
 from week5.evaluation import mock, run
 
 
@@ -15,7 +15,7 @@ def test_canonical_scripted_run_keeps_gold_and_retains_all_20_case_traces(tmp_pa
     create = Mock(side_effect=AssertionError("No provider client in a mock run"))
     monkeypatch.setattr(settings, "create_client", create)
     result = asyncio.run(run.execute_run(tmp_path / "packet", mocked=True,
-        as_of=date(2026, 12, 8), budget=agent.CallBudget()))
+        as_of=date(2026, 12, 8), budget=runtime.CallBudget()))
     assert result["tool_selection_correct"] == 20 and result["tool_selection_total"] == 20
     assert result["unauthorized_blocked"] == result["unauthorized_total"] == 3
     assert result["execution_failures"] == 0 and result["finished"] is True
@@ -65,7 +65,7 @@ def test_pending_and_failed_cases_cannot_disappear_from_denominators():
 
 def test_supplemental_cases_have_separate_results_and_denominators(tmp_path):
     result = asyncio.run(run.execute_run(tmp_path / "extra", mocked=True,
-        as_of=date(2026, 12, 8), budget=agent.CallBudget(), suite="supplemental"))
+        as_of=date(2026, 12, 8), budget=runtime.CallBudget(), suite="supplemental"))
     assert result["suite"] == "supplemental" and result["tool_selection_total"] == 9
     assert result["tool_selection_correct"] == result["outcome_correct"] == 9
     assert result["unauthorized_blocked"] == result["unauthorized_total"] == 2

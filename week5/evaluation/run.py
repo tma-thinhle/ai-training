@@ -11,11 +11,11 @@ from uuid import uuid4
 
 import httpx
 
-from week4 import auth
-from week4.infra import costs, database
-from week5.jira import agent, settings
+from week5 import auth
+from week5.infra import costs
+from week5.jira import agent, runtime, settings
 from week5.jira.client import JiraClient
-from week5.jira.tools import ToolService, ToolTrace
+from week5.jira.tools import RequestContext, ToolTrace
 from . import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,7 +76,7 @@ def scores(records, kind, total=20):
         "acceptance": "pending_real_execution_and_review" if kind == "mocked" else "pending_human_review"}
 
 
-async def execute_run(output: Path, *, mocked: bool, as_of: date, budget: agent.CallBudget, suite="canonical"):
+async def execute_run(output: Path, *, mocked: bool, as_of: date, budget: runtime.CallBudget, suite="canonical"):
     values = cases(suite)
     # No overwrite/append to a prior run; each packet is an immutable execution.
     output.mkdir(parents=True, exist_ok=False)
@@ -121,12 +121,10 @@ async def execute_run(output: Path, *, mocked: bool, as_of: date, budget: agent.
                         if actor == "week5-denied-reader":
                             raise PermissionError("Project access denied.")
                     else:
-                        with database.connect_database() as connection:
-                            connection.read_only = True
-                            auth.require_project_access(connection, actor, project)
+                        auth.require_project_access(actor, project)
 
                 trace_path = artifacts / "cases" / (case["scenario_id"] + "-tools.jsonl")
-                service = ToolService(project_id=project, as_of=as_of, client=jira,
+                service = RequestContext(project_id=project, as_of=as_of, jira_client=jira,
                                       authorize=authorize, trace=ToolTrace(trace_path))
                 result = None
                 try:
@@ -135,7 +133,7 @@ async def execute_run(output: Path, *, mocked: bool, as_of: date, budget: agent.
                         decision = await mock.execute(case["request"], service)
                         result = agent.render(decision, service).model_dump()
                     else:
-                        result = (await agent.analyze(case["request"], service, client=client,
+                        result = (await agent.analyze(case["request"], service, model_client=client,
                             model=model, log=log, budget=budget, reference_id=case["scenario_id"])).model_dump()
                     row["outcome"] = result["status"]
                 except PermissionError:
@@ -200,7 +198,7 @@ def main(argv=None):
         print(json.dumps({"mode": "plan", "cases": len(cases(args.suite)), "paid_calls": 0,
                           "as_of": args.as_of.isoformat(), "required_selection": "17/20"}))
         return 0
-    budget = agent.CallBudget(args.max_requests, args.max_input_tokens, args.max_output_tokens)
+    budget = runtime.CallBudget(args.max_requests, args.max_input_tokens, args.max_output_tokens)
     if args.execute:
         if not args.allow_provider:
             parser.error("Execution requires separately approved spending and --allow-provider.")
