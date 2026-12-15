@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 import httpx
 from pydantic import ValidationError
 
+from app.jira_fixtures import DATASET_FILES, DATASET_HEADER, DatasetKey
 from .models import Issue, ProjectInfo
 
 MAX_RESPONSE_BYTES = 256000
@@ -29,7 +30,9 @@ class JiraNotFound(LookupError):
 
 class JiraClient:
     def __init__(self, base_url: str = "http://127.0.0.1:8001", *, transport=None, sleep=time.sleep,
-                 on_retry: Callable[[int], None] | None = None):
+                 on_retry: Callable[[int], None] | None = None, dataset: DatasetKey = "starter"):
+        if dataset not in DATASET_FILES:
+            raise ValueError("Unknown Jira dataset.")
         parsed = urlsplit(base_url)
         if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username
                 or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("", "/")):
@@ -37,9 +40,11 @@ class JiraClient:
         if parsed.scheme == "http" and parsed.hostname not in ("localhost", "127.0.0.1", "::1"):
             raise ValueError("Non-loopback Jira requires HTTPS.")
         self.http = httpx.Client(base_url=base_url, timeout=httpx.Timeout(5),
-                                 follow_redirects=False, trust_env=False, transport=transport)
+                                 follow_redirects=False, trust_env=False, transport=transport,
+                                 headers={DATASET_HEADER: dataset} if dataset != "starter" else None)
         self.sleep = sleep
         self.on_retry = on_retry
+        self.dataset = dataset
 
     def close(self):
         self.http.close()
@@ -56,6 +61,8 @@ class JiraClient:
                         raise httpx.ReadTimeout("Retryable Jira response.")
                     if response.status_code != 200:
                         raise JiraUnavailable("Jira returned an unusable response.")
+                    if self.dataset != "starter" and response.headers.get(DATASET_HEADER) != self.dataset:
+                        raise JiraUnavailable("Jira did not confirm the requested dataset.")
                     content = bytearray()
                     for part in response.iter_bytes(chunk_size=8192):
                         content.extend(part)

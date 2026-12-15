@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 from unittest.mock import Mock
 
 import pytest
@@ -15,7 +16,10 @@ from agents.usage import Usage
 from openai.types.responses import ResponseFunctionToolCall, ResponseOutputMessage, ResponseOutputText
 
 from week5.infra import costs
+from week5.evaluation import run
 from week5.jira import agent, runtime
+from week5.jira.client import JiraClient
+from app.jira_fixtures import WORKFLOW_AS_OF
 
 
 def test_real_sdk_runs_a_tool_then_validates_and_meters_the_final_decision(service, tmp_path, monkeypatch):
@@ -31,7 +35,8 @@ def test_real_sdk_runs_a_tool_then_validates_and_meters_the_final_decision(servi
             else:
                 output = [ResponseOutputMessage(type="message", id="msg_1", role="assistant", status="completed",
                     content=[ResponseOutputText(type="output_text", annotations=[], logprobs=[], text=json.dumps(
-                        {"status":"answered", "evidence_refs":["sprint:ALPHA:12"]}))])]
+                        {"status": "answered", "answer": "Here is the sprint overview.", "reason": None,
+                         "evidence_refs": ["sprint:ALPHA:12"]}))])]
             return ModelResponse(output=output, usage=Usage(requests=1, input_tokens=100, output_tokens=40,
                                                             total_tokens=140), response_id=f"resp_{self.calls}")
 
@@ -78,7 +83,8 @@ def test_real_sdk_and_openai_client_round_trip_over_local_fake_http(service, tmp
             assert json.loads(tool_output["output"])["evidence_ref"] == "sprint:ALPHA:12"
             output = [{"type": "message", "id": "msg_1", "role": "assistant", "status": "completed",
                 "content": [{"type": "output_text", "annotations": [], "logprobs": [],
-                    "text": '{"status":"answered","evidence_refs":["sprint:ALPHA:12"]}'}]}]
+                    "text": json.dumps({"status": "answered", "answer": "Here is the sprint overview.",
+                        "reason": None, "evidence_refs": ["sprint:ALPHA:12"]})}]}]
         return httpx.Response(200, json=scripted_response(output, len(requests)))
 
     async def execute(log):
@@ -115,3 +121,57 @@ def test_real_sdk_aborts_foreign_tool_before_jira_and_another_model_turn(service
             asyncio.run(execute(log))
     assert len(requests) == 1 and service.requests == [] and service.evidence == {}
     assert json.loads(service.trace.path.read_text())["status"] == "denied"
+
+
+def test_workflow_evaluation_runs_sdk_followups_and_meters_more_than_eight_suite_turns(tmp_path, monkeypatch):
+    values = [case for case in run.cases("workflow") if case["scenario_id"] in
+              {"W5-FLOW-06", "W5-FLOW-10", "W5-FLOW-12"}]
+    mock_http, transport = run.mock_transport()
+    monkeypatch.setattr(run, "cases", lambda suite: values)
+    monkeypatch.setattr(run, "JiraClient", lambda *args, **kwargs: JiraClient(transport=transport, **kwargs))
+    monkeypatch.setattr(run.auth, "require_project_access", Mock())
+    monkeypatch.setattr(run.settings, "load_settings", lambda: {"WEEK5_ENABLE_MODEL_CALLS": "1",
+        "WEEK5_AGENT_MODEL": "gpt-6-luna", "OPENAI_API_KEY": "public-dummy-key"})
+    requests = []
+
+    def reply(request):
+        payload = json.loads(request.content)
+        requests.append(payload)
+        serial = len(requests)
+        inputs = payload["input"]
+        prompt = next(str(item["content"]) for item in inputs if item.get("role") == "user")
+        evidence = [json.loads(item["output"]) for item in inputs if item.get("type") == "function_call_output"]
+        sprint = "two 403s" in prompt
+        tool = "get_issue_details"
+        arguments = {}
+        if not evidence:
+            if sprint:
+                tool, arguments = "get_sprint_issues", {"project_key": "GAMMA", "sprint_id": 12}
+            else:
+                arguments = {"issue_key": re.search(r"(?:ALPHA|BETA)-\d+", prompt)[0]}
+        elif sprint and len(evidence) < 3:
+            blocked = [row for row in evidence[0]["data"]["issues"] if row["blocked"]]
+            arguments = {"issue_key": re.search(r"GAMMA-\d+", blocked[len(evidence)-1]["blocker"])[0]}
+        elif not sprint and evidence[-1]["data"]["status"] != "Done":
+            arguments = {"issue_key": re.search(r"(?:ALPHA|BETA)-\d+", evidence[-1]["data"]["blocker"])[0]}
+
+        if arguments:
+            output = [{"type": "function_call", "id": f"fc_{serial}", "call_id": f"call_{serial}",
+                "name": tool, "arguments": json.dumps(arguments), "status": "completed"}]
+        else:
+            decision = {"status": "answered", "answer": "\n".join(
+                f"{row['data']['issue_key']}: {row['data']['status']} {row['data']['blocker'] or ''}"
+                for row in evidence if "issue_key" in row["data"]), "reason": None,
+                "evidence_refs": [row["evidence_ref"] for row in evidence]}
+            output = [{"type": "message", "id": f"msg_{serial}", "role": "assistant", "status": "completed",
+                "content": [{"type": "output_text", "annotations": [], "logprobs": [], "text": json.dumps(decision)}]}]
+        return httpx.Response(200, json=scripted_response(output, serial))
+
+    monkeypatch.setattr(run.settings, "create_client", lambda config: AsyncOpenAI(api_key="public-dummy-key",
+        max_retries=0, http_client=httpx.AsyncClient(transport=httpx.MockTransport(reply))))
+    with mock_http:
+        summary = asyncio.run(run.execute_run(tmp_path / "fake-provider", mocked=False, as_of=WORKFLOW_AS_OF,
+                               budget=runtime.CallBudget(12, 500000, 16000), suite="workflow"))
+    assert summary["finished"] and summary["behavior_correct"] == 3
+    assert len(requests) == summary["costs"]["requests"] == 11
+    assert [row["provider_requests"] for row in summary["cases"]] == [3, 4, 4]

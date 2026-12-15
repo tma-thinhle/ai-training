@@ -55,10 +55,14 @@ class Issue(StrictModel):
 class AgentDecision(StrictModel):
     status: Literal["answered", "refused", "needs_input"]
     evidence_refs: list[str] = Field(max_length=12)
+    answer: str | None
+    reason: Literal["missing_sprint", "missing_issue_key", "unclear_request"] | None
 
 
 class AnalysisResponse(StrictModel):
     project_id: ProjectKey
     as_of: str
     status: Literal["answered", "refused", "needs_input"]
+    answer: str
+    decision: AgentDecision
     evidence: list[dict]

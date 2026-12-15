@@ -6,7 +6,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from week5.jira import agent, runtime, settings
+from app.jira_fixtures import WORKFLOW_AS_OF
+from week5.jira import agent, demo, runtime, settings
 from week5.evaluation import mock, run
 
 
@@ -70,3 +71,27 @@ def test_supplemental_cases_have_separate_results_and_denominators(tmp_path):
     assert result["tool_selection_correct"] == result["outcome_correct"] == 9
     assert result["unauthorized_blocked"] == result["unauthorized_total"] == 2
     assert result["model_quality_measured"] is False
+
+
+def test_workflow_report_measures_paths_and_keeps_reviewable_evidence(tmp_path, monkeypatch):
+    output = tmp_path / "workflow"
+    provider = Mock(side_effect=AssertionError("No provider in offline routing"))
+    monkeypatch.setattr(settings, "create_client", provider)
+    monkeypatch.setattr(demo.time, "sleep", lambda _: None)
+    summary = asyncio.run(run.execute_run(output, mocked=True, as_of=WORKFLOW_AS_OF,
+                                          budget=runtime.CallBudget(), suite="workflow"))
+    assert summary["tool_selection_correct"] == summary["outcome_correct"] == 19
+    assert summary["behavior_correct"] == 16 and summary["execution_failures"] == 0
+    assert summary["costs"]["requests"] == 0 and summary["pending_cases"] == 0
+    rows = {row["scenario_id"]: row for row in summary["cases"]}
+    assert [call["arguments"]["issue_key"] for call in rows["W5-FLOW-08"]["calls"]] == ["ALPHA-1210", "ALPHA-1080"]
+    assert len(rows["W5-FLOW-09"]["calls"]) == 1
+    assert rows["W5-FLOW-18"]["calls"] == [] and rows["W5-FLOW-18"]["outcome"] == "denied"
+    assert rows["W5-FLOW-19"]["jira_attempts"] == 3
+    assert [key for key, row in rows.items() if not row["behavior_correct"]] == ["W5-FLOW-10", "W5-FLOW-11", "W5-FLOW-12"]
+    manifest = json.loads((output / "artifacts/manifest.json").read_text(encoding="utf-8"))
+    assert manifest["dataset"] == "workflow" and manifest["issue_count"] == 22
+    report = (output / "artifacts/report.md").read_text(encoding="utf-8")
+    assert "Expected answer" in report and "Observed calls" in report and "after 3 Jira attempts" in report
+    assert len(list((output / "artifacts/cases").glob("*-tools.jsonl"))) == 19
+    provider.assert_not_called()

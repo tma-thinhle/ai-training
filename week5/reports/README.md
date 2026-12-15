@@ -1,6 +1,8 @@
 # Week 5 reports
 
 Each run has a short fixed README; raw evidence stays in artifacts/.
+`python -m week5.evaluation.run --suite workflow --mock` generates a fresh folder
+under `week5/runs/` with a scorecard and `artifacts/report.md` for case review.
 
 Week 5 now runs as a standalone app. Never connect it to Week 4; refer to Week 4's
 logic only when the user explicitly asks. December 8/11 results below are historical

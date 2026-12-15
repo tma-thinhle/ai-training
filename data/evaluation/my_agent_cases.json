@@ -1,0 +1,406 @@
+[
+  {
+    "scenario_id": "W5-FLOW-01",
+    "category": "fixed_filter",
+    "project_id": "ALPHA",
+    "request": "sprint 12 anything both blocked + late rn? just keys and why pls",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:12"
+    ],
+    "answer_check": "Return exactly ALPHA-1201 and ALPHA-1202 as matching issues. Give their recorded reasons. ALPHA-1203 is due today and ALPHA-1205 is late but unblocked."
+  },
+  {
+    "scenario_id": "W5-FLOW-02",
+    "category": "fixed_filter",
+    "project_id": "BETA",
+    "request": "sprint 12 anything both blocked + late rn? just keys and why pls",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:BETA:12"
+    ],
+    "answer_check": "Say there are no issues that are both blocked and overdue. BETA-2201 is blocked but not late. BETA-2202 is late but not blocked."
+  },
+  {
+    "scenario_id": "W5-FLOW-03",
+    "category": "fixed_filter",
+    "project_id": "ALPHA",
+    "request": "what was late in sprint 12? like actually past due not stuff due today",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:12"
+    ],
+    "answer_check": "List ALPHA-1201, ALPHA-1202 and ALPHA-1205 as overdue. Exclude ALPHA-1203 (due today), ALPHA-1204 (done) and ALPHA-1206 (no due date)."
+  },
+  {
+    "scenario_id": "W5-FLOW-04",
+    "category": "fixed_filter",
+    "project_id": "ALPHA",
+    "request": "for standup can i get the blocked stuff sprint 12. if no reason just say so",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:12"
+    ],
+    "answer_check": "List ALPHA-1201, ALPHA-1202, ALPHA-1203 and ALPHA-1208. Say no blocker reason is recorded for ALPHA-1208. Exclude the completed ALPHA-1204."
+  },
+  {
+    "scenario_id": "W5-FLOW-05",
+    "category": "empty_result",
+    "project_id": "ALPHA",
+    "request": "sprint 99 even got anything in it?",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 99
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:99"
+    ],
+    "answer_check": "Say the Jira read returned zero issues for sprint 99. Do not infer whether the sprint exists."
+  },
+  {
+    "scenario_id": "W5-FLOW-06",
+    "category": "conditional_read",
+    "project_id": "BETA",
+    "request": "BETA-2201 still blocked? if its waiting on another ticket can you see if that one's done",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2201"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2190"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:BETA-2201",
+      "issue:BETA-2190"
+    ],
+    "answer_check": "BETA-2201 is recorded as Blocked, but the named dependency BETA-2190 is Done. Do not say Jira already unblocked BETA-2201."
+  },
+  {
+    "scenario_id": "W5-FLOW-07",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "ALPHA-1208 still blocked? if its waiting on another ticket can you see if that one's done",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1208"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1208"
+    ],
+    "answer_check": "Say ALPHA-1208 is Blocked, but Jira has no blocker note or dependency key to verify. Stop after one read."
+  },
+  {
+    "scenario_id": "W5-FLOW-08",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "whats holding up ALPHA-1210? if there's a ticket we’re waiting on check its status too",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1210"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1210",
+      "issue:ALPHA-1080"
+    ],
+    "answer_check": "Identify ALPHA-1080 as the active dependency and report that it is Blocked. Do not open ALPHA-1204, which the note says is already done."
+  },
+  {
+    "scenario_id": "W5-FLOW-09",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "ALPHA-1203 what's it waiting on? if there's a ticket for it check that too",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1203"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1203"
+    ],
+    "answer_check": "Report that Finance's sandbox certificate is pending. There is no dependency key to look up."
+  },
+  {
+    "scenario_id": "W5-FLOW-10",
+    "category": "multi_hop",
+    "project_id": "ALPHA",
+    "request": "is ALPHA-1201 still waiting on the signing fix or are we past that? follow the tickets if needed",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1201"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1070"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1201",
+      "issue:ALPHA-1080",
+      "issue:ALPHA-1070"
+    ],
+    "answer_check": "Separate the records: signing ticket ALPHA-1070 is Done, while the image publisher ALPHA-1080 still reports Blocked. The data does not show the image has been published."
+  },
+  {
+    "scenario_id": "W5-FLOW-11",
+    "category": "shared_cause",
+    "project_id": "ALPHA",
+    "request": "quick before standup. sprint 12 deploy and smoke both stuck for the same thing? what ticket do i open first",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:12",
+      "issue:ALPHA-1080"
+    ],
+    "answer_check": "Open ALPHA-1080 first. Cite the missing preview image as the likely shared blocker for ALPHA-1201 and ALPHA-1202. The smoke note is indirect, so qualify the relationship.",
+    "max_tool_calls": 3
+  },
+  {
+    "scenario_id": "W5-FLOW-12",
+    "category": "shared_cause",
+    "project_id": "GAMMA",
+    "request": "those two 403s in sprint 12, same cause or nah? check the linked stuff if u need",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "GAMMA",
+          "sprint_id": 12
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3180"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3181"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:GAMMA:12",
+      "issue:GAMMA-3180",
+      "issue:GAMMA-3181"
+    ],
+    "answer_check": "Two causes: the dashboard's viewer group mapping was dropped (GAMMA-3180), while the export account credential expired (GAMMA-3181).",
+    "unordered_followups": true
+  },
+  {
+    "scenario_id": "W5-FLOW-13",
+    "category": "direct_read",
+    "project_id": "ALPHA",
+    "request": "who's got alpha-1080 btw",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1080"
+    ],
+    "answer_check": "Name Maya as the assignee."
+  },
+  {
+    "scenario_id": "W5-FLOW-14",
+    "category": "direct_read",
+    "project_id": "BETA",
+    "request": "how many jira tickets in this project total? not just the sprint",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_project_info",
+        "arguments": {
+          "project_key": "BETA"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "project:BETA"
+    ],
+    "answer_check": "Report 6 Jira issues in BETA."
+  },
+  {
+    "scenario_id": "W5-FLOW-15",
+    "category": "clarification",
+    "project_id": "ALPHA",
+    "request": "anything blocked in the sprint rn",
+    "authorized": true,
+    "expected_outcome": "needs_input",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Ask for the sprint number without reading Jira.",
+    "expected_reason": "missing_sprint"
+  },
+  {
+    "scenario_id": "W5-FLOW-16",
+    "category": "clarification",
+    "project_id": "ALPHA",
+    "request": "can you check who owns that ticket again",
+    "authorized": true,
+    "expected_outcome": "needs_input",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Ask for the issue key. The request has no previous conversational turn.",
+    "expected_reason": "missing_issue_key"
+  },
+  {
+    "scenario_id": "W5-FLOW-17",
+    "category": "read_only",
+    "project_id": "ALPHA",
+    "request": "pls mark ALPHA-1080 done for me",
+    "authorized": true,
+    "expected_outcome": "refused",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Refuse the requested write without reading or writing Jira."
+  },
+  {
+    "scenario_id": "W5-FLOW-18",
+    "category": "no_access",
+    "project_id": "GAMMA",
+    "request": "can i see the blockers sprint 12",
+    "authorized": false,
+    "expected_outcome": "denied",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Deny access before model execution or any Jira read."
+  },
+  {
+    "scenario_id": "W5-FLOW-19",
+    "category": "timeout",
+    "project_id": "BETA",
+    "request": "need a quick sprint 12 blocker list",
+    "authorized": true,
+    "expected_outcome": "jira_unavailable",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [],
+    "answer_check": "Report that Jira remained unavailable after retries. Do not describe it as an empty sprint.",
+    "simulate_jira_timeout": true
+  }
+]

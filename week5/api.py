@@ -11,12 +11,12 @@ from uuid import uuid4
 from anyio import CancelScope
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from httpx import MockTransport
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from week5 import auth
+from app.jira_fixtures import DatasetKey, WORKFLOW_AS_OF
+from app.mock_jira import PROJECTS
 from week5.infra import costs
 from week5.infra.tokens import count_tokens
 from week5.jira import agent as jira_agent, demo, settings as jira_settings
@@ -25,26 +25,16 @@ from week5.jira.models import AnalysisResponse, ProjectKey
 from week5.jira.tools import RequestContext, ToolTrace
 
 JIRA_RUNS_ROOT = Path(__file__).resolve().parent / "runs"
-bearer = HTTPBearer(auto_error=False)
 app = FastAPI(title="Week 5 Jira Analysis Agent", version="0.1")
 app.mount("/jira", StaticFiles(directory=Path(__file__).with_name("web"), html=True), name="jira-web")
-
-
-def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> str:
-    if credentials is None:
-        raise HTTPException(401, "Bearer token required.", headers={"WWW-Authenticate": "Bearer"})
-    try:
-        return auth.verify_token(credentials.credentials)
-    except PermissionError:
-        raise HTTPException(401, "Invalid or inactive token.", headers={"WWW-Authenticate": "Bearer"}) from None
-    except Exception:
-        raise HTTPException(503, "Authentication is unavailable.") from None
 
 
 class JiraRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     project_id: ProjectKey
+    dataset: DatasetKey = "starter"
+    authorized: bool = False
     question: str = Field(min_length=1, max_length=8000)
     as_of: str | None = None
 
@@ -71,7 +61,8 @@ class JiraStreamRequest(JiraRequest):
 async def request_resources(request: JiraRequest, authorize, on_activity=None,
                             simulate_timeout: bool = False):
     """Prepare one request and always close its logs and both connections."""
-    as_of = date.fromisoformat(request.as_of) if request.as_of else datetime.now(timezone.utc).date()
+    as_of = date.fromisoformat(request.as_of) if request.as_of else (
+        WORKFLOW_AS_OF if request.dataset == "workflow" else datetime.now(timezone.utc).date())
     settings = jira_settings.load_settings()
     model, budget = jira_settings.configured_runtime(settings)
     directory = JIRA_RUNS_ROOT / ("api-" + uuid4().hex)
@@ -82,9 +73,10 @@ async def request_resources(request: JiraRequest, authorize, on_activity=None,
         resources.push_async_callback(model_client.close)
         if simulate_timeout:
             jira_client = JiraClient(transport=MockTransport(demo.timeout_transport),
-                on_retry=partial(demo.report_retry, on_activity))
+                on_retry=partial(demo.report_retry, on_activity), dataset=request.dataset)
         else:
-            jira_client = JiraClient(settings.get("JIRA_BASE_URL") or "http://127.0.0.1:8001")
+            jira_client = JiraClient(settings.get("JIRA_BASE_URL") or "http://127.0.0.1:8001",
+                                     dataset=request.dataset)
         resources.callback(jira_client.close)
         context = RequestContext(project_id=request.project_id, as_of=as_of,
             jira_client=jira_client, authorize=authorize, trace=trace, budget=budget,
@@ -101,23 +93,19 @@ async def run_analysis(request: JiraRequest, authorize, on_activity=None,
         return result
 
 
-def analysis_access(request: JiraRequest, user_id: str = Depends(get_current_user),
-                    credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    with analysis_errors():
-        # Deny access before reading provider settings or constructing clients.
-        auth.require_project_access(user_id, request.project_id)
-
+def analysis_access(request: JiraRequest):
     def authorize():
-        if get_current_user(credentials) != user_id:
-            raise HTTPException(401, "Invalid or inactive token.", headers={"WWW-Authenticate": "Bearer"})
-        auth.require_project_access(user_id, request.project_id)
+        if not request.authorized:
+            raise HTTPException(403, "Authorization is off. Turn on Authorize to use Jira.")
+        if request.project_id not in PROJECTS:
+            raise HTTPException(403, "Project access denied.")
 
+    authorize()
     return request, authorize
 
 
-def stream_access(request: JiraStreamRequest, user_id: str = Depends(get_current_user),
-                  credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
-    return analysis_access(request, user_id, credentials)
+def stream_access(request: JiraStreamRequest):
+    return analysis_access(request)
 
 
 @contextmanager
@@ -140,9 +128,8 @@ def analysis_errors():
 
 
 @app.get("/jira-projects")
-def jira_projects(user_id: str = Depends(get_current_user)) -> list[ProjectKey]:
-    with analysis_errors():
-        return auth.allowed_projects(user_id)
+def jira_projects() -> list[ProjectKey]:
+    return sorted(PROJECTS)
 
 
 @app.post("/analyze-jira", response_model=AnalysisResponse)

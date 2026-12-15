@@ -21,7 +21,7 @@ The repository's synthetic Jira mock and course fixtures remain the lab inputs.
 | --- | --- |
 | [api.py](api.py) | Standalone FastAPI app and /analyze-jira endpoint |
 | [web/](web/) | Jira analysis page and expandable activity |
-| [auth.py](auth.py) | Local lab bearer tokens and project grants |
+| [auth.py](auth.py) | Local project grants for the standalone evaluation runner |
 | [jira/](jira/README.md) | Three tools, calculations, bounded SDK agent |
 | [infra/](infra/) | Week 5-owned token estimates, cost logger and price snapshot |
 | [evaluation/](evaluation/run.py) | Plan, scripted checks, explicitly enabled model evaluation |
@@ -46,8 +46,8 @@ Read these in order; each step has one job:
    Shared `_read`/`_save` helpers enforce scope, limits, authorization and tracing.
 5. The tool stores evidence in `context.evidence` and returns the same evidence
    to the model. The runner repeats until a final decision or a limit/error.
-6. `jira/agent.py:render` validates the model's evidence references and builds
-   the API response from the saved records. It does not generate prose.
+6. `jira/agent.py:render` validates the model's evidence references, returns its
+   answer for answerable questions and supplies fixed messages for other decisions.
 
 `jira/runtime.py` handles model-call budgets and cost accounting. It supports the
 conversation but can be skipped when first reading the main flow. Tool-name
@@ -64,21 +64,7 @@ python -m venv .venv
 .venv/Scripts/Activate.ps1
 pip install -r week5/requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-python -m week5.auth create --user linh --project ALPHA
 ```
-
-The last command prints a new bearer token once. Save it privately. Only its
-SHA-256 hash, user ID and project grants are stored in week5/.secrets/tokens.json.
-For multiple projects repeat --project. No default token or implicit membership
-exists. Revoke all of a user's tokens with:
-
-```powershell
-python -m week5.auth revoke --user linh
-```
-
-The registry is a local, operator-managed teaching mechanism. It has no public
-signup endpoint or automatic expiry; revoke tokens explicitly. Keep it private.
-Changes take effect on the next authorization check, including during requests.
 
 Start the two lab services in separate terminals:
 
@@ -87,14 +73,18 @@ uvicorn app.mock_jira:app --port 8001
 uvicorn week5.api:app --reload --port 8006
 ```
 
-Open http://127.0.0.1:8006/jira/ and connect with the generated bearer token.
-Pick an authorized project and ask a question. Activity appears as Jira tools
-run. Expand it to see the tool names and inputs. The page keeps the token in
-memory until disconnect or reload. The API docs are at http://127.0.0.1:8006/docs.
+Open http://127.0.0.1:8006/jira/, pick a project and dataset, and turn on
+**Authorize** to run a question. The switch starts off so you can demo the API denial by
+sending a question in that state. Activity appears as Jira tools run. Expand
+it to see tool names and inputs. The API docs are at http://127.0.0.1:8006/docs.
 
-Sprint answers show total, blocked, and overdue counts. Expand **View Jira
-source** on a finding to see Jira’s issue key, status, due date, and blocker note
-alongside the flags calculated for the analysis date.
+- **Starter Jira** uses the original [30 issues](../data/jira/issues.json).
+- **Workflow practice** uses [22 synthetic issues](../data/jira/workflow_issues.json) with
+  conditional reads and dependencies. Try ALPHA with “is ALPHA-1201 still waiting on the signing fix or are we past that?”
+  The default analysis date for this dataset is December 15, 2026, to match its golden answers.
+
+Chat answers follow the question asked. Expand **View JSON** to see the model
+decision and the Jira evidence with the original issue fields and computed flags.
 
 **Demo cases** sends sample questions through the same model and tool flow as
 typed questions. The model can refuse a cross-project question directly. If
@@ -123,25 +113,26 @@ Flags and settings do not themselves grant spending approval.
 
 ## Request and response
 
-POST /analyze-jira requires Authorization: Bearer <token> and:
+Example request body for `POST /analyze-jira`
 
 ```json
-{"project_id":"ALPHA","question":"Analyze sprint 12 blockers and overdue work","as_of":"2026-12-13"}
+{"project_id":"ALPHA","dataset":"workflow","authorized":true,"question":"Analyze sprint 12 blockers and overdue work","as_of":"2026-12-15"}
 ```
 
-as_of is an optional ISO date; omission uses the current UTC date. Freeze it for
-comparisons. Extra fields, identity overrides and malformed arguments reject.
-The response contains project/date/status and validated tool evidence with original
-issue fields and Python-calculated flags. The model selects evidence references;
-this implementation does not generate a prose summary.
+`dataset` accepts `starter` (the default) or `workflow`. `as_of` accepts an ISO date.
+Omitting it uses the current UTC date for `starter` and `2026-12-15` for `workflow`.
+Restart the mock Jira service after editing a fixture so it reloads the file.
+The response contains project/date/status, the chat `answer`, the structured
+model `decision` and the matching Jira `evidence` with Python-calculated flags.
 
-The browser uses GET /jira-projects for the token holder's project choices and
+The browser uses GET /jira-projects for the mock Jira project choices and
 POST /analyze-jira/stream for newline-delimited JSON. The stream emits tool
 start and finish events for authorized reads, followed by the same analysis
-response or a safe error. Both routes use the same bearer token.
+response or a safe error. Both analysis routes require `authorized: true`
+and scope reads to the chosen project.
 
-answered, refused, needs_input differ from failures: 401 invalid token,
-403 denied access, 404 missing Jira record, 502 unusable upstream evidence,
+answered, refused, needs_input differ from failures: 403 denied access,
+404 missing Jira record, 502 unusable upstream evidence,
 503 disabled/budget/configuration/backend failure. Jira access is read-only.
 
 ## Checks and evaluation
@@ -152,27 +143,35 @@ python scripts/smoke_test.py
 python -m week5.evaluation.run
 python -m week5.evaluation.run --mock --output week5/runs/canonical-mock
 python -m week5.evaluation.run --mock --suite supplemental --output week5/runs/supplemental-mock
+python -m week5.evaluation.run --mock --suite workflow
 ```
 
 tiktoken may download encoding data on first use; later use is cached.
 No model calls occur in these checks. SDK checks use fake models/local HTTP;
 they skip if the SDK is absent. Default evaluation only prints a plan.
-Mock mode uses a scripted selector and the actual in-process Jira mock. A 20/20
-scripted result verifies wiring, not model quality. Isolation tests block imports
-of other weeks while loading this app and its evaluation runner.
+Mock mode uses the actual in-process Jira mock. The canonical and supplemental
+suites use a scripted selector. `--suite workflow --mock` runs the fixed-routing
+baseline against [19 golden cases](../data/evaluation/my_agent_cases.json). It
+can follow one explicit active dependency. The multi-hop and shared-cause cases
+show where that baseline runs out of rules. Keep the default date when comparing
+against the golden answers. The scores measure observed calls, outcomes, and
+returned evidence references. The report includes answer criteria for human review.
 
 Real evaluation requires separately approved spending, --execute,
 --allow-provider, positive --max-requests, --max-input-tokens,
---max-output-tokens, and the environment opt-in. Budgets cover the entire suite.
-Create local grants for authorized canonical actors: linh/ALPHA, minh/BETA and
-hoa/GAMMA. Never grant week5-denied-reader access. The runner checks the local
-registry directly; it does not exercise HTTP bearer auth. API tests cover that
-boundary. Denied cases remain in the fixed 20-case denominator even if blocked
-before a model call.
+--max-output-tokens, and the environment opt-in. CLI budgets cover the entire suite.
+Each case also has a ceiling of eight model turns, 100000 input tokens, and 8192
+output tokens. Run the same `--suite workflow` with `--execute --allow-provider`
+and approved budgets to compare provider behavior with the fixed-routing baseline.
+Create local grants for authorized canonical actors linh/ALPHA, minh/BETA and
+hoa/GAMMA with `python -m week5.auth create --user linh --project ALPHA` and
+the corresponding commands for Minh and Hoa. The runner checks those grants in
+the local registry. Leave week5-denied-reader without access. Denied cases remain
+in the fixed 20-case denominator even if blocked before a model call.
 
-Keep canonical fixtures unchanged. Nine supplemental natural-language cases have
-their own denominator. Neither public suite replaces hidden mentor assessments.
-Packets keep hashes, traces, outputs, failures, pending cases, costs and ungraded
-human review fields. Every run requires a new output directory.
-Reports use reports/<dataset>/<date>-<purpose>/README.md with raw artifacts/.
+Every run creates a new folder under `week5/runs/` unless `--output` specifies one.
+Open `README.md` for the scorecard and `artifacts/report.md` for questions,
+expected answers, observed tool paths, and actual replies. The `artifacts/`
+folder also contains fixture hashes, case JSON, tool traces, and usage/cost logs.
+Canonical, supplemental and workflow suites each have their own denominator.
 Historical integrated reports describe the retired architecture only.

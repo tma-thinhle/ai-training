@@ -9,6 +9,10 @@ from week5.infra.tokens import count_tokens
 from .models import AgentDecision
 from .tools import ARGUMENTS, RequestContext
 
+MAX_REQUESTS = 8
+MAX_INPUT_TOKENS = 100000
+MAX_OUTPUT_TOKENS = 8192
+
 class AgentFailure(RuntimeError):
     pass
 
@@ -32,8 +36,8 @@ class CallBudget:
     stopped: bool = False
 
     def validate(self):
-        for value, ceiling in ((self.max_requests, 8), (self.max_input_tokens, 100000),
-                               (self.max_output_tokens, 8192)):
+        for value, ceiling in ((self.max_requests, MAX_REQUESTS), (self.max_input_tokens, MAX_INPUT_TOKENS),
+                               (self.max_output_tokens, MAX_OUTPUT_TOKENS)):
             if type(value) is not int or not 0 < value <= ceiling:
                 raise ValueError("Explicit positive provider limits are required.")
 

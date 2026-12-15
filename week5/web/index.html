@@ -11,17 +11,26 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./"><span aria-hidden="true">J</span> Jira Analysis</a>
-    <button id="disconnect" class="quiet" type="button" hidden>Disconnect</button>
   </header>
   <main>
     <div class="heading">
       <h1>Ask Jira</h1>
       <div class="heading-actions">
+        <label class="authorize">
+          <input id="authorize" type="checkbox" role="switch"> Authorize
+        </label>
         <div class="project">
           <label for="project">Project</label>
           <select id="project" form="ask" required disabled><option value="">Select project</option></select>
         </div>
-        <details id="demo-cases" class="demos" hidden>
+        <div class="project">
+          <label for="dataset">Dataset</label>
+          <select id="dataset" form="ask">
+            <option value="starter">Starter Jira</option>
+            <option value="workflow">Workflow practice</option>
+          </select>
+        </div>
+        <details id="demo-cases" class="demos">
           <summary>Demo cases</summary>
           <div class="demo-options">
             <button type="button" data-scenario="cross-project">Cross-project denial</button>
@@ -32,25 +41,17 @@
       </div>
     </div>
     <section class="chat" aria-label="Jira analysis">
-      <form id="connect" class="connect">
-        <label for="token">Week 5 access token</label>
-        <div class="controls">
-          <input id="token" type="password" autocomplete="off" required maxlength="256">
-          <button class="primary" type="submit">Connect</button>
-        </div>
-        <p id="access-error" class="error" role="alert" hidden></p>
-      </form>
-      <div id="messages" class="messages" aria-label="Conversation" hidden>
+      <div id="messages" class="messages" aria-label="Conversation">
         <div id="empty" class="empty">
           <p>What would you like to check?</p>
           <button id="example" class="quiet" type="button">What’s blocking sprint 12?</button>
         </div>
         <div id="turns"></div>
       </div>
-      <form id="ask" class="composer" hidden>
+      <form id="ask" class="composer">
         <label class="sr-only" for="question">Question</label>
         <textarea id="question" placeholder="Ask about this project" rows="2" maxlength="8000" required></textarea>
-        <button id="send" class="primary" type="submit">Send <span aria-hidden="true">↑</span></button>
+        <button id="send" class="primary" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
       </form>
     </section>
     <p id="announcement" class="sr-only" role="status"></p>

@@ -1,16 +1,18 @@
 # Read-only Jira analysis
 
 `client.py` sends GET requests to one configured Jira origin. It never follows
-redirects or forwards application bearer tokens. Only the trusted tool adapter
-sets the teaching mock's `X-Allowed-Project` header after real membership checks.
+redirects. The client sets the teaching mock's `X-Allowed-Project` header for
+the project scoped by the tool adapter.
 This header remains suitable only for the synthetic local mock.
+The workflow dataset also sends `X-Jira-Dataset: workflow`. Successful reads
+must confirm that selection, so an older mock cannot silently serve starter data.
 
 `tools.py` defines exactly `get_project_info`, `get_sprint_issues` and
 `get_issue_details`, with strict Pydantic arguments. Scope is bound by the server;
 model arguments cannot change identity or grant another project. Every read checks
 authorization before and after HTTP. Returned keys/project/sprint and data shape
-must match the request. Each API request also rechecks its bearer token before
-each model turn, before/after tools, and before returning results.
+must match the request. The API checks the demo switch and selected project
+before running the agent, then applies the same request scope throughout.
 
 The three operations are explicit methods on one `RequestContext`, which holds
 the project, date, Jira client, budget and collected evidence. The SDK binds these
@@ -24,10 +26,10 @@ contains text. Done issues have neither flag. Missing dates stay unknown, not
 overdue. Empty sprints return an empty list with zero counts.
 
 `agent.py` uses one OpenAI Agents SDK agent with three function tools and structured
-decisions. The model chooses evidence references. Python returns only validated
-source snapshots and computed flags, so the model cannot add issue fields or claim
-that it performed a write. Unknown, duplicate and inconsistent references fail.
-Write/secret requests should be refused; missing IDs should request clarification.
+decisions. The model writes an answer based on its selected evidence. Python
+validates the evidence references and includes the original snapshots and computed
+flags. Unknown, duplicate and inconsistent references fail. Python supplies the
+chat messages for refusals and clarification requests.
 Tool text is explicitly untrusted. Real-model refusal and selection quality need
 separate execution; mocked tests do not measure these behaviors in a model.
 
@@ -41,9 +43,9 @@ tool calls per request. SDK turns have explicit request/input/output limits; mod
 calls have no automatic provider retries. Failure is distinct from a valid empty
 result, refusal or request for clarification.
 
-The standalone app in [../api.py](../api.py) uses Week 5's own bearer token registry
-and project checks in `../auth.py`. Cost logging, token estimates and the price
-snapshot live in `../infra/`. Settings load `week5/.env` and explicit process
+The standalone app in [../api.py](../api.py) takes the demo authorization and
+project from the request. Cost logging, token estimates and the price snapshot
+live in `../infra/`. Settings load the repository-root `.env` and explicit process
 environment values. No database or other week's app is involved.
 
 Never connect Week 5 to Week 4. Refer to Week 4's logic only if the user explicitly
