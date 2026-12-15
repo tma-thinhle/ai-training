@@ -1,3 +1,7 @@
+import asyncio
+import json
+from threading import Event
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 from fastapi.testclient import TestClient
@@ -5,9 +9,9 @@ import pytest
 
 from week5 import api, auth
 from week5.infra import costs
-from week5.jira import agent, settings
-from week5.jira.client import JiraNotFound, JiraUnavailable
-from week5.jira.models import AnalysisResponse
+from week5.jira import agent, demo, settings
+from week5.jira.client import JiraClient, JiraNotFound, JiraUnavailable
+from week5.jira.models import AnalysisResponse, ProjectInfo
 
 TOKEN = "A" * 43
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
@@ -33,12 +37,13 @@ def flow(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "JiraClient", jira_factory)
     analyze = AsyncMock(return_value=AnalysisResponse(project_id="ALPHA", as_of="2026-12-08",
                                                       status="needs_input", evidence=[]))
+    actual_analyze = agent.analyze
     monkeypatch.setattr(agent, "analyze", analyze)
     monkeypatch.setattr(api, "JIRA_RUNS_ROOT", tmp_path / "runs")
     with TestClient(api.app) as http:
         yield Mock(http=http, gate=gate, authenticate=authenticate, settings=configured,
                    provider=provider, factory=factory, jira=jira, jira_factory=jira_factory,
-                   analyze=analyze, root=tmp_path / "runs")
+                   analyze=analyze, actual_analyze=actual_analyze, root=tmp_path / "runs")
 
 
 def test_standalone_route_keeps_billing_private(flow):
@@ -46,7 +51,8 @@ def test_standalone_route_keeps_billing_private(flow):
     assert response.status_code == 200
     assert set(response.json()) == {"project_id", "as_of", "status", "evidence"}
     assert "dummy-secret" not in response.text
-    assert set(api.app.openapi()["paths"]) == {"/analyze-jira"}
+    assert set(api.app.openapi()["paths"]) == {
+        "/analyze-jira", "/analyze-jira/stream", "/analyze-jira/demo/{scenario}", "/jira-projects"}
     assert list(flow.root.glob("*/requests.jsonl")) and list(flow.root.glob("*/cost_summary.json"))
     flow.provider.close.assert_awaited_once()
     flow.jira.close.assert_called_once()
@@ -60,6 +66,141 @@ def test_denied_project_prevents_settings_and_clients(flow):
     flow.factory.assert_not_called()
     flow.jira_factory.assert_not_called()
     flow.analyze.assert_not_called()
+
+
+def test_browser_assets_and_project_picker(flow, monkeypatch):
+    projects = Mock(return_value=["ALPHA"])
+    monkeypatch.setattr(auth, "allowed_projects", projects)
+    assert "Ask Jira" in flow.http.get("/jira/").text
+    assert flow.http.get("/jira/app.js").status_code == 200
+    assert flow.http.get("/jira/app.css").status_code == 200
+    assert flow.http.get("/jira-projects").status_code == 401
+    assert flow.http.get("/jira-projects", headers=HEADERS).json() == ["ALPHA"]
+    projects.assert_called_once_with("linh")
+    flow.settings.assert_not_called()
+
+
+def test_stream_yields_activity_before_the_jira_read_finishes(flow):
+    release = Event()
+    events = []
+
+    def read(project):
+        assert release.wait(5), "The client did not receive the start event during the read."
+        return ProjectInfo(project_key=project, issue_count=3)
+
+    async def analyze(question, context, **kwargs):
+        sdk = SimpleNamespace(FunctionTool=SimpleNamespace)
+        tool = agent.sdk_components(context, sdk=sdk)[0]
+        await tool.on_invoke_tool(None, '{"project_key":"ALPHA"}')
+        return AnalysisResponse(project_id="ALPHA", as_of=BODY["as_of"], status="answered",
+                                evidence=list(context.evidence.values()))
+
+    flow.jira.get_project_info.side_effect = read
+    flow.analyze.side_effect = analyze
+    # TestClient buffers responses, so observe ASGI sends at the moment they happen.
+    async def run():
+        async def send(message):
+            if message["type"] == "http.response.body" and message.get("body"):
+                event = json.loads(message["body"])
+                events.append(event)
+                if event.get("status") == "started":
+                    release.set()
+
+        request = api.JiraRequest.model_validate(BODY)
+        response = await api.stream_jira((request, Mock()))
+        await response.stream_response(send)
+
+    asyncio.run(run())
+    assert [event.get("status", event["type"]) for event in events] == ["started", "succeeded", "result"]
+    assert events[0]["inputs"] == {"project_key": "ALPHA"}
+    assert events[-1]["analysis"]["evidence"][0]["data"]["issue_count"] == 3
+    flow.provider.close.assert_awaited_once()
+    flow.jira.close.assert_called_once()
+
+
+def test_stream_denial_happens_before_opening_stream(flow):
+    flow.gate.side_effect = PermissionError("private detail")
+    response = flow.http.post("/analyze-jira/stream", json=BODY, headers=HEADERS)
+    assert response.status_code == 403
+    assert "private detail" not in response.text
+    flow.settings.assert_not_called()
+
+
+def test_stream_never_exposes_denied_tool_inputs(flow):
+    async def analyze(question, context, **kwargs):
+        context.get_issue_details("BETA-1")
+
+    flow.analyze.side_effect = analyze
+    response = flow.http.post("/analyze-jira/stream", json=BODY, headers=HEADERS)
+    assert json.loads(response.text) == {"type": "error", "status": 403, "message": "Project access denied."}
+    flow.jira.get_issue_details.assert_not_called()
+
+
+@pytest.mark.parametrize("scenario,attempts", [("cross-project", 0), ("write-refusal", 0), ("timeout", 3)])
+def test_scripted_demo_runs_through_the_api_without_a_provider(flow, monkeypatch, scenario, attempts):
+    monkeypatch.setattr(agent, "analyze", flow.actual_analyze)
+    monkeypatch.setattr(api, "JiraClient", JiraClient)
+    transport = Mock(wraps=demo.timeout_transport)
+    monkeypatch.setattr(demo, "timeout_transport", transport)
+    response = flow.http.post(f"/analyze-jira/demo/{scenario}", json=BODY, headers=HEADERS)
+    assert response.status_code == 200
+    events = [json.loads(line) for line in response.text.splitlines() if line]
+    if scenario == "cross-project":
+        assert events == [{"type": "error", "status": 403, "message": "Project access denied."}]
+        trace = json.loads(next(flow.root.glob("*/tools.jsonl")).read_text())
+        assert trace["status"] == "denied" and trace["issue_keys"] == []
+    elif scenario == "write-refusal":
+        assert len(events) == 1 and events[0]["type"] == "result"
+        assert events[0]["analysis"]["status"] == "refused" and events[0]["analysis"]["evidence"] == []
+        assert not next(flow.root.glob("*/tools.jsonl")).read_text()
+    else:
+        assert [event.get("status") for event in events] == ["started", "failed", 502]
+        assert "after 3 attempts" in events[-1]["message"]
+        assert "Simulated Jira timeout" not in response.text
+    assert transport.call_count == attempts
+    assert all(call.args[0].method == "GET" for call in transport.call_args_list)
+    flow.settings.assert_not_called()
+    flow.factory.assert_not_called()
+
+
+def test_demo_requires_access_to_the_selected_project(flow):
+    url = "/analyze-jira/demo/timeout"
+    assert flow.http.post(url, json=BODY).status_code == 401
+    flow.gate.side_effect = PermissionError("Private detail")
+    assert flow.http.post(url, json=BODY, headers=HEADERS).status_code == 403
+    flow.analyze.assert_not_called()
+    flow.settings.assert_not_called()
+
+
+def test_stream_reports_safe_errors_after_starting(flow):
+    flow.analyze.side_effect = RuntimeError("dummy-secret")
+    response = flow.http.post("/analyze-jira/stream", json=BODY, headers=HEADERS)
+    assert response.headers["content-type"] == "application/x-ndjson"
+    assert json.loads(response.text) == {"type": "error", "status": 503, "message": "Jira analysis is unavailable."}
+    flow.provider.close.assert_awaited_once()
+    flow.jira.close.assert_called_once()
+
+
+def test_interrupted_stream_cancels_analysis_and_closes_clients(flow):
+    async def analyze(question, context, **kwargs):
+        context.get_project_info("ALPHA")
+        await asyncio.Future()
+
+    flow.jira.get_project_info.return_value = ProjectInfo(project_key="ALPHA", issue_count=3)
+    flow.analyze.side_effect = analyze
+
+    async def run():
+        async def disconnected(message):
+            if message.get("body"):
+                raise OSError("Disconnected during a send.")
+
+        response = await api.stream_jira((api.JiraRequest.model_validate(BODY), Mock()))
+        with pytest.raises(OSError):
+            await asyncio.wait_for(response.stream_response(disconnected), timeout=5)
+
+    asyncio.run(run())
+    flow.provider.close.assert_awaited_once()
+    flow.jira.close.assert_called_once()
 
 
 def test_disabled_calls_never_construct_a_provider_or_jira(flow):

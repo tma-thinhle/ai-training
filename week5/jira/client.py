@@ -16,6 +16,12 @@ class JiraUnavailable(RuntimeError):
     pass
 
 
+class JiraRetryExhausted(JiraUnavailable):
+    def __init__(self, attempts: int):
+        self.attempts = attempts
+        super().__init__(f"Jira did not respond after {attempts} attempts.")
+
+
 class JiraNotFound(LookupError):
     pass
 
@@ -55,7 +61,7 @@ class JiraClient:
                     return json.loads(content)
             except (httpx.TimeoutException, httpx.NetworkError):
                 if attempt == 2:
-                    raise JiraUnavailable("Jira is unavailable after three attempts.") from None
+                    raise JiraRetryExhausted(attempt + 1) from None
                 self.sleep(0.1 * (attempt + 1))
             except (httpx.HTTPError, ValueError):
                 raise JiraUnavailable("Jira returned an unusable response.") from None

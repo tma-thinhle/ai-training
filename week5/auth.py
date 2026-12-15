@@ -41,9 +41,13 @@ def verify_token(token: str) -> str:
     return matches[0].user_id
 
 
+def allowed_projects(user_id: str) -> list[str]:
+    return sorted({project for row in load_registry().tokens if row.user_id == user_id
+                   for project in row.projects})
+
+
 def require_project_access(user_id: str, project_id: str) -> None:
-    if not any(row.user_id == user_id and project_id in row.projects
-               for row in load_registry().tokens):
+    if project_id not in allowed_projects(user_id):
         raise PermissionError("Project access denied.")
 
 

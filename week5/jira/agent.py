@@ -1,5 +1,7 @@
 """One bounded SDK agent; final facts come only from validated tool snapshots."""
 
+import asyncio
+from contextlib import suppress
 import json
 from typing import Callable
 
@@ -35,6 +37,21 @@ def render(decision: AgentDecision, context: RequestContext) -> AnalysisResponse
                             status=decision.status, evidence=[context.evidence[ref] for ref in refs])
 
 
+async def call_tool(context: RequestContext, tool, **arguments):
+    if context.on_activity is None:
+        return tool(**arguments)
+
+    # Let the stream flush while Jira is reading. Finish the bounded read
+    # before closing its shared client if the caller disconnects.
+    read = asyncio.create_task(asyncio.to_thread(tool, **arguments))
+    try:
+        return await asyncio.shield(read)
+    except asyncio.CancelledError:
+        with suppress(Exception):
+            await read
+        raise
+
+
 def sdk_components(context: RequestContext, *, sdk):
     # Bind ordinary Python methods directly; no tool-name dispatcher in this path.
     tools = []
@@ -43,7 +60,7 @@ def sdk_components(context: RequestContext, *, sdk):
 
         async def invoke(sdk_context, raw, tool=method):
             arguments = context.parse_arguments(tool.__name__, raw)
-            return json.dumps(tool(**arguments))
+            return json.dumps(await call_tool(context, tool, **arguments))
 
         tools.append(sdk.FunctionTool(name=name, description=DESCRIPTIONS[name],
                      params_json_schema=ARGUMENTS[name].model_json_schema(), on_invoke_tool=invoke,

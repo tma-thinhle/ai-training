@@ -47,12 +47,14 @@ class ToolTrace:
 class RequestContext:
     """One request's scope, Jira connection, limits and collected evidence."""
     def __init__(self, *, project_id: str, as_of: date, jira_client: JiraClient,
-                 authorize: Callable[[], None], trace: ToolTrace, max_calls: int = 6, budget=None):
+                 authorize: Callable[[], None], trace: ToolTrace, max_calls: int = 6, budget=None,
+                 on_activity: Callable[[dict], None] | None = None):
         ProjectArgs(project_key=project_id)
         if type(as_of) is not date or not 1 <= max_calls <= 12:
             raise ValueError("Invalid tool limits/date.")
         self.project_id, self.as_of, self.jira_client = project_id, as_of, jira_client
         self.budget = budget
+        self.on_activity = on_activity
         self.authorize, self.trace, self.max_calls = authorize, trace, max_calls
         self.calls = 0
         self.evidence = {}
@@ -142,6 +144,7 @@ class RequestContext:
         """Shared checks and tracing around each explicit read-only operation."""
         # Invalid/foreign arguments never become URL paths or credential headers.
         row = {"tool": name if name in ARGUMENTS else "unknown", "status": "failed", "issue_keys": []}
+        activity = None
         try:
             if self.failure is not None:
                 raise self.failure
@@ -156,6 +159,9 @@ class RequestContext:
             if project != self.project_id:
                 raise PermissionError("Project access denied.")
             self.authorize()
+            if self.on_activity is not None:
+                activity = {"type": "tool", "id": self.calls, "tool": name, "inputs": row["arguments"]}
+                self.on_activity({**activity, "status": "started"})
             yield row
         except Exception as error:
             self.failure = error
@@ -166,3 +172,6 @@ class RequestContext:
             raise
         finally:
             self._append_trace(row)
+            if activity is not None:
+                status = "succeeded" if row["status"] == "succeeded" else "failed"
+                self.on_activity({**activity, "status": status, "issue_count": len(row["issue_keys"])})

@@ -1,4 +1,4 @@
-"""Week 5 configuration, loaded only from its own .env and process environment."""
+"""Load Week 5 settings from the repository .env and process environment."""
 
 import os
 from pathlib import Path
@@ -8,7 +8,7 @@ from openai import AsyncOpenAI
 
 from .runtime import CallBudget
 
-CONFIG_PATH = Path(__file__).resolve().parents[1] / ".env"
+CONFIG_PATH = Path(__file__).resolve().parents[2] / ".env"
 NAMES = ("OPENAI_API_KEY", "WEEK5_ENABLE_MODEL_CALLS", "WEEK5_AGENT_MODEL",
          "WEEK5_MAX_REQUESTS", "WEEK5_MAX_INPUT_TOKENS", "WEEK5_MAX_OUTPUT_TOKENS",
          "JIRA_BASE_URL")

@@ -8,17 +8,19 @@ tool selections, sourced issue facts and zero unauthorized reads/writes.
 ## Separation rule
 
 Week 5 is its own application. Never connect it to Week 4: no imports, shared
-application/router, authentication, database, runtime configuration, or model
-fallbacks. Refer to Week 4's logic only when the user explicitly asks for that
+application/router, authentication, database, or model fallbacks. Week 5 reads
+its settings and the OpenAI key from the repository-root `.env`.
+Refer to Week 4's logic only when the user explicitly asks for that
 reference. A teaching reference is not permission to integrate the apps.
 
-Week 5 owns its API, access registry, settings, token estimates and cost logs.
-It needs no PostgreSQL, migrations, login pages, RAG, or other week's application.
+Week 5 owns its API, web UI, access registry, settings, token estimates and cost logs.
+It needs no PostgreSQL, migrations, RAG, or other week's application.
 The repository's synthetic Jira mock and course fixtures remain the lab inputs.
 
 | Location | Role |
 | --- | --- |
 | [api.py](api.py) | Standalone FastAPI app and /analyze-jira endpoint |
+| [web/](web/) | Jira analysis page and expandable activity |
 | [auth.py](auth.py) | Local lab bearer tokens and project grants |
 | [jira/](jira/README.md) | Three tools, calculations, bounded SDK agent |
 | [infra/](infra/) | Week 5-owned token estimates, cost logger and price snapshot |
@@ -61,7 +63,7 @@ fresh one. Week 5's dependency file does not install other weeks' stacks.
 python -m venv .venv
 .venv/Scripts/Activate.ps1
 pip install -r week5/requirements.txt
-Copy-Item week5/env.example week5/.env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python -m week5.auth create --user linh --project ALPHA
 ```
 
@@ -82,15 +84,29 @@ Start the two lab services in separate terminals:
 
 ```powershell
 uvicorn app.mock_jira:app --port 8001
-uvicorn week5.api:app --reload --port 8005
+uvicorn week5.api:app --reload --port 8006
 ```
 
-Open http://127.0.0.1:8005/docs. Authorize with the generated bearer token.
+Open http://127.0.0.1:8006/jira/ and connect with the generated bearer token.
+Pick an authorized project and ask a question. Activity appears as Jira tools
+run. Expand it to see the tool names and inputs. The page keeps the token in
+memory until disconnect or reload. The API docs are at http://127.0.0.1:8006/docs.
+
+Sprint answers show total, blocked, and overdue counts. Expand **View Jira
+source** on a finding to see Jira’s issue key, status, due date, and blocker note
+alongside the flags calculated for the analysis date.
+
+Use **Demo cases** to run cross-project denial, write refusal, or a Jira timeout
+in the same chat. These runs are labelled **Scripted demo** and require a valid
+token and selected project. Cross-project denial checks the selected scope,
+write refusal exercises the normal refusal response, and timeout runs the real
+retry loop against a simulated transport. The demo cases work offline without
+an OpenAI key or a running Jira service.
 No provider calls, token creation, database connections or setup run at startup.
 
 ## Model settings
 
-Edit week5/.env, not the repository-root .env. Calls are disabled by default.
+Edit the repository-root `.env`. Calls are disabled by default.
 After separately approving spending, supply OPENAI_API_KEY, an explicit
 WEEK5_AGENT_MODEL, WEEK5_ENABLE_MODEL_CALLS=1, and positive WEEK5_MAX_REQUESTS,
 WEEK5_MAX_INPUT_TOKENS, WEEK5_MAX_OUTPUT_TOKENS. Process environment values override
@@ -117,6 +133,11 @@ comparisons. Extra fields, identity overrides and malformed arguments reject.
 The response contains project/date/status and validated tool evidence with original
 issue fields and Python-calculated flags. The model selects evidence references;
 this implementation does not generate a prose summary.
+
+The browser uses GET /jira-projects for the token holder's project choices and
+POST /analyze-jira/stream for newline-delimited JSON. The stream emits tool
+start and finish events for authorized reads, followed by the same analysis
+response or a safe error. Both routes use the same bearer token.
 
 answered, refused, needs_input differ from failures: 401 invalid token,
 403 denied access, 404 missing Jira record, 502 unusable upstream evidence,

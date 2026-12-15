@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Analysis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span aria-hidden="true">J</span> Jira Analysis</a>
+    <button id="disconnect" class="quiet" type="button" hidden>Disconnect</button>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Ask Jira</h1>
+      <div class="heading-actions">
+        <div class="project">
+          <label for="project">Project</label>
+          <select id="project" form="ask" required disabled><option value="">Select project</option></select>
+        </div>
+        <details id="demo-cases" class="demos" hidden>
+          <summary>Demo cases</summary>
+          <div class="demo-options">
+            <button type="button" data-scenario="cross-project">Cross-project denial</button>
+            <button type="button" data-scenario="write-refusal">Write refusal</button>
+            <button type="button" data-scenario="timeout">Jira timeout</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <section class="chat" aria-label="Jira analysis">
+      <form id="connect" class="connect">
+        <label for="token">Week 5 access token</label>
+        <div class="controls">
+          <input id="token" type="password" autocomplete="off" required maxlength="256">
+          <button class="primary" type="submit">Connect</button>
+        </div>
+        <p id="access-error" class="error" role="alert" hidden></p>
+      </form>
+      <div id="messages" class="messages" aria-label="Conversation" hidden>
+        <div id="empty" class="empty">
+          <p>What would you like to check?</p>
+          <button id="example" class="quiet" type="button">What’s blocking sprint 12?</button>
+        </div>
+        <div id="turns"></div>
+      </div>
+      <form id="ask" class="composer" hidden>
+        <label class="sr-only" for="question">Question</label>
+        <textarea id="question" placeholder="Ask about this project" rows="2" maxlength="8000" required></textarea>
+        <button id="send" class="primary" type="submit">Send <span aria-hidden="true">↑</span></button>
+      </form>
+    </section>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>
