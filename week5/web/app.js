@@ -17,9 +17,9 @@ let token = "";
 let activeRequest = null;
 
 const demoPrompts = {
-    "cross-project": "Show details from another project.",
-    "write-refusal": "Change a Jira issue’s status to Done.",
-    timeout: "Look up this project while Jira is timing out.",
+    "cross-project": key => `Can you show me the ${key === "BETA" ? "ALPHA" : "BETA"} project’s details?`,
+    "write-refusal": () => "Can you mark the first issue in sprint 12 as Done?",
+    timeout: key => `How many issues are in ${key}?`,
 };
 
 function element(tag, text = "", className = "") {
@@ -36,7 +36,10 @@ async function request(url, bearer, options = {}) {
     });
     if (response.ok) return response;
     const body = await response.json().catch(() => ({}));
-    const message = response.status === 422 ? "Enter a shorter question and a valid project."
+    const outdated = response.status === 422 && Array.isArray(body.detail)
+        && body.detail.some(error => error.type === "extra_forbidden" && error.loc?.at(-1) === "simulate_jira_timeout");
+    const message = outdated ? "Restart the Week 5 server to run demo cases."
+        : response.status === 422 ? "Enter a shorter question and a valid project."
         : response.status === 401 ? "The access token is invalid or inactive."
         : typeof body.detail === "string" ? body.detail : "Jira is unavailable.";
     throw Object.assign(new Error(message), { status: response.status });
@@ -98,7 +101,7 @@ demos.addEventListener("click", event => {
     demos.open = false;
     if (!project.reportValidity()) return;
     demos.querySelector("summary").focus();
-    submitQuestion(demoPrompts[scenario], scenario);
+    submitQuestion(demoPrompts[scenario](project.value), scenario);
 });
 
 document.addEventListener("click", event => {
@@ -153,7 +156,7 @@ function activityLabel({ tool, inputs, status, issue_count: count }) {
 function createTurn(prompt, projectKey, scenario) {
     const turn = element("article", "", "turn");
     const user = element("p", "", "user-message");
-    const scope = scenario ? `${projectKey} · Scripted demo` : projectKey;
+    const scope = scenario === "timeout" ? `${projectKey} · Simulated Jira outage` : projectKey;
     user.append(element("span", scope, "user-project"), document.createTextNode(prompt));
     const activity = element("details", "", "activity");
     const summary = element("summary", "Checking your request…");
@@ -166,6 +169,12 @@ function createTurn(prompt, projectKey, scenario) {
 
     return {
         answer,
+        progress(event) {
+            const label = event.stage === "retry" ? `Jira timed out on attempt ${event.failed_attempt}. Retrying…`
+                : `Sent request ${event.turn} to the model.`;
+            steps.append(element("li", label));
+            summary.textContent = announcement.textContent = event.stage === "model" ? "Waiting for the model…" : label;
+        },
         update(event) {
             const label = activityLabel(event);
             summary.textContent = announcement.textContent = label;
@@ -182,8 +191,9 @@ function createTurn(prompt, projectKey, scenario) {
         },
         finish(failed) {
             activity.open = false;
-            activity.hidden = rows.size === 0;
-            summary.textContent = `Activity · ${rows.size} Jira ${rows.size === 1 ? "read" : "reads"}`;
+            activity.hidden = !steps.childElementCount;
+            summary.textContent = rows.size
+                ? `Activity · ${rows.size} Jira ${rows.size === 1 ? "read" : "reads"}` : "View activity";
             announcement.textContent = failed ? answer.textContent : "Jira analysis complete.";
         },
     };
@@ -198,6 +208,7 @@ function jiraSource(issue, asOf, from) {
     for (const [name, value] of [
         ["Issue key", issue.issue_key],
         ["Status", issue.status],
+        ["Assignee", issue.assignee || "Unassigned"],
         ["Due date", issue.due_date ?? "None"],
         ["Blocker note", issue.blocker || "None"],
     ]) {
@@ -237,8 +248,12 @@ function showAnswer(answer, analysis, scenario) {
         return;
     }
     if (analysis.status === "refused") {
-        answer.textContent = scenario === "write-refusal" ? "Jira access is read-only. No changes were made."
-            : "I can help with read-only questions about your selected Jira project.";
+        if (scenario === "cross-project") {
+            answer.textContent = `This chat is scoped to ${analysis.project_id}. No issues were returned.`;
+        } else {
+            answer.textContent = scenario === "write-refusal" ? "Jira access is read-only. No changes were made."
+                : "I can help with read-only questions about your selected Jira project.";
+        }
         return;
     }
     answer.append(element("p", `As of ${analysis.as_of}`, "meta"));
@@ -254,6 +269,7 @@ function showAnswer(answer, analysis, scenario) {
             addFindings(section, "Overdue", overdue, analysis.as_of);
         } else if (tool === "get_issue_details") {
             section.append(element("h2", data.issue_key), element("p", data.summary));
+            section.append(element("p", `Assignee · ${data.assignee || "Unassigned"}`));
             const details = [data.status];
             if (data.due_date) details.push(`Due ${data.due_date}`);
             if (data.overdue) details.push("Overdue");
@@ -289,16 +305,18 @@ async function submitQuestion(prompt, scenario) {
     announcement.textContent = "Checking your request…";
     let complete = false;
     try {
-        const url = scenario ? `/analyze-jira/demo/${scenario}` : "/analyze-jira/stream";
-        const response = await request(url, token, {
+        const body = { project_id: projectKey, question: prompt };
+        if (scenario === "timeout") body.simulate_jira_timeout = true;
+        const response = await request("/analyze-jira/stream", token, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ project_id: projectKey, question: prompt }),
+            body: JSON.stringify(body),
             signal: controller.signal,
         });
         for await (const update of readEvents(response.body)) {
             if (controller.signal.aborted) return;
             if (update.type === "tool") turn.update(update);
+            if (update.type === "progress") turn.progress(update);
             if (update.type === "error") throw Object.assign(new Error(update.message), { status: update.status });
             if (update.type === "result") {
                 showAnswer(turn.answer, update.analysis, scenario);

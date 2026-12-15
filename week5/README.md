@@ -96,12 +96,13 @@ Sprint answers show total, blocked, and overdue counts. Expand **View Jira
 source** on a finding to see Jira’s issue key, status, due date, and blocker note
 alongside the flags calculated for the analysis date.
 
-Use **Demo cases** to run cross-project denial, write refusal, or a Jira timeout
-in the same chat. These runs are labelled **Scripted demo** and require a valid
-token and selected project. Cross-project denial checks the selected scope,
-write refusal exercises the normal refusal response, and timeout runs the real
-retry loop against a simulated transport. The demo cases work offline without
-an OpenAI key or a running Jira service.
+**Demo cases** sends sample questions through the same model and tool flow as
+typed questions. The model can refuse a cross-project question directly. If
+it tries to read outside the selected project, the backend denies the read.
+The write example uses the same read-only agent. In the timeout example, the
+model still chooses the tool, and the Jira transport simulates timeouts so the
+activity can show the real retries. Demo questions use the configured model
+and count toward provider usage.
 No provider calls, token creation, database connections or setup run at startup.
 
 ## Model settings

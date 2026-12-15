@@ -2,6 +2,7 @@
 
 import json
 import time
+from typing import Callable
 from urllib.parse import urlsplit
 
 import httpx
@@ -27,7 +28,8 @@ class JiraNotFound(LookupError):
 
 
 class JiraClient:
-    def __init__(self, base_url: str = "http://127.0.0.1:8001", *, transport=None, sleep=time.sleep):
+    def __init__(self, base_url: str = "http://127.0.0.1:8001", *, transport=None, sleep=time.sleep,
+                 on_retry: Callable[[int], None] | None = None):
         parsed = urlsplit(base_url)
         if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username
                 or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("", "/")):
@@ -37,6 +39,7 @@ class JiraClient:
         self.http = httpx.Client(base_url=base_url, timeout=httpx.Timeout(5),
                                  follow_redirects=False, trust_env=False, transport=transport)
         self.sleep = sleep
+        self.on_retry = on_retry
 
     def close(self):
         self.http.close()
@@ -62,6 +65,8 @@ class JiraClient:
             except (httpx.TimeoutException, httpx.NetworkError):
                 if attempt == 2:
                     raise JiraRetryExhausted(attempt + 1) from None
+                if self.on_retry is not None:
+                    self.on_retry(attempt + 1)
                 self.sleep(0.1 * (attempt + 1))
             except (httpx.HTTPError, ValueError):
                 raise JiraUnavailable("Jira returned an unusable response.") from None

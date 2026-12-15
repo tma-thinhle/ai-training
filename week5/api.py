@@ -22,7 +22,6 @@ from week5.infra.tokens import count_tokens
 from week5.jira import agent as jira_agent, demo, settings as jira_settings
 from week5.jira.client import JiraClient, JiraNotFound, JiraRetryExhausted, JiraUnavailable
 from week5.jira.models import AnalysisResponse, ProjectKey
-from week5.jira.runtime import CallBudget
 from week5.jira.tools import RequestContext, ToolTrace
 
 JIRA_RUNS_ROOT = Path(__file__).resolve().parent / "runs"
@@ -64,27 +63,28 @@ class JiraRequest(BaseModel):
         return value
 
 
+class JiraStreamRequest(JiraRequest):
+    simulate_jira_timeout: bool = False
+
+
 @asynccontextmanager
 async def request_resources(request: JiraRequest, authorize, on_activity=None,
-                            scenario: demo.DemoCase | None = None):
+                            simulate_timeout: bool = False):
     """Prepare one request and always close its logs and both connections."""
     as_of = date.fromisoformat(request.as_of) if request.as_of else datetime.now(timezone.utc).date()
-    if scenario is None:
-        settings = jira_settings.load_settings()
-        model, budget = jira_settings.configured_runtime(settings)
-    else:
-        model, budget = "scripted-demo", CallBudget(1, 1, 1)
+    settings = jira_settings.load_settings()
+    model, budget = jira_settings.configured_runtime(settings)
     directory = JIRA_RUNS_ROOT / ("api-" + uuid4().hex)
     async with AsyncExitStack() as resources:
         log = resources.enter_context(costs.CostLog(directory))
         trace = ToolTrace(directory / "tools.jsonl")
-        if scenario is None:
-            model_client = jira_settings.create_client(settings)
-            resources.push_async_callback(model_client.close)
-            jira_client = JiraClient(settings.get("JIRA_BASE_URL") or "http://127.0.0.1:8001")
+        model_client = jira_settings.create_client(settings)
+        resources.push_async_callback(model_client.close)
+        if simulate_timeout:
+            jira_client = JiraClient(transport=MockTransport(demo.timeout_transport),
+                on_retry=partial(demo.report_retry, on_activity))
         else:
-            model_client = None
-            jira_client = JiraClient(transport=MockTransport(demo.timeout_transport))
+            jira_client = JiraClient(settings.get("JIRA_BASE_URL") or "http://127.0.0.1:8001")
         resources.callback(jira_client.close)
         context = RequestContext(project_id=request.project_id, as_of=as_of,
             jira_client=jira_client, authorize=authorize, trace=trace, budget=budget,
@@ -93,11 +93,10 @@ async def request_resources(request: JiraRequest, authorize, on_activity=None,
 
 
 async def run_analysis(request: JiraRequest, authorize, on_activity=None,
-                       scenario: demo.DemoCase | None = None) -> AnalysisResponse:
-    options = {} if scenario is None else {"execute": partial(demo.execute, scenario=scenario)}
-    async with request_resources(request, authorize, on_activity, scenario) as (context, model_client, model, log):
+                       simulate_timeout: bool = False) -> AnalysisResponse:
+    async with request_resources(request, authorize, on_activity, simulate_timeout) as (context, model_client, model, log):
         result = await jira_agent.analyze(request.question, context, model_client=model_client,
-            model=model, log=log, budget=context.budget, reference_id=log.directory.name, **options)
+            model=model, log=log, budget=context.budget, reference_id=log.directory.name)
         authorize()
         return result
 
@@ -114,6 +113,11 @@ def analysis_access(request: JiraRequest, user_id: str = Depends(get_current_use
         auth.require_project_access(user_id, request.project_id)
 
     return request, authorize
+
+
+def stream_access(request: JiraStreamRequest, user_id: str = Depends(get_current_user),
+                  credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
+    return analysis_access(request, user_id, credentials)
 
 
 @contextmanager
@@ -155,7 +159,7 @@ class ActivityResponse(StreamingResponse):
             await super().stream_response(send)
 
 
-async def analysis_events(request: JiraRequest, authorize, scenario: demo.DemoCase | None = None):
+async def analysis_events(request: JiraRequest, authorize, simulate_timeout: bool = False):
     events = asyncio.Queue()
     loop = asyncio.get_running_loop()
 
@@ -165,7 +169,7 @@ async def analysis_events(request: JiraRequest, authorize, scenario: demo.DemoCa
     async def produce():
         try:
             with analysis_errors():
-                result = await run_analysis(request, authorize, on_activity, scenario)
+                result = await run_analysis(request, authorize, on_activity, simulate_timeout)
         except HTTPException as error:
             event = {"type": "error", "status": error.status_code, "message": error.detail}
         else:
@@ -190,16 +194,7 @@ async def analysis_events(request: JiraRequest, authorize, scenario: demo.DemoCa
 
 
 @app.post("/analyze-jira/stream", response_class=ActivityResponse)
-async def stream_jira(access=Depends(analysis_access)):
-    return activity_response(access)
-
-
-@app.post("/analyze-jira/demo/{scenario}", response_class=ActivityResponse)
-async def stream_demo(scenario: demo.DemoCase, access=Depends(analysis_access)):
-    return activity_response(access, scenario)
-
-
-def activity_response(access, scenario: demo.DemoCase | None = None):
+async def stream_jira(access=Depends(stream_access)):
     request, authorize = access
-    return ActivityResponse(analysis_events(request, authorize, scenario),
+    return ActivityResponse(analysis_events(request, authorize, request.simulate_jira_timeout),
         media_type="application/x-ndjson", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

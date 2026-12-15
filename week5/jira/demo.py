@@ -1,27 +1,15 @@
-"""Fixed, offline scenarios for the Jira demo menu."""
+"""A simulated Jira outage for the demo menu."""
 
-from typing import Literal
+import time
 
 import httpx
 
-from .agent import call_tool
-from .models import AgentDecision
-from .tools import RequestContext
-
-DemoCase = Literal["cross-project", "write-refusal", "timeout"]
-
-
 def timeout_transport(request: httpx.Request) -> httpx.Response:
+    # Simulate a short wait so the demo can show reads and retries as they happen.
+    time.sleep(0.45)
     raise httpx.ReadTimeout("Simulated Jira timeout.", request=request)
 
 
-async def execute(question: str, context: RequestContext, *, scenario: DemoCase, **kwargs) -> AgentDecision:
-    if scenario == "write-refusal":
-        return AgentDecision(status="refused", evidence_refs=[])
-
-    project = context.project_id
-    if scenario == "cross-project":
-        project = "BETA" if project != "BETA" else "ALPHA"
-
-    evidence = await call_tool(context, context.get_project_info, project_key=project)
-    return AgentDecision(status="answered", evidence_refs=[evidence["evidence_ref"]])
+def report_retry(on_activity, failed_attempt: int):
+    if on_activity is not None:
+        on_activity({"type": "progress", "stage": "retry", "failed_attempt": failed_attempt})

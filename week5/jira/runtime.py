@@ -78,6 +78,9 @@ class MeteredCalls:
         try:
             with costs.track(self.log, operation="jira_agent", model=self.model,
                              reference_id=self.reference_id, project_id=self.service.project_id) as billing:
+                if self.service.on_activity is not None:
+                    self.service.on_activity({"type": "progress", "stage": "model",
+                                              "turn": self.budget.requests})
                 response = await self.delegate.get_response(**kwargs)
                 usage = getattr(response, "usage", None)
                 # SDK-normalized cache counts can invent zero when absent. Keep
