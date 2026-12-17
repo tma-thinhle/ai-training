@@ -1,0 +1,1 @@
+{"at_utc": "2026-12-14T07:59:21.368232+00:00", "tool": "get_sprint_issues", "status": "denied", "issue_keys": [], "arguments": {"project_key": "ALPHA", "sprint_id": 12}, "error_type": "PermissionError"}

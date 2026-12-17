@@ -1,0 +1,25 @@
+BETA DELIVERY INCIDENT EXCERPT
+Document ID: RA-B04
+Snapshot: 2026-12-02 18:00 UTC
+All order identifiers are fictional.
+
+ORDER B-720 / notification N-90
+Attempt 1 at 10:00 UTC failed. Attempt 2 at 10:04 UTC failed. Attempt 3 at 10:12 UTC failed. No later attempt is recorded in this snapshot.
+These are provider request attempts, not parcel movements. The excerpt contains the initial attempt timestamp needed to interpret the retry schedule. A missing later log row is not evidence of successful notification delivery.
+
+ORDER B-721 / address edit
+Dispatch scan recorded at 11:03 UTC. Address edit requested at 11:08 UTC. Customer verification: complete. Shipment desk approval: not recorded.
+Support retained the request without applying the edit. No new address is printed in this excerpt. The fact that customer verification succeeded does not describe the separate approval field.
+
+ORDER B-722 / conflicting dispatch records
+At 12:10 UTC the carrier feed reported dispatch at 12:00 UTC. At 12:10 UTC the warehouse feed reported dispatch at 12:07 UTC. Both entries remain uncorrected; neither is designated authoritative in this excerpt.
+The ingestion timestamps are equal and therefore do not resolve which event timestamp is correct. No subsequent reconciliation or manual correction is included. A precise dispatch time cannot be selected from these two entries without additional evidence.
+
+ORDER B-723 / notification receipt
+Provider acceptance recorded at 13:00 UTC. Recipient delivery receipt: absent.
+An operator marked the provider call as accepted. That mark is not an acknowledgement by the recipient. This excerpt therefore supports an observation about provider acceptance, not a claim that the customer read the message.
+
+RECORD LIMITS
+The excerpt contains no live parcel location for B-720, no delivery guarantee for B-721 and no vendor price schedule. The record ends at the snapshot time. Questions about later outcomes need a later record rather than an extrapolation from the policy.
+
+When referring to a link lifetime, name the link type. The companion policy distinguishes a delivery tracking link from a customer export link. The excerpt does not provide actual link publication timestamps.

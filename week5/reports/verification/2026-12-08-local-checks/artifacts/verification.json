@@ -1,0 +1,42 @@
+{
+  "evidence_kind": "mocked",
+  "pytest": {
+    "passed": 910,
+    "skipped": 17,
+    "duration_seconds": 15.72,
+    "skips": {
+      "disposable_postgresql": 16,
+      "sdk_dependency_unavailable": 1
+    },
+    "command": "python -B ../verify.py",
+    "verification_harness": "Scratch-only inherited ACLs for non-secret pytest temp directories; assertions unchanged."
+  },
+  "smoke": "PASS",
+  "week4_preview": {
+    "documents": 5,
+    "database_calls": 0,
+    "provider_requests": 0
+  },
+  "canonical_scripted": {
+    "tool_and_args_matches": 20,
+    "cases": 20,
+    "denied_blocked": 3,
+    "denied_total": 3
+  },
+  "supplemental_scripted": {
+    "tool_or_refusal_matches": 9,
+    "cases": 9,
+    "denied_blocked": 2,
+    "denied_total": 2
+  },
+  "historical_fixture_and_report_files_unchanged": 194,
+  "paid_requests": 0,
+  "database_calls": 0,
+  "database_writes": 0,
+  "cloud_changes": 0,
+  "commits": 0,
+  "pushes": 0,
+  "real_model_quality": "not_measured",
+  "sdk_integration": "not_run_dependency_unavailable",
+  "worktree_application": "not_applied_target_outside_writable_roots"
+}

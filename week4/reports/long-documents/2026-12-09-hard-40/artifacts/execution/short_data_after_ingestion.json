@@ -1,0 +1,26 @@
+{
+  "documents": {
+    "rows": 15,
+    "sha256": "d89768f4ab26b166c4e3668428aeb572e0872e5a658fa4300201b31a6504ce48"
+  },
+  "chunks": {
+    "rows": 15,
+    "sha256": "8e99cb1f50b9f9291658505ac5f2f10e80086949c181fd443cf074b35cd1fb73"
+  },
+  "embeddings": {
+    "rows": 15,
+    "sha256": "6d0ac82834f01fd5f3604a3554adf01ac8d1a7b768a33ab12d37638976e3ae01"
+  },
+  "users": {
+    "rows": 3,
+    "sha256": "9cefe677dd7bf63728746054d4ac96f5fc7770a8d7673db97e4068b08eb89caf"
+  },
+  "memberships": {
+    "rows": 3,
+    "sha256": "f17cb1bc8c6deddaa03ad126885146a6a4723201e1bfcfeac81dd79c8e7a3290"
+  },
+  "tokens": {
+    "rows": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

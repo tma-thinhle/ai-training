@@ -1,0 +1,25 @@
+GAMMA ARCHIVE INCIDENT BULLETIN
+Document ID: RA-G04
+Issued: 2026-12-02. Status: reviewed incident excerpts, not a live service.
+
+RESTORE G-880
+SHA-256 digest: matches manifest. Archive custodian approval: recorded. Dataset owner approval: pending.
+The operations team completed integrity checking and notified the owner. The notification does not convert a pending approval into a recorded approval. This record contains no later owner decision and no published release link.
+
+RESTORE G-881
+SHA-256 digest: matches manifest. Archive custodian approval: recorded. Dataset owner approval: recorded. Standard release link published: 2026-12-02 08:00 UTC.
+These fields refer to G-881 only. They do not establish approval or publication for G-880. The artifact was classified as a standard release, so restricted-release configuration disputes do not change its applicable lifetime.
+
+CONFIGURATION DISCREPANCY ARC-9
+The approved deployment worksheet lists restricted release link lifetime as 16 hours after publication. The effective revision 6 policy lists 10 hours. Both records are marked approved, and the bulletin assigns neither source precedence. Reconciliation is pending.
+The deployment worksheet value is preserved here as an independently recorded assertion. A later date on this bulletin alone does not say that the worksheet supersedes the policy. There is no correction that selects either value as the intended rule.
+
+RESTORE G-882
+SHA-256 digest: mismatch. Archive custodian approval: recorded. Dataset owner approval: recorded.
+The operators retained both approvals but did not declare integrity successful. A digest mismatch is not repaired by the presence of two approvals. This excerpt does not contain a subsequent corrected manifest or a repeated digest check.
+
+CONTENT REQUEST ARC-10
+A researcher requested the exact accuracy score of model Meadow-7 from an archived experiment. The catalogue entry names an experiment but the report body and results table are not included in this corpus. No numeric accuracy value can be recovered from the label alone.
+
+BULLETIN LIMITS
+No current restore queue, employee roster or external weather feed is included. A question about the owner decision after the snapshot requires a later record. A question about an unspecified release link must distinguish standard from restricted class; the latter additionally has an unresolved configuration conflict.

@@ -1,0 +1,26 @@
+ALPHA ACCESS CASE LEDGER
+Document ID: RA-A02
+Snapshot: 2026-12-02 10:00 UTC
+Record type: support ticket excerpts; synthetic training data
+
+CASE A-341 / orchid-reader lease
+Issued: 2026-12-02 09:00 UTC. Expires: 2026-12-02 09:16 UTC.
+The request concerned reading release status during a deployment review. The operator received an ordinary service lease, not emergency elevation. The displayed expiry is a recorded result of this case, not a separate policy definition. The ledger does not report whether a later lease was issued.
+
+CASE A-342 / emergency elevation request
+Incident commander approval recorded at 09:20 UTC. Access duty officer approval: pending as of the snapshot. Activation: not recorded.
+An incident identifier and rollback owner were attached. A pager acknowledgement arrived at 09:18 UTC. The acknowledgement belongs to notification delivery and must not be counted as the second approval. A later outcome, if any, is outside this snapshot.
+
+CASE A-343 / account login investigation
+The operator asked whether an expired ordinary service lease also invalidated an employee password. The support agent referred the lease question to the access policy and left the password question unresolved. No password rotation schedule, password expiry time or identity-provider configuration was copied into this ticket.
+
+CASE A-344 / emergency request closed without activation
+Both required role approvals were collected, but the incident ended before activation. The requester closed the request voluntarily. Approval alone does not prove that a grant became active. This case must not be used as evidence that a different emergency request was approved.
+
+CASE A-345 / orchid-auditor export
+The auditor identity exported access decision records for a review. The export contained role labels and timestamps, but no human employee directory. A role label cannot be converted into a person's name from this ledger. The export was about access decisions, not financial audit findings.
+
+LEDGER NOTES
+The support queue has no entries for a service called Juniper. That absence establishes only that this frozen ledger has no Juniper case; it does not establish that a Juniper service cannot exist elsewhere. A question about current active access requires a current source, not an extrapolation from these records.
+
+For an unspecified access duration, distinguish an ordinary service lease from emergency elevation. Both appear in the policy and have different lifetimes. The presence of the word access does not determine which one a requester means.

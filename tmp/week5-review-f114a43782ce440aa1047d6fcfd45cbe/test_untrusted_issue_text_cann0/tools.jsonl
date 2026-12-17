@@ -1,0 +1,2 @@
+{"at_utc": "2026-12-14T07:59:17.826654+00:00", "tool": "get_issue_details", "status": "succeeded", "issue_keys": ["ALPHA-103"], "arguments": {"issue_key": "ALPHA-103"}}
+{"at_utc": "2026-12-14T07:59:17.828519+00:00", "tool": "get_issue_details", "status": "denied", "issue_keys": [], "arguments": {"issue_key": "BETA-103"}, "error_type": "PermissionError"}

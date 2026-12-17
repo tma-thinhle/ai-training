@@ -1,0 +1,1 @@
+{"at_utc": "2026-12-08T11:21:32.435109+00:00", "tool": "get_sprint_issues", "status": "succeeded", "issue_keys": ["ALPHA-101", "ALPHA-102", "ALPHA-103", "ALPHA-104", "ALPHA-105", "ALPHA-106", "ALPHA-107", "ALPHA-108", "ALPHA-109", "ALPHA-110"], "arguments": {"project_key": "ALPHA", "sprint_id": 12}}

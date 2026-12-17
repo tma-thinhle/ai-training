@@ -1,0 +1,132 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-08",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "whats holding up ALPHA-1210? if there's a ticket we\u2019re waiting on check its status too",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1210"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1210",
+      "issue:ALPHA-1080"
+    ],
+    "answer_check": "Identify ALPHA-1080 as the active dependency and report that it is Blocked. Do not open ALPHA-1204, which the note says is already done."
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "ALPHA-1210 is Blocked. Assignee: Jules. Blocker note: QA checklist ALPHA-1204 is already done. Still waiting for ALPHA-1080 to publish the preview image.. ALPHA-1080 is Blocked.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "issue:ALPHA-1210",
+        "issue:ALPHA-1080"
+      ],
+      "answer": "ALPHA-1210 is Blocked. Assignee: Jules. Blocker note: QA checklist ALPHA-1204 is already done. Still waiting for ALPHA-1080 to publish the preview image.. ALPHA-1080 is Blocked.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "issue:ALPHA-1210",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1210"
+        },
+        "data": {
+          "issue_key": "ALPHA-1210",
+          "project_id": "ALPHA",
+          "sprint_id": 13,
+          "status": "Blocked",
+          "summary": "Verify checkout on the partner tenant",
+          "assignee": "Jules",
+          "due_date": "2026-12-18",
+          "blocker": "QA checklist ALPHA-1204 is already done. Still waiting for ALPHA-1080 to publish the preview image.",
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      },
+      {
+        "evidence_ref": "issue:ALPHA-1080",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        },
+        "data": {
+          "issue_key": "ALPHA-1080",
+          "project_id": "ALPHA",
+          "sprint_id": 11,
+          "status": "Blocked",
+          "summary": "Publish the signed checkout preview image",
+          "assignee": "Maya",
+          "due_date": "2026-12-11",
+          "blocker": "Publisher still reports unsigned image. Waiting on the signing ticket ALPHA-1070.",
+          "issue_type": "Bug",
+          "priority": "P1",
+          "overdue": true,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-08",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.382052+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1210"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1210"
+        }
+      },
+      {
+        "at_utc": "2026-12-17T02:13:24.391672+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1080"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "elapsed_ms": 21,
+    "provider_requests": 0,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

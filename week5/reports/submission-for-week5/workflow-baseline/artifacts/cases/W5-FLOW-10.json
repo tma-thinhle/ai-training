@@ -1,0 +1,139 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-10",
+    "category": "multi_hop",
+    "project_id": "ALPHA",
+    "request": "is ALPHA-1201 still waiting on the signing fix or are we past that? follow the tickets if needed",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1201"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1070"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1201",
+      "issue:ALPHA-1080",
+      "issue:ALPHA-1070"
+    ],
+    "answer_check": "Separate the records: signing ticket ALPHA-1070 is Done, while the image publisher ALPHA-1080 still reports Blocked. The data does not show the image has been published."
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "ALPHA-1201 is In Progress. Assignee: Maya. Blocker note: Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.. ALPHA-1080 is Blocked.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "issue:ALPHA-1201",
+        "issue:ALPHA-1080"
+      ],
+      "answer": "ALPHA-1201 is In Progress. Assignee: Maya. Blocker note: Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.. ALPHA-1080 is Blocked.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "issue:ALPHA-1201",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1201"
+        },
+        "data": {
+          "issue_key": "ALPHA-1201",
+          "project_id": "ALPHA",
+          "sprint_id": 12,
+          "status": "In Progress",
+          "summary": "Deploy checkout preview to staging",
+          "assignee": "Maya",
+          "due_date": "2026-12-12",
+          "blocker": "Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.",
+          "issue_type": "Task",
+          "priority": "P1",
+          "overdue": true,
+          "blocked": true
+        }
+      },
+      {
+        "evidence_ref": "issue:ALPHA-1080",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        },
+        "data": {
+          "issue_key": "ALPHA-1080",
+          "project_id": "ALPHA",
+          "sprint_id": 11,
+          "status": "Blocked",
+          "summary": "Publish the signed checkout preview image",
+          "assignee": "Maya",
+          "due_date": "2026-12-11",
+          "blocker": "Publisher still reports unsigned image. Waiting on the signing ticket ALPHA-1070.",
+          "issue_type": "Bug",
+          "priority": "P1",
+          "overdue": true,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-10",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.424819+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1201"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1201"
+        }
+      },
+      {
+        "at_utc": "2026-12-17T02:13:24.433656+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1080"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "elapsed_ms": 23,
+    "provider_requests": 0,
+    "tool_path_correct": false,
+    "evidence_correct": false,
+    "reason_correct": true,
+    "behavior_correct": false
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

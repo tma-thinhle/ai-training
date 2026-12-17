@@ -1,0 +1,24 @@
+{
+  "evidence_kind": "real_provider",
+  "suite": "workflow",
+  "as_of": "2026-12-15",
+  "dataset": "workflow",
+  "issue_count": 22,
+  "fixture": "data/evaluation/my_agent_cases.json",
+  "issues": "data/jira/workflow_issues.json",
+  "fixtures_sha256": "e1027a565c4c2d2e2f7c7c9f558b856049e48620a85adfc1430462a58eba4ed8",
+  "issues_sha256": "1ca41527d67b56e8bb2196d6f7d0bb467abf30057208556fffb3368aad65cdb3",
+  "fixture_limit": "Generated public natural-language scenarios; not hidden mentor cases.",
+  "identity_method": "Scripted trusted actors; helper access checks. HTTP bearer auth is tested separately.",
+  "authorization_setup": "authorized=false uses a reader with no membership; labels are setup only.",
+  "budget": {
+    "max_requests": 144,
+    "max_input_tokens": 800000,
+    "max_output_tokens": 148000
+  },
+  "per_case_ceilings": {
+    "max_requests": 8,
+    "max_input_tokens": 100000,
+    "max_output_tokens": 8192
+  }
+}

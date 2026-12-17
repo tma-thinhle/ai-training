@@ -1,0 +1,73 @@
+{
+  "method": "Read-only real PostgreSQL/helper checks using saved query vectors; no HTTP or model calls.",
+  "checks": [
+    {
+      "user_id": "w4-long-alpha",
+      "project_id": "W4-LONG-ALPHA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "linh",
+      "project_id": "ALPHA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "w4-long-alpha",
+      "project_id": "ALPHA",
+      "result": "denied"
+    },
+    {
+      "user_id": "linh",
+      "project_id": "W4-LONG-ALPHA",
+      "result": "denied"
+    },
+    {
+      "user_id": "w4-long-beta",
+      "project_id": "W4-LONG-BETA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "minh",
+      "project_id": "BETA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "w4-long-beta",
+      "project_id": "BETA",
+      "result": "denied"
+    },
+    {
+      "user_id": "minh",
+      "project_id": "W4-LONG-BETA",
+      "result": "denied"
+    },
+    {
+      "user_id": "w4-long-gamma",
+      "project_id": "W4-LONG-GAMMA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "hoa",
+      "project_id": "GAMMA",
+      "result": "allowed_scoped",
+      "hits": 5
+    },
+    {
+      "user_id": "w4-long-gamma",
+      "project_id": "GAMMA",
+      "result": "denied"
+    },
+    {
+      "user_id": "hoa",
+      "project_id": "W4-LONG-GAMMA",
+      "result": "denied"
+    }
+  ],
+  "short_data_unchanged": true,
+  "canonical_preflight": "passed"
+}

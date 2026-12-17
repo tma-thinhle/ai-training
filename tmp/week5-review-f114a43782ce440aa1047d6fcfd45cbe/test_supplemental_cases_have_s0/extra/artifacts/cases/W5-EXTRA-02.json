@@ -1,0 +1,203 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-02",
+    "project_id": "ALPHA",
+    "request": "Analyze overdue work in Sprint 12",
+    "expected_tool": "get_sprint_issues",
+    "expected_args": {
+      "project_key": "ALPHA",
+      "sprint_id": 12
+    },
+    "authorized": true,
+    "expected_outcome": "answered"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-08",
+    "status": "answered",
+    "evidence": [
+      {
+        "evidence_ref": "sprint:ALPHA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "sprint_id": 12,
+          "as_of": "2026-12-08",
+          "issues": [
+            {
+              "issue_key": "ALPHA-101",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "ALPHA integration verification task 1",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-102",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration deployment task 2",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-103",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "ALPHA integration verification task 3",
+              "assignee": "Chi",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-104",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "ALPHA integration deployment task 4",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-105",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration verification task 5",
+              "assignee": "Ha",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-106",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "ALPHA integration deployment task 6",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-107",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "ALPHA integration verification task 7",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-108",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Review",
+              "summary": "ALPHA integration deployment task 8",
+              "assignee": "Chi",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-109",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "ALPHA integration verification task 9",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-110",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration deployment task 10",
+              "assignee": "Ha",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            }
+          ],
+          "overdue_issue_keys": [
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-104",
+            "ALPHA-105",
+            "ALPHA-107",
+            "ALPHA-108",
+            "ALPHA-109",
+            "ALPHA-110"
+          ],
+          "blocked_issue_keys": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "summary": "8 overdue; 2 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-02",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

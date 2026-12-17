@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask · Knowledge</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script type="module" src="/assets/js/ask.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/ask"><span class="brand-mark" aria-hidden="true">K</span>Knowledge</a>
+    <div class="account-actions">
+      <span id="current-user" class="user-chip" hidden></span>
+      <button id="logout" class="quiet" type="button" disabled>Logout</button>
+    </div>
+  </header>
+  <main class="ask-main">
+    <div class="ask-heading">
+      <h1>Ask</h1>
+      <div class="project-control">
+        <label for="project">Project</label>
+        <select id="project" disabled></select>
+      </div>
+    </div>
+    <section class="chat-card" aria-label="Chat">
+      <div id="messages" class="messages" role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions">
+        <div id="empty-chat" class="empty-chat" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="34" rx="8"/><path d="m20 46-4 10 17-10M22 25h20M22 33h12"/></svg>
+        </div>
+      </div>
+      <div class="composer-area">
+        <p id="chat-error" class="error" role="alert" hidden></p>
+        <form id="ask-form" class="composer" method="post" action="/ask">
+          <label class="sr-only" for="question">Question</label>
+          <textarea id="question" name="question" placeholder="Question" rows="2" maxlength="16000" required disabled></textarea>
+          <button id="send" class="primary" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

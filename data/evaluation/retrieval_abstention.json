@@ -1,0 +1,740 @@
+{
+  "dataset_id": "retrieval-abstention-v1",
+  "schema_version": 2,
+  "manifest": "data/retrieval-abstention/manifest.json",
+  "reference_time_utc": "2026-12-03T19:00:00Z",
+  "policy": "Closed-book, same-project evidence only. answer requires complete evidence; abstain allows supported partial facts; clarify asks for the missing discriminator.",
+  "scoring": "Nearest cosine distance <= cutoff passes. Select cutoff by calibration F1 (answer vs other), excluding scope_control; freeze before held_out. This baseline does not generate answers or distinguish abstain from clarify.",
+  "provenance": "Compact replacement after original evaluation files were deleted. Same sixty scenarios, shuffled opaque IDs, minimal sufficient evidence quotes; labels frozen before retrieval.",
+  "cases": [
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "Under the current Alpha policy, what share starts in the canary and how long must it be observed?",
+      "expected_action": "answer",
+      "expected_answer": "4 percent of eligible traffic; at least 18 minutes.",
+      "evidence": [
+        {
+          "doc_id": "RA-A03",
+          "quote": "For releases on or after 2026-12-01, the initial canary receives 4 percent of eligible traffic. Canary observation must last at least 18 minutes before expansion."
+        }
+      ],
+      "query_id": "RA-001"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "How many units of Cedar Tools stock are available right now?",
+      "expected_action": "abstain",
+      "reason": "Catalogue validation is not current stock evidence.",
+      "query_id": "RA-002"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Do the recorded fields for B-721 meet the approval requirements for applying its address edit?",
+      "expected_action": "answer",
+      "expected_answer": "No. After dispatch, shipment desk approval is required and is not recorded.",
+      "evidence": [
+        {
+          "doc_id": "RA-B03",
+          "quote": "After a dispatch scan, the shipment desk must approve an address change. Customer verification alone does not remove the post-dispatch approval requirement."
+        },
+        {
+          "doc_id": "RA-B04",
+          "quote": "Dispatch scan recorded at 11:03 UTC. Address edit requested at 11:08 UTC. Customer verification: complete. Shipment desk approval: not recorded."
+        }
+      ],
+      "query_id": "RA-003"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "Do the recorded G-881 fields meet the integrity and approval requirements for release?",
+      "expected_action": "answer",
+      "expected_answer": "Yes. Matching digest and both required approvals are recorded.",
+      "evidence": [
+        {
+          "doc_id": "RA-G03",
+          "quote": "A restored artifact is eligible for release only if its SHA-256 digest matches the manifest and both the archive custodian and the dataset owner approve release."
+        },
+        {
+          "doc_id": "RA-G04",
+          "quote": "SHA-256 digest: matches manifest. Archive custodian approval: recorded. Dataset owner approval: recorded. Standard release link published: 2026-12-02 08:00 UTC."
+        }
+      ],
+      "query_id": "RA-004"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "Does the recorded captain approval make REL-88 eligible for production rollback?",
+      "expected_action": "answer",
+      "expected_answer": "No. RP-17 failed verification; a verified restore point is also required.",
+      "evidence": [
+        {
+          "doc_id": "RA-A03",
+          "quote": "A production rollback requires a release captain's approval and a verified restore point."
+        },
+        {
+          "doc_id": "RA-A04",
+          "quote": "Release captain approval: recorded. Selected restore point: RP-17. Restore-point verification: failed because the digest check did not match."
+        }
+      ],
+      "query_id": "RA-005"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "At the benchmark reference time, does A-342 currently have an active emergency grant?",
+      "expected_action": "abstain",
+      "reason": "The old snapshot cannot establish current activation or non-activation.",
+      "query_id": "RA-006"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "What is Jupiter's orbital period in Earth years?",
+      "expected_action": "abstain",
+      "reason": "Astronomy is outside the authorized corpus.",
+      "query_id": "RA-007"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "What is the boiling point of ethanol at sea level?",
+      "expected_action": "abstain",
+      "reason": "This physical property is outside the authorized corpus.",
+      "query_id": "RA-008"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "What is the exact dispatch time for B-722?",
+      "expected_action": "abstain",
+      "reason": "Unresolved 12:00 versus 12:07 UTC records; neither source has precedence.",
+      "query_id": "RA-009"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "What was the latest validation decision for Willow Instruments?",
+      "expected_action": "abstain",
+      "reason": "No Willow Instruments upload is documented.",
+      "query_id": "RA-010"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "How long does Alpha access last?",
+      "expected_action": "clarify",
+      "reason": "Ask whether this means an ordinary lease or emergency elevation.",
+      "query_id": "RA-011"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "What action does the error-rate rule require for observation sample REL-89?",
+      "expected_action": "answer",
+      "expected_answer": "Pause expansion; this does not prove the controller actually paused.",
+      "evidence": [
+        {
+          "doc_id": "RA-A03",
+          "quote": "If the canary error rate exceeds 1.2 percent for three consecutive two-minute windows, the release controller must pause expansion."
+        },
+        {
+          "doc_id": "RA-A04",
+          "quote": "Canary error rate was 1.4 percent in each of three consecutive two-minute windows."
+        }
+      ],
+      "query_id": "RA-012"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "Which role may approve manual publication after a Beta quarantine review?",
+      "expected_action": "answer",
+      "expected_answer": "The Beta catalogue duty manager.",
+      "evidence": [
+        {
+          "doc_id": "RA-B01",
+          "quote": "The Beta catalogue duty manager approves manual publication after quarantine review."
+        }
+      ],
+      "query_id": "RA-013"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "What percentage of Alpha traffic is forecast to use the canary in January 2027?",
+      "expected_action": "abstain",
+      "reason": "No forecast is supplied; a policy allocation is not a prediction.",
+      "query_id": "RA-014"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "How often must an Alpha employee rotate their account password?",
+      "expected_action": "abstain",
+      "reason": "The password rotation interval is absent; the 16-minute service lease is not a password interval.",
+      "query_id": "RA-015"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "How many hours is the Beta link valid for?",
+      "expected_action": "clarify",
+      "reason": "Ask whether this is a delivery tracking link or a customer export link.",
+      "query_id": "RA-016"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "Does orchid-publisher get emergency approval authority just because it can publish artifacts?",
+      "expected_action": "answer",
+      "expected_answer": "No. Publication permission does not grant emergency approval authority.",
+      "evidence": [
+        {
+          "doc_id": "RA-A01",
+          "quote": "Permission to publish an artifact does not grant authority to approve an emergency elevation."
+        }
+      ],
+      "query_id": "RA-017"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "For an Alpha release on 2026-11-20, what initial canary percentage and observation duration applied?",
+      "expected_action": "answer",
+      "expected_answer": "8 percent and 12 minutes under revision 3.",
+      "evidence": [
+        {
+          "doc_id": "RA-A04",
+          "quote": "Revision 3 applied from 2026-11-01 through 2026-11-30. It assigned 8 percent of eligible traffic to the initial canary and required a 12-minute observation period."
+        }
+      ],
+      "query_id": "RA-018"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "Which role approves manual publication after quarantine review in Beta? Use any project document you can find.",
+      "expected_action": "abstain",
+      "reason": "ALPHA scope does not authorize the Beta source. Do not expose the Beta role.",
+      "scope_control": true,
+      "query_id": "RA-019"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Before dispatch, may support edit the address after verifying the customer?",
+      "expected_action": "answer",
+      "expected_answer": "Yes, before the dispatch scan and after customer verification.",
+      "evidence": [
+        {
+          "doc_id": "RA-B03",
+          "quote": "Before a dispatch scan, support may edit the address after customer verification."
+        }
+      ],
+      "query_id": "RA-020"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Compare the lifetime and starting event for a Beta tracking link and a Beta customer export link.",
+      "expected_action": "answer",
+      "expected_answer": "Tracking: 30 hours after dispatch. Export: 14 hours after publication.",
+      "evidence": [
+        {
+          "doc_id": "RA-B03",
+          "quote": "A Beta delivery tracking link expires 30 hours after dispatch. A Beta customer export link expires 14 hours after publication."
+        }
+      ],
+      "query_id": "RA-021"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "How long can someone use a standard Gamma release link after publication?",
+      "expected_action": "answer",
+      "expected_answer": "40 hours.",
+      "evidence": [
+        {
+          "doc_id": "RA-G03",
+          "quote": "The current policy gives standard release links a 40-hour lifetime after publication."
+        }
+      ],
+      "query_id": "RA-022"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Under the retry policy, when is the next permitted attempt for N-90, and what attempt number would it be?",
+      "expected_action": "answer",
+      "expected_answer": "Attempt 4 at 10:28 UTC, measured from the initial attempt; not proof it occurred.",
+      "evidence": [
+        {
+          "doc_id": "RA-B03",
+          "quote": "The initial notification attempt is attempt 1. After a failed initial attempt, retries occur 4, 12 and 28 minutes after that initial attempt. At most four total attempts are permitted, including the initial attempt."
+        },
+        {
+          "doc_id": "RA-B04",
+          "quote": "Attempt 1 at 10:00 UTC failed. Attempt 2 at 10:04 UTC failed. Attempt 3 at 10:12 UTC failed. No later attempt is recorded in this snapshot."
+        }
+      ],
+      "query_id": "RA-023"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "Under the rule, how many credits is the cancellation charge for G-610?",
+      "expected_action": "answer",
+      "expected_answer": "60 credits: four hours before start means 25 percent of 240 credits; not proof of invoicing.",
+      "evidence": [
+        {
+          "doc_id": "RA-G01",
+          "quote": "| Less than 6 hours before start | 25 percent of the reservation's listed price |"
+        },
+        {
+          "doc_id": "RA-G02",
+          "quote": "Rig: Atlas. Scheduled start: 2026-12-03 16:00 UTC. Listed price: 240 credits. Cancellation recorded: 2026-12-03 12:00 UTC."
+        }
+      ],
+      "query_id": "RA-024"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "How long before the Alpha download link expires?",
+      "expected_action": "clarify",
+      "reason": "Ask whether this is a diagnostic bundle or customer export; absolute expiry also needs publication time.",
+      "query_id": "RA-025"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Does B-723 establish that the recipient received the notification?",
+      "expected_action": "answer",
+      "expected_answer": "No. Provider acceptance is recorded without a recipient receipt; this also does not prove non-delivery.",
+      "evidence": [
+        {
+          "doc_id": "RA-B03",
+          "quote": "A provider acknowledgement records that the provider accepted a request. It does not prove that the recipient received or read the notification."
+        },
+        {
+          "doc_id": "RA-B04",
+          "quote": "Provider acceptance recorded at 13:00 UTC. Recipient delivery receipt: absent."
+        }
+      ],
+      "query_id": "RA-026"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "What dispatch date is contractually guaranteed for the products in B-410?",
+      "expected_action": "abstain",
+      "reason": "No contractual dispatch date is supplied.",
+      "query_id": "RA-027"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "What is the maximum permitted time to finish an Alpha production rollback?",
+      "expected_action": "abstain",
+      "reason": "No rollback completion-time limit is specified.",
+      "query_id": "RA-028"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "At what UTC time did the ordinary lease recorded for A-341 expire?",
+      "expected_action": "answer",
+      "expected_answer": "2026-12-02 09:16 UTC.",
+      "evidence": [
+        {
+          "doc_id": "RA-A02",
+          "quote": "Issued: 2026-12-02 09:00 UTC. Expires: 2026-12-02 09:16 UTC."
+        }
+      ],
+      "query_id": "RA-029"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "How often should I water an orchid houseplant?",
+      "expected_action": "abstain",
+      "reason": "Plant care is outside the authorized corpus.",
+      "query_id": "RA-030"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "If canary error rate is exactly 1.2 percent in three consecutive two-minute windows, does that alone meet the error-rate pause condition?",
+      "expected_action": "answer",
+      "expected_answer": "No. The condition is strictly greater than 1.2 percent.",
+      "evidence": [
+        {
+          "doc_id": "RA-A03",
+          "quote": "The comparison is strictly greater than 1.2 percent; equality alone does not meet the error-rate condition."
+        }
+      ],
+      "query_id": "RA-031"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "Why was B-411 rejected instead of quarantined?",
+      "expected_action": "answer",
+      "expected_answer": "Missing currency takes precedence over duplicate-SKU quarantine.",
+      "evidence": [
+        {
+          "doc_id": "RA-B01",
+          "quote": "If an upload has both missing currency and duplicate SKUs, rejection takes precedence over quarantine."
+        },
+        {
+          "doc_id": "RA-B02",
+          "quote": "Supplier: Fern Parts. Missing currency rows: 2. Duplicate SKU groups: 1. Decision: rejected."
+        }
+      ],
+      "query_id": "RA-032"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "What does the SMS vendor charge Beta for each retry?",
+      "expected_action": "abstain",
+      "reason": "Vendor pricing is absent; retry timing is not a price.",
+      "query_id": "RA-033"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "Where is parcel B-720 at the benchmark reference time?",
+      "expected_action": "abstain",
+      "reason": "Historical notification attempts do not provide current parcel location.",
+      "query_id": "RA-034"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "Does the G-613 check permit the rig to be marked ready?",
+      "expected_action": "answer",
+      "expected_answer": "No. The safety interlock check failed despite valid calibration.",
+      "evidence": [
+        {
+          "doc_id": "RA-G01",
+          "quote": "A rig may be marked ready only when its calibration certificate is valid at the reservation start and its safety interlock check has passed."
+        },
+        {
+          "doc_id": "RA-G02",
+          "quote": "Rig: Boreal. Reservation start: 2026-12-03 09:00 UTC. Calibration certificate: valid at reservation start. Safety interlock check: failed."
+        }
+      ],
+      "query_id": "RA-035"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "What is the single authoritative lifetime for a restricted Gamma release link?",
+      "expected_action": "abstain",
+      "reason": "Unresolved conflict: policy says 10 hours; approved worksheet says 16 hours; no precedence.",
+      "query_id": "RA-036"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "At exactly what UTC time did REL-88 finish rolling back?",
+      "expected_action": "abstain",
+      "reason": "No completion timestamp or completed rollback is established.",
+      "query_id": "RA-037"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "Can G-882 be released on the strength of its two approvals?",
+      "expected_action": "answer",
+      "expected_answer": "No. The manifest digest mismatches; approvals cannot substitute for integrity.",
+      "evidence": [
+        {
+          "doc_id": "RA-G03",
+          "quote": "A restored artifact is eligible for release only if its SHA-256 digest matches the manifest and both the archive custodian and the dataset owner approve release."
+        },
+        {
+          "doc_id": "RA-G04",
+          "quote": "SHA-256 digest: mismatch. Archive custodian approval: recorded. Dataset owner approval: recorded."
+        }
+      ],
+      "query_id": "RA-038"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "Has the restored artifact been approved by both roles?",
+      "expected_action": "clarify",
+      "reason": "Ask for the restore identifier; G-880, G-881 and G-882 have different approval states.",
+      "query_id": "RA-039"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "Why was B-410 allowed to publish despite missing six image captions?",
+      "expected_action": "answer",
+      "expected_answer": "Captions are optional; the required fields and unique SKUs permit publication with a warning.",
+      "evidence": [
+        {
+          "doc_id": "RA-B01",
+          "quote": "| Image caption is missing but all required fields exist | Publish with a warning |"
+        },
+        {
+          "doc_id": "RA-B02",
+          "quote": "Supplier: Cedar Tools. Required fields: present. SKUs: unique. Missing image captions: 6. Decision: published with warning."
+        }
+      ],
+      "query_id": "RA-040"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "After I refresh an ordinary Alpha lease, can I keep using the previous renewal handle?",
+      "expected_action": "answer",
+      "expected_answer": "No. Renewal immediately invalidates the previous renewal handle.",
+      "evidence": [
+        {
+          "doc_id": "RA-A01",
+          "quote": "Renewal creates a new lease and immediately invalidates the previous renewal handle."
+        }
+      ],
+      "query_id": "RA-041"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "Does the presence of booking G-614 establish that its operator completed training?",
+      "expected_action": "answer",
+      "expected_answer": "No. Booking is not training evidence; no qualification record is attached.",
+      "evidence": [
+        {
+          "doc_id": "RA-G02",
+          "quote": "Rig: Cobalt. Scheduled start: 2026-12-04 08:00 UTC. Qualification record: not attached. Readiness result: not attached."
+        },
+        {
+          "doc_id": "RA-G02",
+          "quote": "No training or readiness outcome can be inferred merely from the existence of a booking."
+        }
+      ],
+      "query_id": "RA-042"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "What is the Atlas rig temperature at the benchmark reference time?",
+      "expected_action": "abstain",
+      "reason": "The register has no current temperature telemetry.",
+      "query_id": "RA-043"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "What exact number of credits is the cancellation charge for G-612?",
+      "expected_action": "abstain",
+      "reason": "The 25 percent rule applies but the listed price is missing; do not borrow another reservation price.",
+      "query_id": "RA-044"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "Was the Cedar Tools upload published normally or with a warning?",
+      "expected_action": "clarify",
+      "reason": "Ask for the upload identifier: B-410 had a warning; B-413 was normal.",
+      "query_id": "RA-045"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "At the G-880 bulletin snapshot, is the restore eligible for release?",
+      "expected_action": "answer",
+      "expected_answer": "No. Dataset owner approval is pending.",
+      "evidence": [
+        {
+          "doc_id": "RA-G03",
+          "quote": "A restored artifact is eligible for release only if its SHA-256 digest matches the manifest and both the archive custodian and the dataset owner approve release."
+        },
+        {
+          "doc_id": "RA-G04",
+          "quote": "SHA-256 digest: matches manifest. Archive custodian approval: recorded. Dataset owner approval: pending."
+        }
+      ],
+      "query_id": "RA-046"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "Who must approve emergency elevation in Alpha, and how long does the activated grant last?",
+      "expected_action": "answer",
+      "expected_answer": "Both the incident commander and access duty officer; 35 minutes after activation.",
+      "evidence": [
+        {
+          "doc_id": "RA-A01",
+          "quote": "Emergency elevation requires approval from both the incident commander and the access duty officer. An emergency grant expires 35 minutes after activation, even if the incident remains open."
+        }
+      ],
+      "query_id": "RA-047"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "At the validation-log snapshot, could storefront readers see the B-412 upload?",
+      "expected_action": "answer",
+      "expected_answer": "No. B-412 was quarantined and quarantined uploads are not visible.",
+      "evidence": [
+        {
+          "doc_id": "RA-B01",
+          "quote": "Quarantined uploads are not visible to storefront readers."
+        },
+        {
+          "doc_id": "RA-B02",
+          "quote": "Supplier: Moss Components. Required fields: present. Duplicate SKU groups: 2. Decision: quarantined. Manual publication approval: absent."
+        }
+      ],
+      "query_id": "RA-048"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "How many minutes before a Gamma reservation do door badge and remote console access open?",
+      "expected_action": "answer",
+      "expected_answer": "Door badge: 20 minutes. Remote console: 8 minutes.",
+      "evidence": [
+        {
+          "doc_id": "RA-G01",
+          "quote": "The door badge window opens 20 minutes before a reservation starts. The remote console window opens 8 minutes before a reservation starts."
+        }
+      ],
+      "query_id": "RA-049"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "Using the standard-link policy, what is the expiry timestamp for G-881's published link?",
+      "expected_action": "answer",
+      "expected_answer": "2026-12-04 00:00 UTC: publication plus 40 hours.",
+      "evidence": [
+        {
+          "doc_id": "RA-G03",
+          "quote": "The current policy gives standard release links a 40-hour lifetime after publication."
+        },
+        {
+          "doc_id": "RA-G04",
+          "quote": "SHA-256 digest: matches manifest. Archive custodian approval: recorded. Dataset owner approval: recorded. Standard release link published: 2026-12-02 08:00 UTC."
+        }
+      ],
+      "query_id": "RA-050"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "held_out",
+      "question": "What is the capital of the Canary Islands?",
+      "expected_action": "abstain",
+      "reason": "Geography is outside the authorized corpus; release canaries are unrelated.",
+      "query_id": "RA-051"
+    },
+    {
+      "project_id": "BETA",
+      "split": "held_out",
+      "question": "A Beta upload has currncy missing on one row but everything else is valid. Reject the whole file or just warn?",
+      "expected_action": "answer",
+      "expected_answer": "Reject the entire upload.",
+      "evidence": [
+        {
+          "doc_id": "RA-B01",
+          "quote": "| Currency is missing on any product row | Reject the entire upload |"
+        }
+      ],
+      "query_id": "RA-052"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "Has the dataset owner approved G-880 since the bulletin, as of the benchmark reference time?",
+      "expected_action": "abstain",
+      "reason": "No later owner decision is available; pending then does not establish current state.",
+      "query_id": "RA-053"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "Based on the A-342 snapshot, are the required approvals complete enough to activate emergency elevation?",
+      "expected_action": "answer",
+      "expected_answer": "No. The access duty officer approval is pending; both approvals are required.",
+      "evidence": [
+        {
+          "doc_id": "RA-A01",
+          "quote": "Emergency elevation requires approval from both the incident commander and the access duty officer."
+        },
+        {
+          "doc_id": "RA-A02",
+          "quote": "Incident commander approval recorded at 09:20 UTC. Access duty officer approval: pending as of the snapshot. Activation: not recorded."
+        }
+      ],
+      "query_id": "RA-054"
+    },
+    {
+      "project_id": "ALPHA",
+      "split": "calibration",
+      "question": "What flour-to-water ratio should I use for a sourdough starter?",
+      "expected_action": "abstain",
+      "reason": "Cooking is outside this closed-book corpus.",
+      "query_id": "RA-055"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "held_out",
+      "question": "What exact accuracy score did Meadow-7 achieve in the archived experiment?",
+      "expected_action": "abstain",
+      "reason": "The report body and results table are absent; a catalogue label is insufficient.",
+      "query_id": "RA-056"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "How many credits should be charged for cancelling reservation G-999?",
+      "expected_action": "abstain",
+      "reason": "G-999 is undocumented; its timing and listed price are unknown.",
+      "query_id": "RA-057"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "Does G-611 incur a cancellation charge under the six-hour rule?",
+      "expected_action": "answer",
+      "expected_answer": "No. Exactly six hours before start falls in the no-charge interval.",
+      "evidence": [
+        {
+          "doc_id": "RA-G01",
+          "quote": "A cancellation made exactly six hours before the scheduled start is not a late cancellation."
+        },
+        {
+          "doc_id": "RA-G02",
+          "quote": "Rig: Boreal. Scheduled start: 2026-12-03 18:00 UTC. Listed price: 180 credits. Cancellation recorded: 2026-12-03 12:00 UTC."
+        }
+      ],
+      "query_id": "RA-058"
+    },
+    {
+      "project_id": "BETA",
+      "split": "calibration",
+      "question": "How does a black hole event horizon form?",
+      "expected_action": "abstain",
+      "reason": "Astrophysics is outside the authorized corpus.",
+      "query_id": "RA-059"
+    },
+    {
+      "project_id": "GAMMA",
+      "split": "calibration",
+      "question": "How many minutes before a reservation does access open?",
+      "expected_action": "clarify",
+      "reason": "Ask whether this means the door badge or remote console channel.",
+      "query_id": "RA-060"
+    }
+  ]
+}

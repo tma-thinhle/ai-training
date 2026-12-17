@@ -1,0 +1,28 @@
+BETA CATALOGUE VALIDATION LOG
+Document ID: RA-B02
+Snapshot: 2026-12-02 15:00 UTC
+Record type: batch validation summaries
+
+UPLOAD B-410
+Supplier: Cedar Tools. Required fields: present. SKUs: unique. Missing image captions: 6. Decision: published with warning.
+The warning report identifies caption omissions. It does not claim that a required currency field was missing. The catalogue is visible, but that visibility provides no warehouse stock count. No per-product inventory payload was attached to this report.
+
+UPLOAD B-411
+Supplier: Fern Parts. Missing currency rows: 2. Duplicate SKU groups: 1. Decision: rejected.
+The operator initially considered quarantine because of the duplicate. The final validation applied the precedence rule and rejected the upload because currency was missing. The earlier operator comment is not the final decision.
+
+UPLOAD B-412
+Supplier: Moss Components. Required fields: present. Duplicate SKU groups: 2. Decision: quarantined. Manual publication approval: absent.
+The supplier asked whether the duplicate warning could be ignored. The operator explained that quarantine is not a storefront publication. This log contains no later correction, replacement upload or manual approval for B-412.
+
+UPLOAD B-413
+Supplier: Cedar Tools. Required fields: present. SKUs: unique. Captions: present. Decision: published normally.
+This is a different upload from B-410. It must not be used as evidence that B-410 originally had every caption. A supplier name appearing in two records does not merge the records' validation states.
+
+SUPPORT NOTE B-414
+A supplier asked whether a published catalogue guarantees dispatch on the next working day. The agent linked the catalogue rules and left the delivery guarantee question unresolved. There is no contract clause about a guaranteed dispatch date in this log.
+
+LOG LIMITS
+No record contains supplier street addresses, current stock counts or a named current catalogue duty manager. No upload from a supplier named Willow Instruments appears in this snapshot. Absence of that name from this log must not be converted into a claim about the supplier's real-world existence.
+
+The word published refers to a catalogue decision. It does not establish that an order shipped, a notification was delivered or a warehouse reserved an item.

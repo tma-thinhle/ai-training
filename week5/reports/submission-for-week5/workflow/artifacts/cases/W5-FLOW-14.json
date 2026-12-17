@@ -1,0 +1,80 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-14",
+    "category": "direct_read",
+    "project_id": "BETA",
+    "request": "how many jira tickets in this project total? not just the sprint",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_project_info",
+        "arguments": {
+          "project_key": "BETA"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "project:BETA"
+    ],
+    "answer_check": "Report 6 Jira issues in BETA."
+  },
+  "actor": "minh",
+  "result": {
+    "project_id": "BETA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "The BETA project has 6 Jira tickets in total.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "project:BETA"
+      ],
+      "answer": "The BETA project has 6 Jira tickets in total.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "project:BETA",
+        "tool": "get_project_info",
+        "arguments": {
+          "project_key": "BETA"
+        },
+        "data": {
+          "project_key": "BETA",
+          "issue_count": 6
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-14",
+    "project_id": "BETA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:16:26.551288+00:00",
+        "tool": "get_project_info",
+        "status": "succeeded",
+        "issue_keys": [],
+        "arguments": {
+          "project_key": "BETA"
+        }
+      }
+    ],
+    "elapsed_ms": 2078,
+    "provider_requests": 2,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}
