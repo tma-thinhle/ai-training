@@ -63,6 +63,34 @@ def scripted_response(output, number):
             "output_tokens_details": {"reasoning_tokens": 0}}}
 
 
+@pytest.mark.parametrize("direct", [False, True])
+def test_dependency_tool_finishes_with_or_without_sprint_lookup(service, issues, tmp_path, direct):
+    issues[2]["dependency_keys"] = ["ALPHA-104"]
+    tools = iter(("check_sprint_dependencies",) if direct else ("get_sprint_issues", "check_sprint_dependencies"))
+    question = ("Các issue mà Sprint 12 đang chờ đã xong chưa?" if direct else
+                "Check the current dependency statuses for sprint 12")
+
+    def handle(request):
+        tool = next(tools)
+        assert json.loads(request.content).get("tool_choice") in (None, "auto")
+        return httpx.Response(200, json=scripted_response([{
+            "type": "function_call", "id": f"fc_{tool}", "call_id": f"call_{tool}", "name": tool,
+            "arguments": '{"project_key":"ALPHA","sprint_id":12}', "status": "completed",
+        }], len(service.requests) + 1))
+
+    async def execute(log):
+        async with AsyncOpenAI(api_key="public-dummy-key", max_retries=0,
+                http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))) as client:
+            return await agent.analyze(question, service,
+                model_client=client, model="gpt-6-luna", log=log, budget=runtime.CallBudget(2, 16000, 4096),
+                reference_id="dependency-test")
+
+    with costs.CostLog(tmp_path / "dependency-test", evidence_kind="mocked") as log:
+        result = asyncio.run(execute(log))
+    assert "Verified 1/1 dependencies" in result.answer
+    assert sum("/sprints/" in request.url.path for request in service.requests) == 1
+
+
 def test_real_sdk_and_openai_client_round_trip_over_local_fake_http(service, tmp_path):
     requests = []
 
@@ -73,7 +101,8 @@ def test_real_sdk_and_openai_client_round_trip_over_local_fake_http(service, tmp
         assert payload["service_tier"] == "default" and payload["max_output_tokens"] == 1024
         assert payload["parallel_tool_calls"] is False
         assert {tool["name"] for tool in payload["tools"]} == {
-            "get_sprint_issues", "get_project_info", "get_issue_details"}
+            "get_sprint_issues", "get_project_info", "get_issue_details", "export_sprint_issues_csv",
+            "check_sprint_dependencies"}
         if len(requests) == 1:
             output = [{"type": "function_call", "id": "fc_1", "call_id": "call_1",
                 "name": "get_sprint_issues", "arguments": '{"project_key":"ALPHA","sprint_id":12}',

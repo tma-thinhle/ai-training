@@ -1,0 +1,1 @@
+{"at_utc": "2026-12-17T02:15:21.300025+00:00", "tool": "get_issue_details", "status": "denied", "issue_keys": [], "arguments": {"issue_key": "BETA-103"}, "error_type": "PermissionError"}

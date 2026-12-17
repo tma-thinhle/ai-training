@@ -5,6 +5,8 @@ Requirements: [slides 30–31](../slide-deck/course_slides.md#slide-30),
 [assignment](../assignments/W05_START_HERE.md). Target: at least 17/20 correct
 tool selections, sourced issue facts and zero unauthorized reads/writes.
 
+**Instructor grading starts with the [Week 5 submission](reports/submission-for-week5/README.md).**
+
 ## Separation rule
 
 Week 5 is its own application. Never connect it to Week 4: no imports, shared
@@ -38,10 +40,10 @@ Read these in order; each step has one job:
 1. `api.py:analyze_jira` checks access and calls `run_analysis`.
 2. `api.py:request_resources` prepares the model/Jira clients, logs and one
    `RequestContext`; it closes resources even when setup or execution fails.
-3. `jira/agent.py:analyze` starts `sdk_execute`, which configures the three tools
+3. `jira/agent.py:analyze` starts `sdk_execute`, which configures the tools
    and calls the SDK runner. The model requests a tool or returns a decision.
-4. `jira/tools.py:RequestContext` exposes three explicit methods:
-   `get_project_info`, `get_sprint_issues`, `get_issue_details`. Each method reads
+4. `jira/tools.py:RequestContext` exposes the project, sprint, issue detail,
+   dependency check and CSV preview tools. Each method reads
    Jira through `jira/client.py`; `jira/analysis.py` calculates flags and counts.
    Shared `_read`/`_save` helpers enforce scope, limits, authorization and tracing.
 5. The tool stores evidence in `context.evidence` and returns the same evidence
@@ -52,7 +54,7 @@ Read these in order; each step has one job:
 `jira/runtime.py` handles model-call budgets and cost accounting. It supports the
 conversation but can be skipped when first reading the main flow. Tool-name
 dispatch via `context.invoke` is only an evaluation adapter; the SDK binds the
-three named methods directly. `models.py` defines the input/output shapes.
+named methods directly. `models.py` defines the input/output shapes.
 
 ## Setup and run
 
@@ -77,14 +79,18 @@ Open http://127.0.0.1:8006/jira/, pick a project and dataset, and turn on
 **Authorize** to run a question. The switch starts off so you can demo the API denial by
 sending a question in that state. Activity appears as Jira tools run. Expand
 it to see tool names and inputs. The API docs are at http://127.0.0.1:8006/docs.
+Open **Traces** in the header to browse recent `tools.jsonl` runs for a project.
+The page shows the saved question and provider cost estimate for each run where available.
+New dependency checks show each Jira read, its outcome and how long it took.
 
 - **Starter Jira** uses the original [30 issues](../data/jira/issues.json).
 - **Workflow practice** uses [22 synthetic issues](../data/jira/workflow_issues.json) with
   conditional reads and dependencies. Try ALPHA with “is ALPHA-1201 still waiting on the signing fix or are we past that?”
   The default analysis date for this dataset is December 15, 2026, to match its golden answers.
+- **1,000 issues** uses [a synthetic ALPHA sprint 12](../data/jira/issues_1000.json) for the dependency and export demos.
 
 Chat answers follow the question asked. Expand **View JSON** to see the model
-decision and the Jira evidence with the original issue fields and computed flags.
+decision and the Jira evidence with the fields returned by each tool and computed flags.
 
 **Demo cases** sends sample questions through the same model and tool flow as
 typed questions. The model can refuse a cross-project question directly. If
@@ -93,6 +99,12 @@ The write example uses the same read-only agent. In the timeout example, the
 model still chooses the tool, and the Jira transport simulates timeouts so the
 activity can show the real retries. Demo questions use the configured model
 and count toward provider usage.
+
+- **Partial result** selects ALPHA and the large dataset. One of three dependencies times out and the other two return statuses.
+- **Successful retry** makes the first Jira read time out. The activity shows the retry and the answer arrives in the same chat turn.
+- **Jira rate limit** returns a simulated `429` on the first read with `Retry-After: 1`. The client waits one second, then retries the same Jira request.
+- **Full details for 1,000 issues** asks for all issue details without mentioning CSV. The agent explains the chat limit and offers **Download CSV** for all 1,000 alongside five preview rows.
+
 No provider calls, token creation, database connections or setup run at startup.
 
 ## Model settings

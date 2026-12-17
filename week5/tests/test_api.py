@@ -13,7 +13,7 @@ from week5 import api
 from week5.evaluation.run import mock_transport
 from week5.infra import costs
 from week5.jira import agent, demo, settings
-from week5.jira.client import JiraClient, JiraNotFound, JiraUnavailable
+from week5.jira.client import JiraClient, JiraNotFound, JiraRateLimited, JiraUnavailable
 from week5.jira.models import AgentDecision, AnalysisResponse, ProjectInfo
 
 BODY = {"project_id": "ALPHA", "authorized": True, "question": "Find sprint 12 blockers",
@@ -47,10 +47,11 @@ def flow(monkeypatch, tmp_path):
 def test_standalone_route_keeps_billing_private(flow):
     response = flow.http.post("/analyze-jira", json=BODY)
     assert response.status_code == 200
-    assert set(response.json()) == {"project_id", "as_of", "status", "answer", "decision", "evidence"}
+    assert set(response.json()) == {"project_id", "as_of", "status", "answer", "decision", "evidence", "export"}
     assert response.json()["decision"]["reason"] == "missing_sprint"
     assert "dummy-secret" not in response.text
-    assert set(api.app.openapi()["paths"]) == {"/analyze-jira", "/analyze-jira/stream", "/jira-projects"}
+    assert set(api.app.openapi()["paths"]) == {"/analyze-jira", "/analyze-jira/stream", "/jira-projects",
+                                                "/jira-export", "/jira-traces"}
     assert list(flow.root.glob("*/requests.jsonl")) and list(flow.root.glob("*/cost_summary.json"))
     flow.provider.close.assert_awaited_once()
     flow.jira.close.assert_called_once()
@@ -69,11 +70,46 @@ def test_browser_assets_and_project_picker(flow):
     page = flow.http.get("/jira/").text
     assert "Ask Jira" in page and 'role="switch"' in page
     assert 'id="token"' not in page
-    assert 'id="dataset"' in page and 'value="workflow"' in page
+    assert 'id="dataset"' in page and 'value="workflow"' in page and 'value="large"' in page
+    assert all(f'data-scenario="{case}"' in page for case in ("partial", "retry", "rate-limit", "export"))
     assert flow.http.get("/jira/app.js").status_code == 200
     assert flow.http.get("/jira/app.css").status_code == 200
+    assert 'href="traces.html"' in page
+    assert "Tool traces" in flow.http.get("/jira/traces.html").text
+    assert flow.http.get("/jira/traces.js").status_code == 200
     assert flow.http.get("/jira-projects").json() == ["ALPHA", "BETA", "GAMMA"]
     flow.settings.assert_not_called()
+
+
+def test_trace_view_reads_existing_rows_and_scopes_to_project(flow):
+    run = flow.root / ("api-" + "a" * 32)
+    run.mkdir(parents=True)
+    old_event = {"at_utc": "2026-12-17T00:00:00+00:00", "tool": "get_issue_details",
+                 "arguments": {"issue_key": "ALPHA-101"}, "status": "succeeded", "issue_keys": ["ALPHA-101"]}
+    other_project = {**old_event, "arguments": {"issue_key": "BETA-101"}, "issue_keys": ["BETA-101"]}
+    (run / "tools.jsonl").write_text(f"{json.dumps(old_event)}\n{json.dumps(other_project)}\n{{unfinished", encoding="utf-8")
+    cost = {"estimated_total_usd": "0.00052", "known_subtotal_usd": "0.00052", "requests": 2,
+            "unknown_cost_requests": 0}
+    (run / "cost_summary.json").write_text(json.dumps({**cost, "note": "internal billing note"}), encoding="utf-8")
+    assert flow.http.get("/jira-traces?project_id=ALPHA").status_code == 403
+    assert flow.http.get("/jira-traces?project_id=../ALPHA&authorized=true").status_code == 422
+    response = flow.http.get("/jira-traces?project_id=ALPHA&authorized=true")
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    assert response.json() == {"runs": [{"run_id": run.name, "at_utc": old_event["at_utc"], "events": [old_event],
+                                        "question": None, "dataset": None, "model": None, "cost": cost}]}
+    flow.factory.assert_not_called()
+
+
+def test_trace_view_records_question_for_runs_without_tools(flow):
+    question = "Issue nào đang chặn Sprint 12?"
+    result = flow.http.post("/analyze-jira", json={**BODY, "question": question, "dataset": "workflow"})
+    assert result.status_code == 200 and "question" not in result.json()
+    alpha = flow.http.get("/jira-traces?project_id=ALPHA&authorized=true").json()["runs"]
+    assert len(alpha) == 1
+    run = alpha[0]
+    assert run["question"] == question and run["dataset"] == "workflow" and run["model"] == "gpt-6-luna"
+    assert run["events"] == [] and run["cost"]["requests"] == 0
+    assert flow.http.get("/jira-traces?project_id=BETA&authorized=true").json() == {"runs": []}
 
 
 @pytest.mark.parametrize("url", ["/analyze-jira", "/analyze-jira/stream"])
@@ -398,3 +434,89 @@ def test_async_client_disables_provider_retries_and_has_a_timeout(monkeypatch):
     monkeypatch.setattr(settings, "AsyncOpenAI", create)
     settings.create_client({"OPENAI_API_KEY": "dummy-secret"})
     assert create.call_args.kwargs == {"api_key": "dummy-secret", "max_retries": 0, "timeout": 30}
+
+@pytest.mark.parametrize("scenario,tool", [
+    ("retry", "get_project_info"),
+    ("rate-limit", "get_project_info"),
+    ("partial", "check_sprint_dependencies"),
+    (None, "export_sprint_issues_csv"),
+])
+def test_demo_chat_and_csv_download(flow, monkeypatch, scenario, tool):
+    import csv
+    import io
+
+    mock_http, transport = mock_transport()
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request",
+                        lambda self, request: transport.handle_request(request))
+
+    def build_jira(*args, **kwargs):
+        return JiraClient(*args, **{"transport": transport, **kwargs}, sleep=lambda _: None)
+
+    monkeypatch.setattr(api, "JiraClient", build_jira)
+    def timeout(request):
+        raise httpx.ReadTimeout("Simulated timeout", request=request)
+
+    monkeypatch.setattr(demo, "timeout_transport", timeout)
+
+    async def analyze(question, context, **kwargs):
+        arguments = {"project_key": "ALPHA"}
+        if scenario not in ("retry", "rate-limit"):
+            arguments["sprint_id"] = 12
+        if scenario == "partial":
+            context.get_sprint_issues("ALPHA", 12)
+        evidence = context.invoke(tool, arguments)
+        answer = ("I can’t show all 1,000 issue details in chat. I can prepare a CSV with the full details."
+                  if tool == "export_sprint_issues_csv" else "Done.")
+        return agent.render(AgentDecision(status="answered", answer=answer, reason=None,
+                            evidence_refs=[evidence["evidence_ref"]]), context)
+
+    flow.analyze.side_effect = analyze
+    body = {**BODY, "dataset": "large", "demo_scenario": scenario}
+    download_body = {"project_id": "ALPHA", "sprint_id": 12, "authorized": True,
+                     "dataset": "large", "row_count": 1000}
+    with mock_http:
+        response = flow.http.post("/analyze-jira/stream", json=body)
+        events = [json.loads(line) for line in response.text.splitlines()]
+        assert events[-1]["type"] == "result", events
+        analysis = events[-1]["analysis"]
+        retries = [event for event in events if event.get("stage") == "retry"]
+        if scenario == "partial":
+            assert len(retries) == 2
+            assert "Verified 2/3" in analysis["answer"]
+            assert "ALPHA-2004 — Not verified" in analysis["answer"]
+            assert "ALPHA-2005 — " in analysis["answer"]
+            assert [event["id"] for event in events if event.get("status") == "started"] == [1, 2]
+            traces = flow.http.get("/jira-traces?project_id=ALPHA&authorized=true").json()
+            steps = traces["runs"][0]["events"][-1]["steps"]
+            assert steps[0] == {"step": "read_sprint", "status": "reused"}
+            assert [(step["issue_key"], step["status"]) for step in steps if step["step"] == "read_dependency"] == [
+                ("ALPHA-2003", "succeeded"), ("ALPHA-2004", "failed"), ("ALPHA-2005", "succeeded")]
+            assert steps[-2]["error_type"] == "JiraRetryExhausted" and steps[-2]["attempts"] == 3
+        elif scenario in ("retry", "rate-limit"):
+            assert len(retries) == 1
+            assert analysis["evidence"][0]["data"]["issue_count"] == 1000
+            if scenario == "rate-limit":
+                assert flow.analyze.call_args.args[1].first_tool == "get_project_info"
+                assert retries[0]["reason"] == "rate_limit" and retries[0]["delay_seconds"] == 1
+        else:
+            assert analysis["answer"] == analysis["decision"]["answer"]
+            assert "can’t show all 1,000 issue details in chat" in analysis["answer"]
+            assert analysis["export"]["row_count"] == 1000
+            assert len(analysis["export"]["preview"]) == 5
+            assert "description" not in analysis["export"]["preview"][0]
+            denied = flow.http.post("/jira-export", json={**download_body, "authorized": False})
+            mismatch = flow.http.post("/jira-export", json={**download_body, "row_count": 999})
+            downloaded = flow.http.post("/jira-export", json=download_body)
+            assert denied.status_code == 403 and mismatch.status_code == 502
+            assert downloaded.status_code == 200
+            assert "attachment" in downloaded.headers["content-disposition"]
+            assert len(list(csv.DictReader(io.StringIO(downloaded.text)))) == 1000
+
+
+def test_rate_limit_reports_retry_after_when_the_agent_stops(flow):
+    flow.analyze.side_effect = JiraRateLimited(1, retry_after=30)
+    response = flow.http.post("/analyze-jira", json=BODY)
+    assert response.status_code == 429 and response.headers["retry-after"] == "30"
+    streamed = flow.http.post("/analyze-jira/stream", json=BODY)
+    assert json.loads(streamed.text.splitlines()[-1]) == {
+        "type": "error", "status": 429, "message": "Jira rate limit reached. Try again in 30 seconds."}

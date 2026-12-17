@@ -1,0 +1,92 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-07",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "ALPHA-1208 still blocked? if its waiting on another ticket can you see if that one's done",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1208"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1208"
+    ],
+    "answer_check": "Say ALPHA-1208 is Blocked, but Jira has no blocker note or dependency key to verify. Stop after one read."
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "ALPHA-1208 is Blocked. Assignee: Nina. Blocker note: none recorded.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "issue:ALPHA-1208"
+      ],
+      "answer": "ALPHA-1208 is Blocked. Assignee: Nina. Blocker note: none recorded.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "issue:ALPHA-1208",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1208"
+        },
+        "data": {
+          "issue_key": "ALPHA-1208",
+          "project_id": "ALPHA",
+          "sprint_id": 12,
+          "status": "Blocked",
+          "summary": "Refresh the inventory replay fixture",
+          "assignee": "Nina",
+          "due_date": "2026-12-19",
+          "blocker": null,
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-07",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.367648+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1208"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1208"
+        }
+      }
+    ],
+    "elapsed_ms": 13,
+    "provider_requests": 0,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

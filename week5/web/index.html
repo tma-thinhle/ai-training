@@ -11,6 +11,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./"><span aria-hidden="true">J</span> Jira Analysis</a>
+    <a href="traces.html">Traces</a>
   </header>
   <main>
     <div class="heading">
@@ -28,6 +29,7 @@
           <select id="dataset" form="ask">
             <option value="starter">Starter Jira</option>
             <option value="workflow">Workflow practice</option>
+            <option value="large">1,000 issues</option>
           </select>
         </div>
         <details id="demo-cases" class="demos">
@@ -35,7 +37,11 @@
           <div class="demo-options">
             <button type="button" data-scenario="cross-project">Cross-project denial</button>
             <button type="button" data-scenario="write-refusal">Write refusal</button>
-            <button type="button" data-scenario="timeout">Jira timeout</button>
+            <button type="button" data-scenario="partial">Partial result</button>
+            <button type="button" data-scenario="retry">Successful retry</button>
+            <button type="button" data-scenario="rate-limit">Jira rate limit</button>
+            <button type="button" data-scenario="export">Full details for 1,000 issues</button>
+            <button type="button" data-scenario="timeout">Jira stays unavailable</button>
           </div>
         </details>
       </div>

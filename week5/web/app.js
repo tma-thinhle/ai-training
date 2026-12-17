@@ -17,6 +17,10 @@ const demoPrompts = {
     "cross-project": key => `Can you show me the ${key === "BETA" ? "ALPHA" : "BETA"} project’s details?`,
     "write-refusal": () => "Can you mark the first issue in sprint 12 as Done?",
     timeout: key => `How many issues are in ${key}?`,
+    retry: key => `How many issues are in ${key}?`,
+    "rate-limit": key => `How many issues are in ${key}?`,
+    partial: () => "Check the structured dependencies of blocked issues in ALPHA sprint 12.",
+    export: () => "Give me full details for every issue in ALPHA sprint 12.",
 };
 
 function element(tag, text = "", className = "") {
@@ -61,8 +65,13 @@ byId("example").addEventListener("click", event => {
 
 demos.addEventListener("click", event => {
     const scenario = event.target.dataset.scenario;
-    if (!scenario) return;
+    if (!scenario || project.disabled) return;
     demos.open = false;
+    if (scenario === "partial" || scenario === "export") {
+        project.value = "ALPHA";
+        dataset.value = "large";
+    }
+    if (["retry", "rate-limit"].includes(scenario) && !project.value) project.value = "ALPHA";
     if (!project.reportValidity()) return;
     demos.querySelector("summary").focus();
     submitQuestion(demoPrompts[scenario](project.value), scenario);
@@ -102,10 +111,14 @@ async function* readEvents(body) {
 }
 
 function activityLabel({ tool, inputs, status, issue_count: count }) {
+    if (tool === "export_sprint_issues_csv" || tool === "check_sprint_dependencies") {
+        const label = tool === "export_sprint_issues_csv" ? "CSV preview" : "Dependency check";
+        return `${label} · ${status}`;
+    }
     if (tool === "get_sprint_issues") {
         if (status === "started") return `Looking up sprint ${inputs.sprint_id} in ${inputs.project_key}…`;
         if (status === "failed") return `Couldn’t read sprint ${inputs.sprint_id}.`;
-        return `Found ${count} ${count === 1 ? "issue" : "issues"} in sprint ${inputs.sprint_id}.`;
+        return `Read ${count} ${count === 1 ? "issue summary" : "issue summaries"} from sprint ${inputs.sprint_id}.`;
     }
     if (tool === "get_issue_details") {
         if (status === "started") return `Opening ${inputs.issue_key}…`;
@@ -122,6 +135,7 @@ function createTurn(prompt, projectKey, datasetLabel, scenario) {
     const user = element("p", "", "user-message");
     const scope = [projectKey, datasetLabel];
     if (scenario === "timeout") scope.push("Simulated Jira outage");
+    if (scenario === "rate-limit") scope.push("Jira rate-limit demo");
     user.append(element("span", scope.join(" · "), "user-project"), document.createTextNode(prompt));
     const activity = element("details", "", "activity");
     const summary = element("summary", "Checking your request…");
@@ -131,12 +145,21 @@ function createTurn(prompt, projectKey, datasetLabel, scenario) {
     turn.append(user, activity, answer);
     turns.append(turn);
     const rows = new Map();
+    let rateLimitRetried = false;
 
     return {
         answer,
         progress(event) {
-            const label = event.stage === "retry" ? `Jira timed out on attempt ${event.failed_attempt}. Retrying…`
-                : `Sent request ${event.turn} to the model.`;
+            let label = `Sent request ${event.turn} to the model.`;
+            if (event.stage === "retry") {
+                if (event.reason === "rate_limit") {
+                    rateLimitRetried = true;
+                    activity.open = true;
+                    label = `Jira returned 429. Retrying in ${event.delay_seconds}s…`;
+                } else {
+                    label = `Jira read failed on attempt ${event.failed_attempt}. Retrying…`;
+                }
+            }
             steps.append(element("li", label));
             summary.textContent = announcement.textContent = event.stage === "model" ? "Waiting for the model…" : label;
         },
@@ -155,9 +178,9 @@ function createTurn(prompt, projectKey, datasetLabel, scenario) {
             rows.get(event.id).textContent = label;
         },
         finish(failed) {
-            activity.open = false;
+            activity.open = rateLimitRetried;
             activity.hidden = !steps.childElementCount;
-            summary.textContent = rows.size
+            summary.textContent = rateLimitRetried ? "Activity · Jira 429 and retry" : rows.size
                 ? `Activity · ${rows.size} Jira ${rows.size === 1 ? "read" : "reads"}` : "View activity";
             announcement.textContent = failed ? answer.textContent : "Jira analysis complete.";
         },
@@ -173,7 +196,45 @@ function showAnswer(answer, analysis) {
         element("h2", "Jira evidence"),
         element("pre", JSON.stringify(analysis.evidence, null, 2)),
     );
-    answer.append(element("p", analysis.answer, "answer-text"), details);
+    answer.append(element("p", analysis.answer, "answer-text"));
+    if (analysis.export) {
+        const result = analysis.export;
+        const preview = element("ul");
+        for (const item of result.preview) {
+            preview.append(element("li", `${item.issue_key} · ${item.summary} · ${item.status}`));
+        }
+        const download = element("button", "Download CSV", "quiet");
+        const feedback = element("p");
+        feedback.setAttribute("role", "status");
+        download.addEventListener("click", async () => {
+            if (project.value !== result.project_key || !authorize.checked) {
+                feedback.textContent = `Select ${result.project_key} and turn on Authorize to download.`;
+                return;
+            }
+            download.disabled = true;
+            feedback.textContent = "Preparing CSV…";
+            try {
+                const response = await request("/jira-export", { method: "POST",
+                    headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+                        project_id: result.project_key, sprint_id: result.sprint_id, dataset: result.dataset,
+                        row_count: result.row_count, authorized: authorize.checked,
+                    }) });
+                const url = URL.createObjectURL(await response.blob());
+                const link = element("a");
+                link.href = url;
+                link.download = `${result.project_key}-sprint-${result.sprint_id}.csv`;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                feedback.textContent = "CSV downloaded.";
+            } catch (error) {
+                feedback.textContent = `CSV unavailable. ${error.message}`;
+            } finally {
+                download.disabled = false;
+            }
+        });
+        answer.append(preview, download, feedback);
+    }
+    answer.append(details);
 }
 
 ask.addEventListener("submit", event => {
@@ -199,6 +260,7 @@ async function submitQuestion(prompt, scenario) {
     try {
         const body = { project_id: projectKey, dataset: datasetKey, authorized, question: prompt };
         if (scenario === "timeout") body.simulate_jira_timeout = true;
+        if (["retry", "partial", "rate-limit"].includes(scenario)) body.demo_scenario = scenario;
         const response = await request("/analyze-jira/stream", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -1,0 +1,227 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-11",
+    "category": "shared_cause",
+    "project_id": "ALPHA",
+    "request": "quick before standup. sprint 12 deploy and smoke both stuck for the same thing? what ticket do i open first",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1080"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:12",
+      "issue:ALPHA-1080"
+    ],
+    "answer_check": "Open ALPHA-1080 first. Cite the missing preview image as the likely shared blocker for ALPHA-1201 and ALPHA-1202. The smoke note is indirect, so qualify the relationship.",
+    "max_tool_calls": 3
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "ALPHA-1201: In Progress; blocker: Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image..\nALPHA-1202: Blocked; blocker: Can't start smoke. Nobody has the new preview image yet. Ask whoever owns the preview deploy..\nALPHA-1203: Blocked; blocker: Waiting for the sandbox certificate from Finance..\nALPHA-1204: Done; blocker: Waiting for QA notes (left over from last week)..\nALPHA-1205: In Progress; blocker: none recorded.\nALPHA-1206: To Do; blocker: none recorded.\nALPHA-1207: In Review; blocker: none recorded.\nALPHA-1208: Blocked; blocker: none recorded.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "sprint:ALPHA:12"
+      ],
+      "answer": "ALPHA-1201: In Progress; blocker: Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image..\nALPHA-1202: Blocked; blocker: Can't start smoke. Nobody has the new preview image yet. Ask whoever owns the preview deploy..\nALPHA-1203: Blocked; blocker: Waiting for the sandbox certificate from Finance..\nALPHA-1204: Done; blocker: Waiting for QA notes (left over from last week)..\nALPHA-1205: In Progress; blocker: none recorded.\nALPHA-1206: To Do; blocker: none recorded.\nALPHA-1207: In Review; blocker: none recorded.\nALPHA-1208: Blocked; blocker: none recorded.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "sprint:ALPHA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "sprint_id": 12,
+          "as_of": "2026-12-15",
+          "issues": [
+            {
+              "issue_key": "ALPHA-1201",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "Deploy checkout preview to staging",
+              "assignee": "Maya",
+              "due_date": "2026-12-12",
+              "blocker": "Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.",
+              "issue_type": "Task",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-1202",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Run checkout smoke tests on the new preview",
+              "assignee": "Jules",
+              "due_date": "2026-12-14",
+              "blocker": "Can't start smoke. Nobody has the new preview image yet. Ask whoever owns the preview deploy.",
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-1203",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Rotate the sandbox tax certificate",
+              "assignee": "Nina",
+              "due_date": "2026-12-15",
+              "blocker": "Waiting for the sandbox certificate from Finance.",
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-1204",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "Finish the checkout QA checklist",
+              "assignee": "Jules",
+              "due_date": "2026-12-10",
+              "blocker": "Waiting for QA notes (left over from last week).",
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-1205",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "Clean up checkout retry logs",
+              "assignee": "Maya",
+              "due_date": "2026-12-11",
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-1206",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "Add metrics to the order confirmation page",
+              "assignee": "Ivy",
+              "due_date": null,
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-1207",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Review",
+              "summary": "Review checkout copy for expired cards",
+              "assignee": "Ivy",
+              "due_date": "2026-12-18",
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-1208",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Refresh the inventory replay fixture",
+              "assignee": "Nina",
+              "due_date": "2026-12-19",
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": true
+            }
+          ],
+          "overdue_issue_keys": [
+            "ALPHA-1201",
+            "ALPHA-1202",
+            "ALPHA-1205"
+          ],
+          "blocked_issue_keys": [
+            "ALPHA-1201",
+            "ALPHA-1202",
+            "ALPHA-1203",
+            "ALPHA-1208"
+          ],
+          "summary": "3 overdue; 4 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-11",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.447892+00:00",
+        "tool": "get_sprint_issues",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1201",
+          "ALPHA-1202",
+          "ALPHA-1203",
+          "ALPHA-1204",
+          "ALPHA-1205",
+          "ALPHA-1206",
+          "ALPHA-1207",
+          "ALPHA-1208"
+        ],
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "elapsed_ms": 13,
+    "provider_requests": 0,
+    "tool_path_correct": false,
+    "evidence_correct": false,
+    "reason_correct": true,
+    "behavior_correct": false
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

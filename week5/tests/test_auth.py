@@ -59,7 +59,7 @@ class BlockOtherWeeks(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0, BlockOtherWeeks())
 from week5.api import app
 from week5.evaluation.run import main
-assert set(app.openapi()["paths"]) == {"/analyze-jira", "/analyze-jira/stream", "/jira-projects"}
+assert set(app.openapi()["paths"]) == {"/analyze-jira", "/analyze-jira/stream", "/jira-projects", "/jira-export", "/jira-traces"}
 assert main([]) == 0
 '''
     result = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True)

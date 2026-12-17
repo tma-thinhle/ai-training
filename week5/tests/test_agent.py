@@ -84,13 +84,14 @@ def test_sprint_answer_and_full_evidence_are_passed_to_the_ui(service):
     assert len(result.evidence[0]["data"]["issues"]) == 10
 
 
-def test_sdk_descriptors_expose_exactly_three_strict_tools(service):
+def test_sdk_descriptors_expose_expected_strict_tools(service):
     # Production tools must use the named methods, not the evaluation dispatcher.
     service.invoke = Mock(side_effect=AssertionError("Evaluation dispatcher used by SDK"))
     service.invoke_json = Mock(side_effect=AssertionError("Evaluation adapter used by SDK"))
     sdk = SimpleNamespace(FunctionTool=lambda **kwargs: SimpleNamespace(**kwargs))
     descriptors = agent.sdk_components(service, sdk=sdk)
-    assert {d.name for d in descriptors} == {"get_project_info", "get_sprint_issues", "get_issue_details"}
+    assert {d.name for d in descriptors} == {"get_project_info", "get_sprint_issues", "get_issue_details",
+                                            "export_sprint_issues_csv", "check_sprint_dependencies"}
     assert all(d.strict_json_schema and d.params_json_schema["additionalProperties"] is False for d in descriptors)
     tool = next(d for d in descriptors if d.name == "get_issue_details")
     result = json.loads(asyncio.run(tool.on_invoke_tool(None, '{"issue_key":"ALPHA-103"}')))

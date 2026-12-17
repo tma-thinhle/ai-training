@@ -6,6 +6,7 @@ from unittest.mock import Mock
 import httpx
 import pytest
 
+from app.mock_jira import issue_summary
 from week5.jira.client import JiraClient
 from week5.jira.tools import RequestContext, ToolTrace
 
@@ -33,7 +34,8 @@ def service(tmp_path, issues):
         rows = [i for i in issues if i["project_id"] == project]
         if "/sprints/" in request.url.path:
             sprint = int(request.url.path.split("/")[-2])
-            return httpx.Response(200, json=[i for i in rows if i["sprint_id"] == sprint])
+            rows = [i for i in rows if i["sprint_id"] == sprint]
+            return httpx.Response(200, json={"total": len(rows), "issues": [issue_summary(i) for i in rows[:25]]})
         return httpx.Response(200, json={"project_key": project, "issue_count": len(rows)})
 
     client = JiraClient(transport=httpx.MockTransport(handle), sleep=Mock())

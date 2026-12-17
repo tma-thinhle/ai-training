@@ -1,5 +1,7 @@
 # Week 5 – assignment handoff
 
+**Instructor grading starts with the [Week 5 submission](../week5/reports/submission-for-week5/README.md).**
+
 1. Open **Slide Package V12** and find the W5 ASSIGNMENT + IMPLEMENTATION GUIDE pair.
 2. Open the applicable official training links in the course library.
 3. Complete your implementation on a separate branch; do not modify training gold labels.

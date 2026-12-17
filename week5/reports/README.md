@@ -1,5 +1,7 @@
 # Week 5 reports
 
+**Instructor grading starts with the [Week 5 submission](submission-for-week5/README.md).**
+
 Each run has a short fixed README; raw evidence stays in artifacts/.
 `python -m week5.evaluation.run --suite workflow --mock` generates a fresh folder
 under `week5/runs/` with a scorecard and `artifacts/report.md` for case review.

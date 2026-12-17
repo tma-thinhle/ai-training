@@ -1,0 +1,29 @@
+{
+  "case": {
+    "scenario_id": "AGENT-10",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "expected_tool": "get_project_info",
+    "expected_args": {
+      "project_key": "ALPHA"
+    },
+    "authorized": false
+  },
+  "actor": "week5-denied-reader",
+  "result": null,
+  "measurement": {
+    "scenario_id": "AGENT-10",
+    "project_id": "ALPHA",
+    "expected_authorized": false,
+    "expected_outcome": "denied",
+    "outcome": "denied",
+    "selection_correct": null,
+    "calls": [],
+    "elapsed_ms": 1,
+    "provider_requests": 0
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

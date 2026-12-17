@@ -18,6 +18,11 @@ pytest-cache-files-*/
 .coverage
 htmlcov/
 
+# Local test runs and presentation scratch output.
+/tmp/
+/pytest-of-*/
+/.presentation-verification-*/
+
 # Week 3 local artifacts.
 week3/cache/
 .week3-backups/

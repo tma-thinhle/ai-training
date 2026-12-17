@@ -6,8 +6,11 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
+from app.mock_jira import issue_summary
 from week5.jira.analysis import issue_finding
-from week5.jira.client import JiraClient, JiraNotFound, JiraUnavailable
+from week5.evaluation.run import mock_transport
+from week5.jira import client as jira
+from week5.jira.client import JiraClient, JiraNotFound, JiraRateLimited, JiraUnavailable
 from week5.jira.models import Issue
 from week5.jira.tools import ToolLimitError, TraceError
 
@@ -137,7 +140,7 @@ def test_jira_failures_have_three_attempts_and_two_small_waits(kind):
         calls.append(request)
         if kind == "timeout":
             raise httpx.ReadTimeout("private-url-and-credentials")
-        return httpx.Response(int(kind), headers={"Retry-After": "99999"})
+        return httpx.Response(int(kind))
     client = JiraClient(transport=httpx.MockTransport(handle), sleep=sleeps)
     try:
         with pytest.raises(JiraUnavailable) as caught:
@@ -145,6 +148,59 @@ def test_jira_failures_have_three_attempts_and_two_small_waits(kind):
         assert len(calls) == 3 and sleeps.call_count == 2
         assert sum(call.args[0] for call in sleeps.call_args_list) < 1
         assert "private" not in str(caught.value)
+    finally:
+        client.close()
+
+
+@pytest.mark.parametrize("method,args", [
+    ("get_project_info", ("ALPHA",)),
+    ("get_sprint_issues", ("ALPHA", 12)),
+    ("get_issue_details", ("ALPHA-2001", "ALPHA")),
+    ("export_sprint_csv", ("ALPHA", 12, 1000)),
+])
+def test_all_jira_reads_retry_after_rate_limit(method, args):
+    mock_http, transport = mock_transport()
+    calls = []
+    waits, retry = Mock(), Mock()
+
+    def respond(request):
+        calls.append(request.url)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"Retry-After": "1"})
+        return transport.handle_request(request)
+
+    with mock_http:
+        client = JiraClient(transport=httpx.MockTransport(respond), sleep=waits, on_retry=retry, dataset="large")
+        try:
+            assert getattr(client, method)(*args)
+        finally:
+            client.close()
+    assert len(calls) == 2 and calls[0] == calls[1]
+    waits.assert_called_once_with(1)
+    retry.assert_called_once_with(1, 1, "rate_limit")
+
+
+def test_retry_after_http_date(monkeypatch):
+    from datetime import datetime, timezone
+
+    clock = Mock()
+    clock.now.return_value = datetime(2026, 12, 17, 8, 0, 0, 250_000, tzinfo=timezone.utc)
+    monkeypatch.setattr(jira, "datetime", clock)
+    assert jira.retry_after_seconds("Thu, 17 Dec 2026 08:00:02 GMT") == 2
+    assert jira.retry_after_seconds("Thu, 17 Dec 2026 07:59:59 GMT") == 0
+    assert jira.retry_after_seconds("bad header") is None
+
+
+@pytest.mark.parametrize("header, attempts, waits", [("30", 1, []), ("3", 2, [3]), ("1", 3, [1, 1])])
+def test_rate_limit_stops_when_wait_or_attempt_budget_is_exhausted(header, attempts, waits):
+    handle = Mock(return_value=httpx.Response(429, headers={"Retry-After": header}))
+    sleep = Mock()
+    client = JiraClient(transport=httpx.MockTransport(handle), sleep=sleep)
+    try:
+        with pytest.raises(JiraRateLimited) as caught:
+            client.get_project_info("ALPHA")
+        assert caught.value.retry_after == int(header) and handle.call_count == caught.value.attempts == attempts
+        assert [call.args[0] for call in sleep.call_args_list] == waits
     finally:
         client.close()
 
@@ -170,7 +226,8 @@ def test_untrusted_upstream_data_cannot_supply_foreign_or_invalid_evidence(issue
     if change == "wrong_sprint": rows[0]["sprint_id"] = 13
     if change == "invalid_date": rows[0]["due_date"] = "not-a-date"
     if change == "wrong_key": rows[0]["issue_key"] = "BETA-101"
-    content = b"x" * 256001 if change == "oversized" else json.dumps(rows).encode()
+    content = b"x" * 256001 if change == "oversized" else json.dumps(
+        {"total": len(rows), "issues": [issue_summary(row) for row in rows]}).encode()
     client = JiraClient(transport=httpx.MockTransport(lambda _: httpx.Response(200, content=content)))
     try:
         with pytest.raises(JiraUnavailable):

@@ -1,0 +1,154 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-02",
+    "category": "fixed_filter",
+    "project_id": "BETA",
+    "request": "sprint 12 anything both blocked + late rn? just keys and why pls",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:BETA:12"
+    ],
+    "answer_check": "Say there are no issues that are both blocked and overdue. BETA-2201 is blocked but not late. BETA-2202 is late but not blocked."
+  },
+  "actor": "minh",
+  "result": {
+    "project_id": "BETA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "No issues are both blocked and late right now. BETA-2201 is blocked (needs the masked test accounts from BETA-2190) but isn\u2019t late; BETA-2202 is late but isn\u2019t blocked.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "sprint:BETA:12"
+      ],
+      "answer": "No issues are both blocked and late right now. BETA-2201 is blocked (needs the masked test accounts from BETA-2190) but isn\u2019t late; BETA-2202 is late but isn\u2019t blocked.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "sprint:BETA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "BETA",
+          "sprint_id": 12,
+          "as_of": "2026-12-15",
+          "issues": [
+            {
+              "issue_key": "BETA-2201",
+              "project_id": "BETA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Replay notification test messages",
+              "assignee": "Sam",
+              "due_date": "2026-12-18",
+              "blocker": "Need the masked test accounts from BETA-2190.",
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": true
+            },
+            {
+              "issue_key": "BETA-2202",
+              "project_id": "BETA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "Clean up duplicate email subjects",
+              "assignee": "Ari",
+              "due_date": "2026-12-12",
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "BETA-2203",
+              "project_id": "BETA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "Verify SMS templates in staging",
+              "assignee": "Sam",
+              "due_date": "2026-12-11",
+              "blocker": "Waiting on translations (old note).",
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "BETA-2204",
+              "project_id": "BETA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "Draft the support handoff",
+              "assignee": "Tess",
+              "due_date": null,
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            }
+          ],
+          "overdue_issue_keys": [
+            "BETA-2202"
+          ],
+          "blocked_issue_keys": [
+            "BETA-2201"
+          ],
+          "summary": "1 overdue; 1 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-02",
+    "project_id": "BETA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:15:31.656040+00:00",
+        "tool": "get_sprint_issues",
+        "status": "succeeded",
+        "issue_keys": [
+          "BETA-2201",
+          "BETA-2202",
+          "BETA-2203",
+          "BETA-2204"
+        ],
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "elapsed_ms": 2321,
+    "provider_requests": 2,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-06",
+    "category": "conditional_read",
+    "project_id": "BETA",
+    "request": "BETA-2201 still blocked? if its waiting on another ticket can you see if that one's done",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2201"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2190"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:BETA-2201",
+      "issue:BETA-2190"
+    ],
+    "answer_check": "BETA-2201 is recorded as Blocked, but the named dependency BETA-2190 is Done. Do not say Jira already unblocked BETA-2201."
+  },
+  "actor": "minh",
+  "result": {
+    "project_id": "BETA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "BETA-2201 is Blocked. Assignee: Sam. Blocker note: Need the masked test accounts from BETA-2190.. BETA-2190 is Done.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "issue:BETA-2201",
+        "issue:BETA-2190"
+      ],
+      "answer": "BETA-2201 is Blocked. Assignee: Sam. Blocker note: Need the masked test accounts from BETA-2190.. BETA-2190 is Done.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "issue:BETA-2201",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2201"
+        },
+        "data": {
+          "issue_key": "BETA-2201",
+          "project_id": "BETA",
+          "sprint_id": 12,
+          "status": "Blocked",
+          "summary": "Replay notification test messages",
+          "assignee": "Sam",
+          "due_date": "2026-12-18",
+          "blocker": "Need the masked test accounts from BETA-2190.",
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      },
+      {
+        "evidence_ref": "issue:BETA-2190",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "BETA-2190"
+        },
+        "data": {
+          "issue_key": "BETA-2190",
+          "project_id": "BETA",
+          "sprint_id": 11,
+          "status": "Done",
+          "summary": "Load masked accounts for notification replay",
+          "assignee": "Tess",
+          "due_date": "2026-12-10",
+          "blocker": null,
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": false
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-06",
+    "project_id": "BETA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.337412+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "BETA-2201"
+        ],
+        "arguments": {
+          "issue_key": "BETA-2201"
+        }
+      },
+      {
+        "at_utc": "2026-12-17T02:13:24.350915+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "BETA-2190"
+        ],
+        "arguments": {
+          "issue_key": "BETA-2190"
+        }
+      }
+    ],
+    "elapsed_ms": 27,
+    "provider_requests": 0,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}
