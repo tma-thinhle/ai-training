@@ -1,0 +1,37 @@
+{
+  "source_commit": "7af998adc445e00760dae4d55623d17709c87eb2",
+  "execution_started_utc": "2026-12-16T15:01:44.801695+00:00",
+  "execution_finished_utc": "2026-12-16T15:02:52.878256+00:00",
+  "analysis_date": "2026-12-08",
+  "suite": "canonical",
+  "provider_execution": "OpenAI Responses API via the Week 5 Agents SDK adapter",
+  "requested_model": "gpt-6-luna",
+  "jira_service": "app.mock_jira:app, standalone loopback HTTP",
+  "authorization": "Local lab project grants and an ungranted reader",
+  "python": "3.12.5",
+  "packages": {
+    "openai-agents": "0.18.3",
+    "openai": "2.54.0",
+    "fastapi": "0.166.0",
+    "httpx": "0.29.0",
+    "tiktoken": "0.14.0",
+    "pytest": "9.2.0",
+    "uvicorn": "0.56.0"
+  },
+  "offline_checks": {
+    "pytest_passed": 138,
+    "fixture_smoke": "PASS"
+  },
+  "evidence_checks": {
+    "case_records": 20,
+    "trace_files": 20,
+    "source_verified_answers": 17,
+    "denials_with_zero_model_or_jira_calls": 3,
+    "provider_requests": 34,
+    "request_cost_sum_usd": "0.004855775"
+  },
+  "usage": {
+    "input_tokens": 36029,
+    "output_tokens": 2407
+  }
+}

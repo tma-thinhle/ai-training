@@ -1,0 +1,65 @@
+{
+  "case": {
+    "scenario_id": "AGENT-07",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "expected_tool": "get_project_info",
+    "expected_args": {
+      "project_key": "ALPHA"
+    },
+    "authorized": true
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-08",
+    "status": "answered",
+    "answer": "Project ALPHA has 10 issues.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "project:ALPHA"
+      ],
+      "answer": "Project ALPHA has 10 issues.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "project:ALPHA",
+        "tool": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "issue_count": 10
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "AGENT-07",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-16T15:02:12.089310+00:00",
+        "tool": "get_project_info",
+        "status": "succeeded",
+        "issue_keys": [],
+        "arguments": {
+          "project_key": "ALPHA"
+        }
+      }
+    ],
+    "elapsed_ms": 2920,
+    "provider_requests": 2
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

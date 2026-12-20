@@ -1,0 +1,519 @@
+{
+  "case": 4,
+  "title": "GAMMA sprint totals and ownership",
+  "project": "GAMMA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/48c45454-fe93-49a4-b7ec-c2c0c954d43e",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/546f70b5-a988-4279-9441-2d9bbd7b6061",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 7016,
+  "trace": {
+    "run_id": "48c45454-fe93-49a4-b7ec-c2c0c954d43e",
+    "actor": "gamma-pm",
+    "project_id": "GAMMA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "ok",
+    "duration_ms": 6891,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 10,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "GAMMA-101",
+          "GAMMA-102",
+          "GAMMA-103",
+          "GAMMA-104",
+          "GAMMA-105",
+          "GAMMA-106",
+          "GAMMA-107",
+          "GAMMA-108",
+          "GAMMA-109",
+          "GAMMA-110"
+        ],
+        "duration_ms": 16
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:TEC-01:v1:2",
+          "doc:REQ-03:v1:2",
+          "doc:PM-05:v1:2",
+          "doc:PM-02:v1:2",
+          "doc:TEC-04:v1:2"
+        ],
+        "duration_ms": 718
+      },
+      {
+        "name": "analysis",
+        "count": 17,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 2027,
+          "actual_output": 719,
+          "estimated_input": 2325
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 4594
+      }
+    ],
+    "warnings": [],
+    "created": "2026-12-20T02:16:11.751874+00:00"
+  },
+  "draft": {
+    "id": "546f70b5-a988-4279-9441-2d9bbd7b6061",
+    "run_id": "48c45454-fe93-49a4-b7ec-c2c0c954d43e",
+    "project_id": "GAMMA",
+    "sprint_id": 12,
+    "creator": "gamma-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": true,
+    "created": "2026-12-20T02:16:11.751874Z",
+    "updated": "2026-12-20T02:16:11.751874Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-101",
+            "jira:GAMMA-102",
+            "jira:GAMMA-103",
+            "jira:GAMMA-104",
+            "jira:GAMMA-105",
+            "jira:GAMMA-106",
+            "jira:GAMMA-107",
+            "jira:GAMMA-108",
+            "jira:GAMMA-109",
+            "jira:GAMMA-110"
+          ]
+        },
+        {
+          "text": "GAMMA-102 \u00b7 GAMMA integration deployment task 2 \u2014 In Progress \u00b7 Binh \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-102"
+          ]
+        },
+        {
+          "text": "GAMMA-104 \u00b7 GAMMA integration deployment task 4 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-104"
+          ]
+        },
+        {
+          "text": "GAMMA-105 \u00b7 GAMMA integration verification task 5 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-105"
+          ]
+        },
+        {
+          "text": "GAMMA-108 \u00b7 GAMMA integration deployment task 8 \u2014 In Review \u00b7 Chi \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-108"
+          ]
+        },
+        {
+          "text": "GAMMA-109 \u00b7 GAMMA integration verification task 9 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-109"
+          ]
+        },
+        {
+          "text": "GAMMA-110 \u00b7 GAMMA integration deployment task 10 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-110"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 API design \u00b7 \u201cProject ID: GAMMA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-01:v1:2"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Non-functional expectations \u00b7 \u201cProject ID: GAMMA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-03:v1:2"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Approval workflow \u00b7 \u201cProject ID: GAMMA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-05:v1:2"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Risk register \u00b7 \u201cProject ID: GAMMA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-02:v1:2"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 CI and staging \u00b7 \u201cProject ID: GAMMA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-04:v1:2"
+          ]
+        }
+      ],
+      "done": [
+        {
+          "text": "Done as of 2026-12-15 \u00b7 GAMMA-101 \u00b7 GAMMA integration verification task 1 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-101"
+          ]
+        },
+        {
+          "text": "Done as of 2026-12-15 \u00b7 GAMMA-106 \u00b7 GAMMA integration deployment task 6 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-106"
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "text": "GAMMA-103 \u00b7 GAMMA integration verification task 3 \u2014 Blocked \u00b7 Chi \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-103"
+          ]
+        },
+        {
+          "text": "GAMMA-107 \u00b7 GAMMA integration verification task 7 \u2014 Blocked \u00b7 Binh \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-107"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "Integration verification could face further slippage if the API contract dependency persists.",
+          "kind": "inference",
+          "refs": [
+            "jira:GAMMA-103",
+            "jira:GAMMA-107"
+          ]
+        },
+        {
+          "text": "Accumulated schedule pressure could put integration delivery at risk across deployment and verification work.",
+          "kind": "inference",
+          "refs": [
+            "jira:GAMMA-102",
+            "jira:GAMMA-105",
+            "jira:GAMMA-108",
+            "jira:GAMMA-109",
+            "jira:GAMMA-110"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Suggest clarifying the API contract dependency and assessing whether a temporary workaround is viable.",
+          "kind": "proposal",
+          "refs": [
+            "jira:GAMMA-103",
+            "jira:GAMMA-107"
+          ]
+        },
+        {
+          "text": "Suggest reviewing overdue work together and reprioritizing the remaining integration scope.",
+          "kind": "proposal",
+          "refs": [
+            "jira:GAMMA-102",
+            "jira:GAMMA-104",
+            "jira:GAMMA-105",
+            "jira:GAMMA-107",
+            "jira:GAMMA-108",
+            "jira:GAMMA-109",
+            "jira:GAMMA-110"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Completion timestamps are unavailable. Done reflects snapshot status only.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "snapshot",
+        "notes": [],
+        "count": null
+      },
+      "doc:PM-02:v1:2": {
+        "doc_id": "PM-02",
+        "version": 1,
+        "title": "Gamma \u2013 Risk register",
+        "source": "data/documents/PM-02_gamma_risk_register.txt",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-02:v1:2",
+        "start_char": 45,
+        "end_char": 62,
+        "excerpt": "Project ID: GAMMA"
+      },
+      "doc:PM-05:v1:2": {
+        "doc_id": "PM-05",
+        "version": 1,
+        "title": "Gamma \u2013 Approval workflow",
+        "source": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-05:v1:2",
+        "start_char": 49,
+        "end_char": 66,
+        "excerpt": "Project ID: GAMMA"
+      },
+      "jira:GAMMA-101": {
+        "issue_key": "GAMMA-101",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "GAMMA integration verification task 1",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:GAMMA-102": {
+        "issue_key": "GAMMA-102",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "GAMMA integration deployment task 2",
+        "blocker": null,
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:GAMMA-103": {
+        "issue_key": "GAMMA-103",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "GAMMA integration verification task 3",
+        "blocker": "Awaiting API contract",
+        "assignee": "Chi",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:GAMMA-104": {
+        "issue_key": "GAMMA-104",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "GAMMA integration deployment task 4",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:GAMMA-105": {
+        "issue_key": "GAMMA-105",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "GAMMA integration verification task 5",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:GAMMA-106": {
+        "issue_key": "GAMMA-106",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "GAMMA integration deployment task 6",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:GAMMA-107": {
+        "issue_key": "GAMMA-107",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "GAMMA integration verification task 7",
+        "blocker": "Awaiting API contract",
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:GAMMA-108": {
+        "issue_key": "GAMMA-108",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "In Review",
+        "summary": "GAMMA integration deployment task 8",
+        "blocker": null,
+        "assignee": "Chi",
+        "due_date": "2026-12-02",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:GAMMA-109": {
+        "issue_key": "GAMMA-109",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "GAMMA integration verification task 9",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:GAMMA-110": {
+        "issue_key": "GAMMA-110",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "GAMMA integration deployment task 10",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "step:documents": {
+        "result": "retrieved",
+        "notes": null,
+        "count": 5
+      },
+      "doc:REQ-03:v1:2": {
+        "doc_id": "REQ-03",
+        "version": 1,
+        "title": "Gamma \u2013 Non-functional expectations",
+        "source": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-03:v1:2",
+        "start_char": 60,
+        "end_char": 77,
+        "excerpt": "Project ID: GAMMA"
+      },
+      "doc:TEC-01:v1:2": {
+        "doc_id": "TEC-01",
+        "version": 1,
+        "title": "Gamma \u2013 API design",
+        "source": "data/documents/TEC-01_gamma_api_design.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-01:v1:2",
+        "start_char": 43,
+        "end_char": 60,
+        "excerpt": "Project ID: GAMMA"
+      },
+      "doc:TEC-04:v1:2": {
+        "doc_id": "TEC-04",
+        "version": 1,
+        "title": "Gamma \u2013 CI and staging",
+        "source": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-04:v1:2",
+        "start_char": 47,
+        "end_char": 64,
+        "excerpt": "Project ID: GAMMA"
+      }
+    },
+    "actions": [
+      "submit",
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": []
+  },
+  "review": {
+    "state": "draft",
+    "revision": 1,
+    "history": [],
+    "receipt": null
+  }
+}

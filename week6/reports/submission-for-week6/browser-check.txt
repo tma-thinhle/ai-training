@@ -1,0 +1,1 @@
+PASS — restored app.mock_jira served starter data over HTTP. Paid ALPHA draft, issue citation, member submission, PM approval and simulated receipt verified in Chrome. Narrow viewport fit without overflow.

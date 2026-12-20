@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="18" time="18.321" timestamp="2026-12-20T09:16:01.469800+07:00" hostname="DESKTOP-59NR01T"><testcase classname="week6.tests.test_provider" name="test_provider_contract" time="0.004" /><testcase classname="week6.tests.test_workflow" name="test_duplicate_send" time="2.144" /><testcase classname="week6.tests.test_workflow" name="test_competing_edit_and_approval" time="1.874" /><testcase classname="week6.tests.test_workflow" name="test_rollback" time="1.419" /><testcase classname="week6.tests.test_workflow" name="test_auth_and_revocation" time="1.083" /><testcase classname="week6.tests.test_workflow" name="test_evidence_and_snapshot" time="0.463" /><testcase classname="week6.tests.test_workflow" name="test_bad_model_citation_does_not_create_fallback_draft" time="1.596" /><testcase classname="week6.tests.test_workflow" name="test_edit_validation[fact]" time="0.916" /><testcase classname="week6.tests.test_workflow" name="test_edit_validation[reference]" time="0.774" /><testcase classname="week6.tests.test_workflow" name="test_edit_validation[status]" time="0.737" /><testcase classname="week6.tests.test_workflow" name="test_edit_validation[invention]" time="0.633" /><testcase classname="week6.tests.test_workflow" name="test_both_failed_and_scoped_trace" time="1.170" /><testcase classname="week6.tests.test_workflow" name="test_foreign_upstream" time="0.663" /><testcase classname="week6.tests.test_workflow" name="test_untrusted_note" time="1.142" /><testcase classname="tests.test_mock_jira" name="test_read_only_jira_issues" time="0.012"><failure message="TypeError: list indices must be integers or slices, not str">def test_read_only_jira_issues():
+        r=client.get('/projects/ALPHA/sprints/12/issues',headers={'X-Allowed-Project':'ALPHA'})
+&gt;       assert r.status_code==200 and len(r.json()["issues"])==r.json()["total"]==10
+                                          ^^^^^^^^^^^^^^^^^^
+E       TypeError: list indices must be integers or slices, not str
+
+tests\test_mock_jira.py:6: TypeError</failure></testcase><testcase classname="tests.test_mock_jira" name="test_cross_project_denied" time="0.009" /><testcase classname="tests.test_mock_jira" name="test_no_write_endpoint" time="0.007" /><testcase classname="tests.test_mock_jira" name="test_workflow_dataset_is_isolated_and_read_only" time="0.012"><failure message="KeyError: 'X-Jira-Dataset'">def test_workflow_dataset_is_isolated_and_read_only():
+        headers = {"X-Allowed-Project": "ALPHA", "X-Jira-Dataset": "workflow"}
+        sprint = client.get("/projects/ALPHA/sprints/12/issues", headers=headers)
+&gt;       assert sprint.headers["X-Jira-Dataset"] == "workflow"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_mock_jira.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Headers({'content-length': '2270', 'content-type': 'application/json'})
+key = 'X-Jira-Dataset'
+
+    def __getitem__(self, key: str) -&gt; str:
+        """
+        Return a single header value.
+    
+        If there are multiple headers with the same key, then we concatenate
+        them with commas. See: https://tools.ietf.org/html/rfc7230#section-3.2.2
+        """
+        normalized_key = key.lower().encode(self.encoding)
+    
+        items = [
+            header_value.decode(self.encoding)
+            for _, header_key, header_value in self._list
+            if header_key == normalized_key
+        ]
+    
+        if items:
+            return ", ".join(items)
+    
+&gt;       raise KeyError(key)
+E       KeyError: 'X-Jira-Dataset'
+
+.venv\Lib\site-packages\httpx2\_models.py:340: KeyError</failure></testcase></testsuite></testsuites>

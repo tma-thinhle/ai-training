@@ -1,0 +1,281 @@
+{
+  "case": 8,
+  "title": "Jira timeout",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/fd2fb7b8-3820-4c5f-8b5f-d13d70ad2b87",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/bc4fcd5c-88af-47f3-8313-c211acf1a97b/submit",
+      "actor": "alpha-pm",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/bc4fcd5c-88af-47f3-8313-c211acf1a97b/send",
+      "actor": "alpha-pm",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/bc4fcd5c-88af-47f3-8313-c211acf1a97b",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 4469,
+  "trace": {
+    "run_id": "fd2fb7b8-3820-4c5f-8b5f-d13d70ad2b87",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "partial",
+    "duration_ms": 4391,
+    "steps": [
+      {
+        "name": "sprint",
+        "attempt": 1,
+        "outcome": "retry",
+        "duration_ms": 110
+      },
+      {
+        "name": "sprint",
+        "attempt": 2,
+        "outcome": "retry",
+        "duration_ms": 187
+      },
+      {
+        "name": "sprint",
+        "attempt": 3,
+        "outcome": "failed",
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:PM-03:v1:0",
+          "doc:TEC-02:v1:6",
+          "doc:REQ-01:v1:6",
+          "doc:TEC-05:v1:6",
+          "doc:REQ-04:v1:6"
+        ],
+        "duration_ms": 672
+      },
+      {
+        "name": "analysis",
+        "count": 7,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 901,
+          "actual_output": 458,
+          "estimated_input": 1199
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 3047
+      }
+    ],
+    "warnings": [
+      "Jira unavailable"
+    ],
+    "created": "2026-12-20T01:59:44.760216+00:00"
+  },
+  "draft": {
+    "id": "bc4fcd5c-88af-47f3-8313-c211acf1a97b",
+    "run_id": "fd2fb7b8-3820-4c5f-8b5f-d13d70ad2b87",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "creator": "alpha-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": false,
+    "created": "2026-12-20T01:59:44.760216Z",
+    "updated": "2026-12-20T01:59:44.760216Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "Project note \u00b7 \u201c# Alpha \u2013 Sprint goals\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-03:v1:0"
+          ]
+        },
+        {
+          "text": "Project note \u00b7 \u201cThe main delivery risk is external identity service availability.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-02:v1:6"
+          ]
+        },
+        {
+          "text": "Project note \u00b7 \u201cThe main delivery risk is external identity service availability.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-01:v1:6"
+          ]
+        },
+        {
+          "text": "Project note \u00b7 \u201cThe main delivery risk is external identity service availability.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-05:v1:6"
+          ]
+        },
+        {
+          "text": "Project note \u00b7 \u201cThe main delivery risk is external identity service availability.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-04:v1:6"
+          ]
+        }
+      ],
+      "done": [],
+      "blockers": [],
+      "risks": [
+        {
+          "text": "A disruption in identity services could delay delivery or prevent users from accessing the system.",
+          "kind": "inference",
+          "refs": [
+            "doc:TEC-02:v1:6"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Consider defining and testing a fallback or recovery approach for identity-service interruptions.",
+          "kind": "proposal",
+          "refs": [
+            "doc:TEC-02:v1:6"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Jira unavailable. Sprint counts are unknown.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "unavailable",
+        "notes": [],
+        "count": null
+      },
+      "doc:PM-03:v1:0": {
+        "doc_id": "PM-03",
+        "version": 1,
+        "title": "Alpha \u2013 Sprint goals",
+        "source": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-03:v1:0",
+        "start_char": 0,
+        "end_char": 22,
+        "excerpt": "# Alpha \u2013 Sprint goals"
+      },
+      "step:documents": {
+        "result": "retrieved",
+        "notes": null,
+        "count": 5
+      },
+      "doc:REQ-01:v1:6": {
+        "doc_id": "REQ-01",
+        "version": 1,
+        "title": "Alpha \u2013 Scope and acceptance",
+        "source": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-01:v1:6",
+        "start_char": 154,
+        "end_char": 219,
+        "excerpt": "The main delivery risk is external identity service availability."
+      },
+      "doc:REQ-04:v1:6": {
+        "doc_id": "REQ-04",
+        "version": 1,
+        "title": "Alpha \u2013 UAT and sign-off",
+        "source": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-04:v1:6",
+        "start_char": 150,
+        "end_char": 215,
+        "excerpt": "The main delivery risk is external identity service availability."
+      },
+      "doc:TEC-02:v1:6": {
+        "doc_id": "TEC-02",
+        "version": 1,
+        "title": "Alpha \u2013 Security architecture",
+        "source": "data/documents/TEC-02_alpha_security_architecture.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-02:v1:6",
+        "start_char": 155,
+        "end_char": 220,
+        "excerpt": "The main delivery risk is external identity service availability."
+      },
+      "doc:TEC-05:v1:6": {
+        "doc_id": "TEC-05",
+        "version": 1,
+        "title": "Alpha \u2013 Observability and recovery",
+        "source": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-05:v1:6",
+        "start_char": 160,
+        "end_char": 225,
+        "excerpt": "The main delivery risk is external identity service availability."
+      }
+    },
+    "actions": [
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": [
+      "Jira unavailable"
+    ]
+  },
+  "review": {
+    "state": "draft",
+    "revision": 1,
+    "history": [],
+    "receipt": null
+  }
+}

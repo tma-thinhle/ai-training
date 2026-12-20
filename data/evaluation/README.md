@@ -6,9 +6,10 @@ These are **illustrative public fixtures** so members can reproduce local checks
 - `retrieval_gold.json`: 20 queries with relevant document IDs; for strict Recall@5 use a mentor-reviewed relevance set because more than one source may support a repeated fact
 - `rag_gold.json`: 30 questions including unknown and unauthorized cases
 - `agent_cases.json`: 20 scenarios (includes unauthorized requests)
-- `my_agent_cases.json`: 19 Jira workflow scenarios for `data/jira/workflow_issues.json`, frozen at December 15, 2026. Includes expected tool paths, cited evidence, and answer criteria. Run `python -m week5.evaluation.run --suite workflow --mock` for the fixed-routing baseline.
 - `security_cases.json`: 10 adversarial and safety scenarios
-- `retrieval_abstention.json`: questions, expected actions/answers and evidence quotes together; 60 closed-book cases (30 answer, 24 abstain, 6 clarify), split into calibration/held-out. Corpus: `data/retrieval-abstention/`. Run: `python -m week3.run test --dataset retrieval-abstention`.
-- `long_challenge.json`: one file containing 40 harder answerable questions, reference answers and source quotes for the existing ten long documents; 10 cases require two documents. Run: `python -m week3.experiment --dataset long-documents --questions data/evaluation/long_challenge.json`.
 
 No real customer/project confidential data is included.
+
+## Week 6 workflow cases
+
+`week6_workflow_cases.json` contains ten project-defined report and approval scenarios using the original kit data. It records projects, sprints, injected failure types, expected outcomes and selected Jira facts. These cases were written during Week 6 implementation. The runner is `python -m week6.evaluation.workflow --output week6/runs/workflow`. Published kit gold files retain their original labels.

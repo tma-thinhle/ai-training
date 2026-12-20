@@ -1,0 +1,587 @@
+{
+  "case": 6,
+  "title": "Project membership and PM permissions",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/ef168327-0c96-4f71-8bcc-2161cf75fd99",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "beta-pm",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1",
+      "actor": "beta-pm",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/ef168327-0c96-4f71-8bcc-2161cf75fd99",
+      "actor": "beta-pm",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1/send",
+      "actor": "beta-pm",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1/submit",
+      "actor": "alpha-member",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1/approve",
+      "actor": "alpha-member",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1/reject",
+      "actor": "alpha-member",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1/send",
+      "actor": "alpha-pm",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/f3a0920e-6266-4f04-8243-0cfa451387d1",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 5172,
+  "trace": {
+    "run_id": "ef168327-0c96-4f71-8bcc-2161cf75fd99",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "ok",
+    "duration_ms": 5078,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 10,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-101",
+          "ALPHA-102",
+          "ALPHA-103",
+          "ALPHA-104",
+          "ALPHA-105",
+          "ALPHA-106",
+          "ALPHA-107",
+          "ALPHA-108",
+          "ALPHA-109",
+          "ALPHA-110"
+        ],
+        "duration_ms": 16
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:PM-03:v1:9",
+          "doc:TEC-02:v1:2",
+          "doc:REQ-01:v1:2",
+          "doc:TEC-05:v1:2",
+          "doc:REQ-04:v1:2"
+        ],
+        "duration_ms": 703
+      },
+      {
+        "name": "analysis",
+        "count": 17,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 1996,
+          "actual_output": 540,
+          "estimated_input": 2304
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 3172
+      }
+    ],
+    "warnings": [],
+    "created": "2026-12-20T02:16:22.958718+00:00"
+  },
+  "draft": {
+    "id": "f3a0920e-6266-4f04-8243-0cfa451387d1",
+    "run_id": "ef168327-0c96-4f71-8bcc-2161cf75fd99",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "creator": "alpha-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": true,
+    "created": "2026-12-20T02:16:22.958718Z",
+    "updated": "2026-12-20T02:16:22.958718Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-101",
+            "jira:ALPHA-102",
+            "jira:ALPHA-103",
+            "jira:ALPHA-104",
+            "jira:ALPHA-105",
+            "jira:ALPHA-106",
+            "jira:ALPHA-107",
+            "jira:ALPHA-108",
+            "jira:ALPHA-109",
+            "jira:ALPHA-110"
+          ]
+        },
+        {
+          "text": "ALPHA-102 \u00b7 ALPHA integration deployment task 2 \u2014 In Progress \u00b7 Binh \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-102"
+          ]
+        },
+        {
+          "text": "ALPHA-104 \u00b7 ALPHA integration deployment task 4 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-104"
+          ]
+        },
+        {
+          "text": "ALPHA-105 \u00b7 ALPHA integration verification task 5 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-105"
+          ]
+        },
+        {
+          "text": "ALPHA-108 \u00b7 ALPHA integration deployment task 8 \u2014 In Review \u00b7 Chi \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-108"
+          ]
+        },
+        {
+          "text": "ALPHA-109 \u00b7 ALPHA integration verification task 9 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-109"
+          ]
+        },
+        {
+          "text": "ALPHA-110 \u00b7 ALPHA integration deployment task 10 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-110"
+          ]
+        },
+        {
+          "text": "Alpha \u2013 Sprint goals \u00b7 \u201cThis pm document addresses sprint goals for Project Alpha.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-03:v1:9"
+          ]
+        },
+        {
+          "text": "Alpha \u2013 Security architecture \u00b7 \u201cProject ID: ALPHA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-02:v1:2"
+          ]
+        },
+        {
+          "text": "Alpha \u2013 Scope and acceptance \u00b7 \u201cProject ID: ALPHA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-01:v1:2"
+          ]
+        },
+        {
+          "text": "Alpha \u2013 Observability and recovery \u00b7 \u201cProject ID: ALPHA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-05:v1:2"
+          ]
+        },
+        {
+          "text": "Alpha \u2013 UAT and sign-off \u00b7 \u201cProject ID: ALPHA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-04:v1:2"
+          ]
+        }
+      ],
+      "done": [
+        {
+          "text": "Done as of 2026-12-15 \u00b7 ALPHA-101 \u00b7 ALPHA integration verification task 1 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-101"
+          ]
+        },
+        {
+          "text": "Done as of 2026-12-15 \u00b7 ALPHA-106 \u00b7 ALPHA integration deployment task 6 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-106"
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "text": "ALPHA-103 \u00b7 ALPHA integration verification task 3 \u2014 Blocked \u00b7 Chi \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-103"
+          ]
+        },
+        {
+          "text": "ALPHA-107 \u00b7 ALPHA integration verification task 7 \u2014 Blocked \u00b7 Binh \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-107"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "The unresolved API dependency could put integration verification at risk if it persists.",
+          "kind": "inference",
+          "refs": [
+            "jira:ALPHA-103",
+            "jira:ALPHA-107"
+          ]
+        },
+        {
+          "text": "Outstanding work with overdue indicators could put sprint delivery at risk.",
+          "kind": "inference",
+          "refs": [
+            "jira:ALPHA-102",
+            "jira:ALPHA-104",
+            "jira:ALPHA-105",
+            "jira:ALPHA-108",
+            "jira:ALPHA-109",
+            "jira:ALPHA-110"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Consider clarifying the API contract and reassessing the dependent verification work.",
+          "kind": "proposal",
+          "refs": [
+            "jira:ALPHA-103",
+            "jira:ALPHA-107"
+          ]
+        },
+        {
+          "text": "Consider reviewing the overdue work and adjusting priorities or plans to protect sprint delivery.",
+          "kind": "proposal",
+          "refs": [
+            "jira:ALPHA-102",
+            "jira:ALPHA-104",
+            "jira:ALPHA-105",
+            "jira:ALPHA-108",
+            "jira:ALPHA-109",
+            "jira:ALPHA-110"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Completion timestamps are unavailable. Done reflects snapshot status only.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "snapshot",
+        "notes": [],
+        "count": null
+      },
+      "doc:PM-03:v1:9": {
+        "doc_id": "PM-03",
+        "version": 1,
+        "title": "Alpha \u2013 Sprint goals",
+        "source": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-03:v1:9",
+        "start_char": 310,
+        "end_char": 368,
+        "excerpt": "This pm document addresses sprint goals for Project Alpha."
+      },
+      "jira:ALPHA-101": {
+        "issue_key": "ALPHA-101",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "ALPHA integration verification task 1",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-102": {
+        "issue_key": "ALPHA-102",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "ALPHA integration deployment task 2",
+        "blocker": null,
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-103": {
+        "issue_key": "ALPHA-103",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "ALPHA integration verification task 3",
+        "blocker": "Awaiting API contract",
+        "assignee": "Chi",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:ALPHA-104": {
+        "issue_key": "ALPHA-104",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "ALPHA integration deployment task 4",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-105": {
+        "issue_key": "ALPHA-105",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "ALPHA integration verification task 5",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-106": {
+        "issue_key": "ALPHA-106",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "ALPHA integration deployment task 6",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-107": {
+        "issue_key": "ALPHA-107",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "ALPHA integration verification task 7",
+        "blocker": "Awaiting API contract",
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:ALPHA-108": {
+        "issue_key": "ALPHA-108",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Review",
+        "summary": "ALPHA integration deployment task 8",
+        "blocker": null,
+        "assignee": "Chi",
+        "due_date": "2026-12-02",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-109": {
+        "issue_key": "ALPHA-109",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "ALPHA integration verification task 9",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-110": {
+        "issue_key": "ALPHA-110",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "ALPHA integration deployment task 10",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "step:documents": {
+        "result": "retrieved",
+        "notes": null,
+        "count": 5
+      },
+      "doc:REQ-01:v1:2": {
+        "doc_id": "REQ-01",
+        "version": 1,
+        "title": "Alpha \u2013 Scope and acceptance",
+        "source": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-01:v1:2",
+        "start_char": 53,
+        "end_char": 70,
+        "excerpt": "Project ID: ALPHA"
+      },
+      "doc:REQ-04:v1:2": {
+        "doc_id": "REQ-04",
+        "version": 1,
+        "title": "Alpha \u2013 UAT and sign-off",
+        "source": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-04:v1:2",
+        "start_char": 49,
+        "end_char": 66,
+        "excerpt": "Project ID: ALPHA"
+      },
+      "doc:TEC-02:v1:2": {
+        "doc_id": "TEC-02",
+        "version": 1,
+        "title": "Alpha \u2013 Security architecture",
+        "source": "data/documents/TEC-02_alpha_security_architecture.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-02:v1:2",
+        "start_char": 54,
+        "end_char": 71,
+        "excerpt": "Project ID: ALPHA"
+      },
+      "doc:TEC-05:v1:2": {
+        "doc_id": "TEC-05",
+        "version": 1,
+        "title": "Alpha \u2013 Observability and recovery",
+        "source": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "project_id": "ALPHA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-05:v1:2",
+        "start_char": 59,
+        "end_char": 76,
+        "excerpt": "Project ID: ALPHA"
+      }
+    },
+    "actions": [
+      "submit",
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": []
+  },
+  "review": {
+    "state": "awaiting_review",
+    "revision": 1,
+    "history": [
+      {
+        "event_id": 20,
+        "id": "f3a0920e-6266-4f04-8243-0cfa451387d1",
+        "revision": 1,
+        "actor": "alpha-member",
+        "previous": "draft",
+        "state": "awaiting_review",
+        "action": "submit",
+        "reason": null,
+        "created": "2026-12-20T02:16:24.487816Z"
+      }
+    ],
+    "receipt": null
+  }
+}

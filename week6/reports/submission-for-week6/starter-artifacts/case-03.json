@@ -1,0 +1,513 @@
+{
+  "case": 3,
+  "title": "BETA sprint totals and completed work",
+  "project": "BETA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "beta-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/233246cd-24d8-4ad4-a672-933702c84c10",
+      "actor": "beta-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/b6335d42-15dd-4cdb-9413-de76e1cf6732",
+      "actor": "beta-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 6093,
+  "trace": {
+    "run_id": "233246cd-24d8-4ad4-a672-933702c84c10",
+    "actor": "beta-pm",
+    "project_id": "BETA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "ok",
+    "duration_ms": 6000,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 10,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:REQ-02:v1:0",
+          "doc:REQ-05:v1:9",
+          "doc:TEC-03:v1:2",
+          "doc:PM-04:v1:2",
+          "doc:PM-01:v1:2"
+        ],
+        "duration_ms": 1266
+      },
+      {
+        "name": "analysis",
+        "count": 17,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 1987,
+          "actual_output": 527,
+          "estimated_input": 2285
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 3125
+      }
+    ],
+    "warnings": [],
+    "created": "2026-12-20T02:16:04.306426+00:00"
+  },
+  "draft": {
+    "id": "b6335d42-15dd-4cdb-9413-de76e1cf6732",
+    "run_id": "233246cd-24d8-4ad4-a672-933702c84c10",
+    "project_id": "BETA",
+    "sprint_id": 12,
+    "creator": "beta-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": true,
+    "created": "2026-12-20T02:16:04.306426Z",
+    "updated": "2026-12-20T02:16:04.306426Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-101",
+            "jira:BETA-102",
+            "jira:BETA-103",
+            "jira:BETA-104",
+            "jira:BETA-105",
+            "jira:BETA-106",
+            "jira:BETA-107",
+            "jira:BETA-108",
+            "jira:BETA-109",
+            "jira:BETA-110"
+          ]
+        },
+        {
+          "text": "BETA-102 \u00b7 BETA integration deployment task 2 \u2014 In Progress \u00b7 Binh \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-102"
+          ]
+        },
+        {
+          "text": "BETA-104 \u00b7 BETA integration deployment task 4 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-104"
+          ]
+        },
+        {
+          "text": "BETA-105 \u00b7 BETA integration verification task 5 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-11-17 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-105"
+          ]
+        },
+        {
+          "text": "BETA-108 \u00b7 BETA integration deployment task 8 \u2014 In Review \u00b7 Chi \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-108"
+          ]
+        },
+        {
+          "text": "BETA-109 \u00b7 BETA integration verification task 9 \u2014 To Do \u00b7 Duy \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-109"
+          ]
+        },
+        {
+          "text": "BETA-110 \u00b7 BETA integration deployment task 10 \u2014 In Progress \u00b7 Ha \u00b7 due 2026-12-02 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-110"
+          ]
+        },
+        {
+          "text": "Beta \u2013 Release readiness \u00b7 \u201c# Beta \u2013 Release readiness\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-02:v1:0"
+          ]
+        },
+        {
+          "text": "Beta \u2013 Integration requirements \u00b7 \u201cThis requirements document addresses integration requirements for Project Beta.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-05:v1:9"
+          ]
+        },
+        {
+          "text": "Beta \u2013 Data architecture \u00b7 \u201cProject ID: BETA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-03:v1:2"
+          ]
+        },
+        {
+          "text": "Beta \u2013 Weekly project notes \u00b7 \u201cProject ID: BETA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-04:v1:2"
+          ]
+        },
+        {
+          "text": "Beta \u2013 Delivery plan \u00b7 \u201cProject ID: BETA\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-01:v1:2"
+          ]
+        }
+      ],
+      "done": [
+        {
+          "text": "Done as of 2026-12-15 \u00b7 BETA-101 \u00b7 BETA integration verification task 1 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-101"
+          ]
+        },
+        {
+          "text": "Done as of 2026-12-15 \u00b7 BETA-106 \u00b7 BETA integration deployment task 6 \u2014 Done \u00b7 Anh \u00b7 due 2026-12-02",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-106"
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "text": "BETA-103 \u00b7 BETA integration verification task 3 \u2014 Blocked \u00b7 Chi \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-103"
+          ]
+        },
+        {
+          "text": "BETA-107 \u00b7 BETA integration verification task 7 \u2014 Blocked \u00b7 Binh \u00b7 due 2026-11-17 (overdue). Jira note: Awaiting API contract",
+          "kind": "fact",
+          "refs": [
+            "jira:BETA-107"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "There may be release-readiness exposure from overdue work, including high-priority verification bugs awaiting an API contract.",
+          "kind": "inference",
+          "refs": [
+            "jira:BETA-102",
+            "jira:BETA-103",
+            "jira:BETA-104",
+            "jira:BETA-105",
+            "jira:BETA-107",
+            "jira:BETA-108",
+            "jira:BETA-109",
+            "jira:BETA-110"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Consider clarifying the API contract dependency and reassessing the affected verification work.",
+          "kind": "proposal",
+          "refs": [
+            "jira:BETA-103",
+            "jira:BETA-107"
+          ]
+        },
+        {
+          "text": "Consider reviewing overdue work and refreshing delivery expectations for items still underway or not started.",
+          "kind": "proposal",
+          "refs": [
+            "jira:BETA-102",
+            "jira:BETA-104",
+            "jira:BETA-105",
+            "jira:BETA-108",
+            "jira:BETA-109",
+            "jira:BETA-110"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Completion timestamps are unavailable. Done reflects snapshot status only.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "snapshot",
+        "notes": [],
+        "count": null
+      },
+      "jira:BETA-101": {
+        "issue_key": "BETA-101",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "BETA integration verification task 1",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:BETA-102": {
+        "issue_key": "BETA-102",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "BETA integration deployment task 2",
+        "blocker": null,
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:BETA-103": {
+        "issue_key": "BETA-103",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "BETA integration verification task 3",
+        "blocker": "Awaiting API contract",
+        "assignee": "Chi",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:BETA-104": {
+        "issue_key": "BETA-104",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "BETA integration deployment task 4",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:BETA-105": {
+        "issue_key": "BETA-105",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "BETA integration verification task 5",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-11-17",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:BETA-106": {
+        "issue_key": "BETA-106",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "BETA integration deployment task 6",
+        "blocker": null,
+        "assignee": "Anh",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:BETA-107": {
+        "issue_key": "BETA-107",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "BETA integration verification task 7",
+        "blocker": "Awaiting API contract",
+        "assignee": "Binh",
+        "due_date": "2026-11-17",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:BETA-108": {
+        "issue_key": "BETA-108",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "In Review",
+        "summary": "BETA integration deployment task 8",
+        "blocker": null,
+        "assignee": "Chi",
+        "due_date": "2026-12-02",
+        "priority": "P2",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:BETA-109": {
+        "issue_key": "BETA-109",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "BETA integration verification task 9",
+        "blocker": null,
+        "assignee": "Duy",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:BETA-110": {
+        "issue_key": "BETA-110",
+        "project_id": "BETA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "BETA integration deployment task 10",
+        "blocker": null,
+        "assignee": "Ha",
+        "due_date": "2026-12-02",
+        "priority": "P3",
+        "issue_type": "Story",
+        "blocked": false,
+        "overdue": true
+      },
+      "doc:PM-01:v1:2": {
+        "doc_id": "PM-01",
+        "version": 1,
+        "title": "Beta \u2013 Delivery plan",
+        "source": "data/documents/PM-01_beta_delivery_plan.txt",
+        "project_id": "BETA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-01:v1:2",
+        "start_char": 44,
+        "end_char": 60,
+        "excerpt": "Project ID: BETA"
+      },
+      "doc:PM-04:v1:2": {
+        "doc_id": "PM-04",
+        "version": 1,
+        "title": "Beta \u2013 Weekly project notes",
+        "source": "data/documents/PM-04_beta_weekly_project_notes.txt",
+        "project_id": "BETA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-04:v1:2",
+        "start_char": 51,
+        "end_char": 67,
+        "excerpt": "Project ID: BETA"
+      },
+      "step:documents": {
+        "result": "retrieved",
+        "notes": null,
+        "count": 5
+      },
+      "doc:REQ-02:v1:0": {
+        "doc_id": "REQ-02",
+        "version": 1,
+        "title": "Beta \u2013 Release readiness",
+        "source": "data/documents/REQ-02_beta_release_readiness.md",
+        "project_id": "BETA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-02:v1:0",
+        "start_char": 0,
+        "end_char": 26,
+        "excerpt": "# Beta \u2013 Release readiness"
+      },
+      "doc:REQ-05:v1:9": {
+        "doc_id": "REQ-05",
+        "version": 1,
+        "title": "Beta \u2013 Integration requirements",
+        "source": "data/documents/REQ-05_beta_integration_requirements.md",
+        "project_id": "BETA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-05:v1:9",
+        "start_char": 318,
+        "end_char": 397,
+        "excerpt": "This requirements document addresses integration requirements for Project Beta."
+      },
+      "doc:TEC-03:v1:2": {
+        "doc_id": "TEC-03",
+        "version": 1,
+        "title": "Beta \u2013 Data architecture",
+        "source": "data/documents/TEC-03_beta_data_architecture.md",
+        "project_id": "BETA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-03:v1:2",
+        "start_char": 49,
+        "end_char": 65,
+        "excerpt": "Project ID: BETA"
+      }
+    },
+    "actions": [
+      "submit",
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": []
+  },
+  "review": {
+    "state": "draft",
+    "revision": 1,
+    "history": [],
+    "receipt": null
+  }
+}
