@@ -63,6 +63,10 @@ flowchart LR
 
 Input documents come directly from `data/documents/manifest.json` and its original source files. Jira uses `data/jira/issues.json`. The self-written workflow cases and expected values live in `data/evaluation/week6_workflow_cases.json`. The workflow runner remains in `week6/evaluation/workflow.py`. Captured execution results are stored under `week6/reports/`.
 
+## Report date
+
+The app generates reports as of the current local date of the backend server. The UI shows “As of — today” and refreshes the date every minute, on window focus, and before generation. The API sets the date itself, including when a caller supplies an older date. Saved reports keep their original as-of date. Overdue means a non-Done issue with a due date strictly before the report date. Document indexing also uses the current date. Historical evaluation artifacts retain their recorded dates.
+
 ## Configuration and live mode
 
 Week 6 reads the repository-root `.env`. Process environment variables take precedence. `WEEK6_DATABASE_URL` selects the app database, and `WEEK6_JIRA_URL` defaults to the local course mock. For tests, set `WEEK6_TEST_DATABASE_URL` to a disposable database named `week6_test`.

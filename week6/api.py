@@ -1,4 +1,5 @@
 import logging
+from datetime import date
 from typing import Annotated
 from uuid import UUID, uuid4
 
@@ -38,6 +39,10 @@ def create_app(config=None, **workflow):
 
     DemoUser = Annotated[str, Depends(demo_user)]
 
+    @app.get("/api/today")
+    def today():
+        return JSONResponse({"as_of": date.today().isoformat()}, headers={"Cache-Control": "no-store"})
+
     @app.get("/api/me")
     def me(actor: DemoUser):
         with connect(cfg) as db:
@@ -60,6 +65,7 @@ def create_app(config=None, **workflow):
 
     @app.post("/api/reports")
     def generate(payload: Generate, actor: DemoUser) -> Report:
+        payload = payload.model_copy(update={"as_of": date.today()})
         return generate_report(cfg, actor, payload, **workflow)
 
     @app.get("/api/reports/{rid}")

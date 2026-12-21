@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 from ..jira.analysis import Issue
 
@@ -16,14 +16,7 @@ class Model(BaseModel):
 class Generate(Model):
     project_id: str = Field(pattern=r"^[A-Z]{1,20}$")
     sprint_id: int = Field(strict=True, gt=0, le=100000)
-    as_of: date = SNAPSHOT_DATE
-
-    @field_validator("as_of")
-    @classmethod
-    def snapshot_date(cls, value):
-        if value != SNAPSHOT_DATE:
-            raise ValueError("Only the fixture snapshot is available")
-        return value
+    as_of: date = Field(default_factory=date.today)
 
 
 class Item(Model):

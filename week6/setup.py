@@ -1,4 +1,5 @@
 import argparse
+from datetime import date
 import time
 
 import psycopg
@@ -7,7 +8,6 @@ from .auth import DEMO_USERS
 from .db import connect, init
 from .documents.corpus import load_documents
 from .documents.ingest import ingest
-from .reporting.models import SNAPSHOT_DATE
 from .settings import settings
 
 
@@ -30,7 +30,7 @@ def index(cfg):
         rows = db.execute(
             """SELECT chunk_id,excerpt FROM chunks JOIN documents USING(doc_id)
             WHERE approved AND effective <= %s AND embedding IS NULL""",
-            (SNAPSHOT_DATE,),
+            (date.today(),),
         ).fetchall()
     if rows:
         vectors = provider.embed([row["excerpt"] for row in rows])

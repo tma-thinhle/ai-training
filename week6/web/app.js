@@ -5,6 +5,15 @@ const titles = {progress:"Progress", done:"Done", blockers:"Blockers", risks:"Ri
 const labels = {submit:"Submit for review", approve:"Approve", reject:"Reject",
     send:"Simulate send", edit:"Edit draft"};
 
+async function refreshDate() {
+    const today = await api("today");
+    el("date").value = today.as_of;
+    el("date-note").textContent = "Overdue is calculated as of today (server local date). The date updates automatically.";
+}
+refreshDate().catch(() => { el("date-note").textContent = "Current date unavailable. Retry generating to refresh."; });
+setInterval(() => refreshDate().catch(() => {}), 60000);
+window.addEventListener("focus", () => refreshDate().catch(() => {}));
+
 function node(tag, text, className = "") {
     const item = document.createElement(tag);
     item.textContent = text;
@@ -94,10 +103,11 @@ el("project").onchange = () => { clearReport(); task(recent); };
 el("generate").onsubmit = event => {
     event.preventDefault();
     if (editing) return;
-    requestReport("reports", "POST", {project_id:el("project").value, sprint_id:Number(el("sprint").value), as_of:el("date").value});
+    requestReport("reports", "POST", {project_id:el("project").value, sprint_id:Number(el("sprint").value)});
 };
 function requestReport(path, method, body) {
     task(async valid => {
+        if (path === "reports" && method === "POST") await refreshDate();
         const next = await api(path, method, body);
         if (!valid()) return;
         report = next;
@@ -156,7 +166,7 @@ function editor(item, name) {
 }
 function render() {
     el("summary").replaceChildren(node("strong",report.project_id + " · Sprint " + report.sprint_id),
-        node("small","Week ending " + report.as_of + " · v" + report.revision + " · " + report.mode),
+        node("small","As of " + report.as_of + " · v" + report.revision + " · " + report.mode),
         node("span",report.state.replace("_"," "),"badge"));
     el("warnings").textContent = report.warnings.join(". ") + (report.complete ? "" : ". Partial draft. Regenerate before review.");
     el("sections").replaceChildren();
