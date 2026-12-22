@@ -4,7 +4,7 @@ from ..jira.analysis import KEY
 from .models import Item, Sections
 
 
-def compose(issues, linked, docs, as_of, gaps):
+def compose(issues, linked, docs, as_of, gaps, *, retrieval=None):
     sections = Sections(progress=[], done=[], blockers=[], risks=[], actions=[], gaps=[])
 
     def add(section, text, refs, kind="fact"):
@@ -22,7 +22,7 @@ def compose(issues, linked, docs, as_of, gaps):
         add(
             "progress",
             f"{len(issues)} issues · {done} done · {blocked} blocked · {overdue} overdue",
-            refs,
+            refs if len(refs) <= 100 else ["step:sprint"],
         )
         add(
             "gaps",
@@ -75,14 +75,26 @@ def compose(issues, linked, docs, as_of, gaps):
         )
     elif not docs:
         add("gaps", "No relevant approved notes found.", ["step:documents"], "gap")
+    if retrieval is not None:
+        if docs and retrieval.failed:
+            add("gaps", "Document search failed after returning some evidence.", ["step:documents"], "gap")
+        for gap in retrieval.gaps:
+            keys = list(dict.fromkeys(gap.issue_keys))
+            prefix = ", ".join(keys) + " · " if keys else ""
+            add(
+                "gaps", prefix + gap.missing_evidence,
+                ["step:documents", *["jira:" + key for key in keys[:99]]], "gap",
+            )
     for ref, doc in (docs or {}).items():
-        keys = re.findall(KEY, doc["excerpt"])
+        keys = [key for key in re.findall(KEY, doc["excerpt"]) if key.startswith(doc["project_id"] + "-")]
         if issues is None:
             add("progress", "Project note · “" + doc["excerpt"] + "”", [ref])
             continue
         if keys and not all(k in rows for k in keys):
             continue
-        refs = [ref] + ["jira:" + k for k in keys]
+        if retrieval is not None:
+            keys.extend(key for key, sources in retrieval.sources_by_issue.items() if ref in sources)
+        refs = [ref] + ["jira:" + key for key in list(dict.fromkeys(keys))[:99]]
         add("progress", doc["title"] + " · “" + doc["excerpt"] + "”", refs)
     return sections
 

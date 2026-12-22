@@ -1,6 +1,6 @@
 import argparse
-from datetime import date
 import time
+from datetime import date
 
 import psycopg
 
@@ -28,12 +28,12 @@ def index(cfg):
     provider = Provider(cfg, time.monotonic() + 100)
     with connect(cfg) as db:
         rows = db.execute(
-            """SELECT chunk_id,excerpt FROM chunks JOIN documents USING(doc_id)
+            """SELECT chunk_id,excerpt,title FROM chunks JOIN documents USING(doc_id)
             WHERE approved AND effective <= %s AND embedding IS NULL""",
             (date.today(),),
         ).fetchall()
     if rows:
-        vectors = provider.embed([row["excerpt"] for row in rows])
+        vectors = provider.embed([row["title"] + "\n" + row["excerpt"] for row in rows])
         with connect(cfg) as db:
             for row, vector in zip(rows, vectors, strict=True):
                 db.execute(

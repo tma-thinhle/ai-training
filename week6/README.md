@@ -1,6 +1,6 @@
 # Week 6 Â· Weekly reporting and PM review
 
-Generate a project-scoped sprint snapshot, inspect the cited Jira issues and approved notes, edit risks and proposed actions, then approve or reject the exact revision. Delivery creates a local receipt. All Jira requests are read-only.
+Generate a project-scoped sprint snapshot in the background and inspect its Jira and document citations. Project members can edit the draft. The author submits it for PM review. Delivery creates a local receipt. All Jira requests are read-only.
 
 ## Start locally
 
@@ -17,20 +17,27 @@ python -m week6.setup index
 
 The setup role needs schema creation rights and permission to enable vector when installed. Repeating seed preserves unchanged chunk IDs and existing demo users.
 
-Start these commands in separate terminals.
+Run `python -m week6.setup init` on existing databases to add the queue table. Start these commands in three separate terminals.
 
 ~~~powershell
 python -B -m uvicorn app.mock_jira:app --port 8001
 python -B -m uvicorn week6.api:app --port 8007
+python -B -m week6.worker
 ~~~
 
 Open [Weekly reports](http://127.0.0.1:8007/) or [API docs](http://127.0.0.1:8007/docs). **Authorize** is a local training switch. It sends the selected demo identity in the `X-Demo-User` header. Keep the demo bound to localhost.
 
 ## Demo
 
-1. Select **ALPHA member** and turn on **Authorize**. Generate ALPHA sprint 12. The Jira snapshot is fixed at 15 December 2026. Expect 10 issues, 2 done, 2 blocked and 8 overdue. Open ALPHA-103 and a cited project document. Inspect the blocker notes and activity.
-2. Submit for review. Switch to **ALPHA PM** and open the latest report. Edit a proposed action, keep its citations, save and submit the new revision. Reject with a reason to request changes or approve to enable **Simulate send**.
-3. Editing an approved report requires approval again. After sending, the saved receipt and history remain visible. Use beta-pm or gamma-pm for the other projects.
+1. Select **ALPHA member**, enable **Authorize**, and generate sprint 12. The **Queue** shows requests across demo accounts. Open your report when its job is Ready. The server records the report date when it accepts the job.
+2. Open **Edit draft** to update the report title, Risks, and Proposed actions. Progress, Done, Blockers, and Missing or uncertain information are read-only. Source evidence remains available beside the edited report.
+3. Submit for review. Editing is locked until the PM requests changes. Switch to **ALPHA PM**, open the selected report from the persistent sidebar, and choose **Request changes**. Feedback is required.
+4. Switch back to the member. Read the feedback attached to the reviewed revision, edit, save a new revision, and resubmit.
+5. The PM approves the current revision and can **Simulate send**. Approved and sent reports remain locked. The sidebar shows title, creator, original creation time, state, revision and a short report ID.
+
+To demo concurrent editing, open the same draft in two tabs using **ALPHA member** and **ALPHA PM**. Save a title change in one tab, then save an action change from the stale tab. Choose what to retain for each changed section and select **Save new revision**. Each successful save records a separate revision and editor. The author still owns submission.
+
+The worker checks for jobs every second when idle and processes one job at a time. With the worker stopped, new jobs remain Queued. If a worker is terminated during a job, that job can remain Running. The demo uses a new request to retry and does not automatically replay interrupted jobs.
 
 ~~~mermaid
 flowchart LR
@@ -42,7 +49,7 @@ flowchart LR
     F --> G[Simulated receipt]
     E --> H[Rejected]
     H -->|Edit| D
-    F -->|Edit| D
+
     D -->|Missing source| I[Partial draft]
     I -->|Regenerate| A
 ~~~
@@ -58,6 +65,7 @@ flowchart LR
 | reporting/workflow.py | Ordered generation steps, warnings, timings and failures |
 | reporting/draft.py, models.py | Verified facts, narrative checks and response contracts |
 | reporting/store.py | Immutable versions, row locks, review audit and receipts |
+| reporting/jobs.py, worker.py | Persistent queue, job status and worker |
 | provider.py, settings.py | Explicit model opt-in and per-run limits |
 | evaluation/run.py | Live retrieval evaluation against the kit's gold labels |
 
@@ -65,13 +73,15 @@ Input documents come directly from `data/documents/manifest.json` and its origin
 
 ## Report date
 
-The app generates reports as of the current local date of the backend server. The UI shows “As of — today” and refreshes the date every minute, on window focus, and before generation. The API sets the date itself, including when a caller supplies an older date. Saved reports keep their original as-of date. Overdue means a non-Done issue with a due date strictly before the report date. Document indexing also uses the current date. Historical evaluation artifacts retain their recorded dates.
+The API records the server's local date when it accepts a job. The worker uses that date, including when the queue spans midnight. Saved reports keep their original as-of date. Overdue means a non-Done issue with a due date strictly before the report date.
 
 ## Configuration and live mode
 
 Week 6 reads the repository-root `.env`. Process environment variables take precedence. `WEEK6_DATABASE_URL` selects the app database, and `WEEK6_JIRA_URL` defaults to the local course mock. For tests, set `WEEK6_TEST_DATABASE_URL` to a disposable database named `week6_test`.
 
-Supply `OPENAI_API_KEY`, set `WEEK6_ENABLE_MODEL_CALLS=1`, and set `WEEK6_MODEL` to a structured-output chat model. Set positive `WEEK6_MAX_REQUESTS`, `WEEK6_MAX_INPUT_TOKENS` and `WEEK6_MAX_OUTPUT_TOKENS`. Live is the default mode. Generation normally makes two requests, one query embedding and one drafting call. Run `python -m week6.setup index` after changes to approved documents. Embeddings use `text-embedding-3-small` with 1536 dimensions.
+Supply `OPENAI_API_KEY`, set `WEEK6_ENABLE_MODEL_CALLS=1`, and set `WEEK6_MODEL` to a chat model that supports function calling and structured outputs. Start with `WEEK6_MAX_REQUESTS=7`, `WEEK6_MAX_INPUT_TOKENS=30000`, and `WEEK6_MAX_OUTPUT_TOKENS=4000` for the multi-query flow. The retrieval agent can run up to four model turns and two search batches, with at most six queries total. Each batch can use one embedding request. The draft uses a separate model call. See the [retrieval design](SPRINT_RETRIEVAL_DESIGN.md).
+
+Existing embeddings are readable. Run `python -m week6.setup seed` and then `python -m week6.setup index` when ready to rebuild existing kit documents as section chunks with titles included in their embeddings. Index after changes to approved documents. Embeddings use `text-embedding-3-small` with 1536 dimensions.
 
 Review model-generated prose against source excerpts. Citation validation checks source IDs and protects computed facts. Model failure or invalid citations produce a failed run and a visible retry message. When one evidence source fails, a successful model call can still produce a partial draft with review blocked. The mock provides current statuses without completion timestamps.
 

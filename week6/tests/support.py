@@ -11,6 +11,7 @@ from ..documents.search import FIELDS, SCOPE
 from ..reporting.models import Item, Narrative
 from ..settings import ROOT
 from ..setup import seed
+from ..worker import run_next
 
 
 def relay(request):
@@ -57,10 +58,25 @@ def prepare(cfg):
         seed(db)
 
 
-def session(cfg, actor="alpha-pm", **options):
+def session(cfg, actor="alpha-pm"):
+    client = TestClient(create_app(cfg))
+    client.headers["X-Demo-User"] = actor
+    return client
+
+
+def complete_job(client, cfg, body, **options):
     options.setdefault("transport", httpx.MockTransport(relay))
     options.setdefault("provider_factory", fake_provider)
     options.setdefault("search", fixture_search)
-    client = TestClient(create_app(cfg, **options))
-    client.headers["X-Demo-User"] = actor
-    return client
+    response = client.post("/api/reports", json=body)
+    assert response.status_code == 202, response.json()
+    assert run_next(cfg, job_id=response.json()["job_id"], **options)
+    return client.get(response.headers["Location"]).json()
+
+
+def completed_report(client, cfg, body, **options):
+    job = complete_job(client, cfg, body, **options)
+    assert job["status"] == "ready", job
+    response = client.get("/api/reports/" + job["report_id"])
+    assert response.status_code == 200, response.json()
+    return response.json()

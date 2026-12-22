@@ -12,7 +12,7 @@ def test_provider_contract():
     def embed(**kwargs):
         assert kwargs["model"] == "text-embedding-3-small"
         return SimpleNamespace(
-            data=[SimpleNamespace(embedding=[1.0] * 1536)], usage=SimpleNamespace(prompt_tokens=3)
+            data=[SimpleNamespace(embedding=[1.0] * 1536, index=0)], usage=SimpleNamespace(prompt_tokens=3)
         )
 
     def compose(**kwargs):
@@ -48,3 +48,17 @@ def test_provider_contract():
         Provider(cfg, time.monotonic() + 10, client, list).embed(["x" * 5000])
     with pytest.raises(ValueError):
         Provider(Settings(""), time.monotonic() + 10, client, list)
+
+
+def test_luna_draft_disables_reasoning():
+    def complete(**kwargs):
+        assert kwargs["reasoning_effort"] == "none"
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(parsed=Narrative(actions=[], risks=[])))],
+            usage=SimpleNamespace(prompt_tokens=1, completion_tokens=1),
+        )
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(parse=complete)))
+    cfg = Settings("", enabled=True, key="fake", model="gpt-6-luna", requests=7, inputs=30000, outputs=4000)
+    provider = Provider(cfg, time.monotonic() + 10, client, list)
+    assert provider.compose({}).actions == []

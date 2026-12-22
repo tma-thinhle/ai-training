@@ -4,22 +4,27 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 import psycopg
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .auth import authorize, identity
 from .db import connect
-from .reporting import store
+from .reporting import activity, jobs, store
 from .reporting.models import Action, Edit, Generate, Reject, Report
-from .reporting.workflow import generate_report
 from .settings import ROOT, settings
 
 
-def create_app(config=None, **workflow):
+def create_app(config=None):
     app = FastAPI(title="Weekly reports")
     cfg = config or settings()
+
+    @app.middleware("http")
+    async def fresh_interface(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc):
@@ -41,7 +46,9 @@ def create_app(config=None, **workflow):
 
     @app.get("/api/today")
     def today():
-        return JSONResponse({"as_of": date.today().isoformat()}, headers={"Cache-Control": "no-store"})
+        return JSONResponse(
+            {"as_of": date.today().isoformat()}, headers={"Cache-Control": "no-store"}
+        )
 
     @app.get("/api/me")
     def me(actor: DemoUser):
@@ -58,15 +65,44 @@ def create_app(config=None, **workflow):
         with connect(cfg) as db:
             authorize(db, actor, project_id)
             return db.execute(
-                """SELECT id,sprint_id,as_of,state,revision,updated FROM reports JOIN runs USING(run_id)
+                """SELECT reports.id,sprint_id,as_of,state,reports.revision,updated,
+                    reports.created,reports.creator,complete,
+                    COALESCE(NULLIF(v.title,''), reports.project_id || ' weekly status — ' || as_of::text) AS title
+                FROM reports JOIN runs USING(run_id)
+                JOIN report_versions v ON v.id=reports.id AND v.revision=reports.revision
             WHERE reports.project_id=%s ORDER BY updated DESC LIMIT 30""",
                 (project_id,),
             ).fetchall()
 
-    @app.post("/api/reports")
-    def generate(payload: Generate, actor: DemoUser) -> Report:
+    @app.post("/api/reports", status_code=202)
+    def generate(
+        payload: Generate, actor: DemoUser, response: Response,
+        idempotency_key: Annotated[UUID | None, Header()] = None,
+    ) -> jobs.Job:
         payload = payload.model_copy(update={"as_of": date.today()})
-        return generate_report(cfg, actor, payload, **workflow)
+        with connect(cfg) as db:
+            job = jobs.enqueue(db, actor, payload, idempotency_key or uuid4())
+        response.headers["Location"] = f"/api/jobs/{job['job_id']}"
+        return job
+
+    @app.get("/api/jobs")
+    def queue(
+        actor: DemoUser, offset: Annotated[int, Query(ge=0)] = 0,
+        limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    ) -> jobs.QueuePage:
+        with connect(cfg) as db:
+            return jobs.recent(db, offset, limit)
+
+    @app.get("/api/jobs/{job_id}")
+    def job_status(job_id: UUID, actor: DemoUser) -> jobs.Job:
+        with connect(cfg) as db:
+            return jobs.read(db, actor, job_id)
+
+    @app.get("/api/jobs/{job_id}/activity")
+    def job_activity(job_id: UUID, actor: DemoUser) -> jobs.JobActivity:
+        with connect(cfg) as db:
+            job = jobs.read(db, actor, job_id)
+            return {"job": job, "events": activity.read(db, job_id)}
 
     @app.get("/api/reports/{rid}")
     def report(rid: UUID, actor: DemoUser) -> Report:

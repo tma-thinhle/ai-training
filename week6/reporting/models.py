@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..jira.analysis import Issue
 
 SNAPSHOT_DATE = date(2026, 12, 15)
+DemoScenario = Literal["jira-retry", "jira-unavailable", "retrieval-partial"]
 
 
 class Model(BaseModel):
@@ -17,6 +18,7 @@ class Generate(Model):
     project_id: str = Field(pattern=r"^[A-Z]{1,20}$")
     sprint_id: int = Field(strict=True, gt=0, le=100000)
     as_of: date = Field(default_factory=date.today)
+    demo_scenario: DemoScenario | None = None
 
 
 class Item(Model):
@@ -48,8 +50,9 @@ class Reject(Action):
 
 
 class Edit(Action):
-    expected_state: Literal["draft", "awaiting_review", "approved", "rejected"]
+    expected_state: Literal["draft", "rejected"]
     sections: Sections
+    title: str | None = Field(default=None, min_length=1, max_length=160)
 
 
 class Finding(Issue):
@@ -75,6 +78,7 @@ class StepEvidence(Model):
     result: str
     notes: list[str] | None = None
     count: int | None = None
+    sources_by_issue: dict[str, list[str]] | None = None
 
 
 class Report(Model):
@@ -83,6 +87,7 @@ class Report(Model):
     project_id: str
     sprint_id: int
     creator: str
+    title: str
     as_of: date
     mode: str
     revision: int

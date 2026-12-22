@@ -1,4 +1,6 @@
-from datetime import date
+from contextlib import nullcontext
+from datetime import date, datetime, UTC
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
@@ -23,11 +25,17 @@ def test_generate_overrides_old_input_date(monkeypatch):
     app.dependency_overrides[route.dependant.dependencies[0].call] = lambda: "alpha-pm"
     captured = []
 
-    def capture(cfg, actor, payload, **workflow):
+    def capture(db, actor, payload, request_key):
         captured.append(payload.as_of)
-        raise RuntimeError("stop before generation")
+        return dict(
+            job_id=uuid4(), requested_by=actor, project_id=payload.project_id,
+            sprint_id=payload.sprint_id, status="queued", created=datetime.now(UTC),
+            submitted_to=None, as_of=payload.as_of, report_id=None, run_id=None, error=None,
+        )
 
-    monkeypatch.setattr("week6.api.generate_report", capture)
-    with TestClient(app, raise_server_exceptions=False) as client:
-        client.post("/api/reports", json={"project_id": "ALPHA", "sprint_id": 12, "as_of": "2026-12-15"})
+    monkeypatch.setattr("week6.api.connect", lambda cfg: nullcontext())
+    monkeypatch.setattr("week6.api.jobs.enqueue", capture)
+    with TestClient(app) as client:
+        response = client.post("/api/reports", json={"project_id": "ALPHA", "sprint_id": 12, "as_of": "2026-12-15"})
+    assert response.status_code == 202
     assert captured == [date.today()]

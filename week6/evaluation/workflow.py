@@ -15,6 +15,7 @@ from ..db import connect
 from ..provider import Provider
 from ..reporting.models import Item
 from ..settings import ROOT, settings
+from ..worker import run_next
 
 CASE_FILE = ROOT.parent / "data/evaluation/week6_workflow_cases.json"
 CASES = json.loads(CASE_FILE.read_text(encoding="utf8"))
@@ -45,6 +46,7 @@ def run_case(number, cfg, record):
     project, sprint = case["project"], case["sprint"]
     expected = case["expected"]
     pm = project.lower() + "-pm"
+    author = "alpha-member" if project == "ALPHA" else pm
     options = {}
     if case.get("fault") == "jira_timeout":
         options["transport"] = httpx.MockTransport(jira_timeout)
@@ -54,7 +56,7 @@ def run_case(number, cfg, record):
         options["provider_factory"] = InvalidCitation
 
     steps = record["api"] = []
-    with TestClient(create_app(cfg, **options)) as client:
+    with TestClient(create_app(cfg)) as client:
 
         def request(method, path, expected=200, actor=pm, **kwargs):
             resp = client.request(method, path, headers={"X-Demo-User": actor}, **kwargs)
@@ -86,9 +88,12 @@ def run_case(number, cfg, record):
 
         start = time.monotonic()
         body = {"project_id": project, "sprint_id": sprint}
-        report = request("POST", "/api/reports", expected["generation_status"], json=body)
+        job = request("POST", "/api/reports", 202, author, json=body)
+        assert run_next(cfg, job_id=job["job_id"], **options), "Stop the external worker before running this evaluation."
+        job = request("GET", "/api/jobs/" + job["job_id"], actor=author)
+        assert job["status"] == ("failed" if expected["generation_status"] >= 400 else "ready")
         record["elapsed_ms"] = round((time.monotonic() - start) * 1000)
-        run_id = report["detail"]["run_id"] if number == 10 else report["run_id"]
+        run_id = job["run_id"]
         trace_url = "/api/runs/" + run_id
         run = record["trace"] = request("GET", trace_url)
         assert run["mode"] == "live"
@@ -101,7 +106,7 @@ def run_case(number, cfg, record):
                 assert not db.execute("SELECT 1 FROM reports WHERE run_id=%s", (run_id,)).fetchone()
             return
 
-        record["draft"] = report
+        report = record["draft"] = request("GET", "/api/reports/" + job["report_id"], actor=author)
         path = "/api/reports/" + report["id"]
         evidence = report["evidence"]
         sections = report["sections"]
@@ -113,7 +118,8 @@ def run_case(number, cfg, record):
         )
         assert report["state"] == "draft" and report["receipt"] is None
 
-        def action(name, revision=1, expected=200, actor=pm, **data):
+        def action(name, revision=1, expected=200, actor=None, **data):
+            actor = actor or (author if name == "submit" else pm)
             return request(
                 "POST",
                 path + "/" + name,
@@ -135,6 +141,7 @@ def run_case(number, cfg, record):
             return request(
                 "PATCH",
                 path,
+                actor=author,
                 json={
                     "sections": updated,
                     "expected_revision": current["revision"],
@@ -142,10 +149,12 @@ def run_case(number, cfg, record):
                 },
             )
 
+        if "summary" in expected:
+            assert sections["progress"][0]["text"] == expected["summary"]
+        for key, fields in expected.get("issues", {}).items():
+            for field, value in fields.items():
+                assert evidence["jira:" + key][field] == value
         if number == 1:
-            assert (
-                sections["progress"][0]["text"] == "10 issues Â· 2 done Â· 2 blocked Â· 8 overdue"
-            )
             assert any(key.startswith("doc:") for key in evidence)
             assert {"sprint", "documents", "analysis", "draft"} <= {
                 step["name"] for step in run["steps"] if step["outcome"] == "ok"
@@ -173,19 +182,27 @@ def run_case(number, cfg, record):
             action("send", expected=409)
         elif number == 7:
             action("submit")
+            request(
+                "PATCH",
+                path,
+                409,
+                author,
+                json={"expected_revision": 1, "expected_state": "draft", "sections": sections},
+            )
             rejected = action("reject", reason="Clarify readiness.")
             assert rejected["state"] == "rejected"
             assert edit(rejected)["revision"] == 2
             action("submit", 2)
-            approved = action("approve", 2)
-            assert edit(approved)["revision"] == 3
+            action("reject", 2, reason="Confirm the next action.")
+            rejected = request("GET", path)
+            assert edit(rejected)["revision"] == 3
             action("send", 2, 409)
             action("send", 3, 409)
             action("submit", 3)
             action("approve", 3)
             receipt = action("send", 3)["receipt"]
             assert receipt == action("send", 3)["receipt"]
-        else:
+        elif number in (8, 9):
             assert run["outcome"] == "partial"
             action("submit", expected=409)
             action("send", expected=409)

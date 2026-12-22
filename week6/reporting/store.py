@@ -39,10 +39,10 @@ def save_run(db, run, sections=None, evidence=None):
     return rid
 
 
-def version(db, rid, revision, sections, actor):
+def version(db, rid, revision, sections, actor, title=""):
     db.execute(
-        "INSERT INTO report_versions(id,revision,sections,editor) VALUES(%s,%s,%s,%s)",
-        (rid, revision, Jsonb(sections.model_dump()), actor),
+        "INSERT INTO report_versions(id,revision,sections,editor,title) VALUES(%s,%s,%s,%s,%s)",
+        (rid, revision, Jsonb(sections.model_dump()), actor, title),
     )
 
 
@@ -59,21 +59,24 @@ def lookup(db, actor, rid, lock=False):
 def read(db, actor, rid):
     row, _, role = lookup(db, actor, rid)
     details = db.execute(
-        """SELECT sprint_id,as_of,mode,warnings,sections FROM runs,report_versions
+        """SELECT sprint_id,as_of,mode,warnings,sections,title FROM runs,report_versions
         WHERE run_id=%s AND id=%s AND revision=%s""",
         (row["run_id"], rid, row["revision"]),
     ).fetchone()
     actions = [
         name
         for name, (state, _) in TRANSITIONS.items()
-        if row["complete"] and row["state"] == state and (name == "submit" or role == "pm")
+        if row["complete"]
+        and row["state"] == state
+        and (actor == row["creator"] if name == "submit" else role == "pm")
     ]
-    if role == "pm" and row["state"] != "sent":
+    if row["state"] in ("draft", "rejected"):
         actions.append("edit")
     history = db.execute(
         "SELECT * FROM review_events WHERE id=%s ORDER BY event_id", (rid,)
     ).fetchall()
     receipt = db.execute("SELECT * FROM send_receipts WHERE id=%s", (rid,)).fetchone()
+    details["title"] = details["title"] or f"{row['project_id']} weekly status — {details['as_of']}"
     return {**row, **details, "actions": actions, "history": history, "receipt": receipt}
 
 
@@ -81,26 +84,37 @@ def change(db, actor, rid, action, payload):
     report, actor, role = lookup(db, actor, rid, True)
     state = report["state"]
     rev = report["revision"]
-    if action != "submit" and role != "pm":
+    if action == "submit" and actor != report["creator"]:
+        raise HTTPException(403, "Only the report creator can submit.")
+    if action not in ("edit", "submit") and role != "pm":
         raise HTTPException(403, "Project PM required.")
     if payload.expected_revision != rev:
-        raise HTTPException(409, "Revision changed. Reload the report.")
+        raise HTTPException(409, "The report has a newer revision.")
     if action == "send" and state == "sent":
         return read(db, actor, rid)
     if action == "edit":
-        if state == "sent" or payload.expected_state != state:
-            raise HTTPException(409, "State changed. Reload the report.")
-        original = db.execute(
-            "SELECT sections FROM report_versions WHERE id=%s AND revision=1", (rid,)
+        if state not in ("draft", "rejected") or payload.expected_state != state:
+            raise HTTPException(409, "Editing is locked during review and after approval.")
+        current = db.execute(
+            "SELECT title,sections FROM report_versions WHERE id=%s AND revision=%s", (rid, rev)
         ).fetchone()
         try:
             validate(
-                payload.sections, report["evidence"], Sections.model_validate(original["sections"])
+                payload.sections,
+                report["evidence"],
+                Sections.model_validate(current["sections"]),
             )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
         rev += 1
-        version(db, rid, rev, payload.sections, actor)
+        version(
+            db,
+            rid,
+            rev,
+            payload.sections,
+            actor,
+            payload.title if payload.title is not None else current["title"],
+        )
         target = "draft"
     else:
         required, target = TRANSITIONS[action]

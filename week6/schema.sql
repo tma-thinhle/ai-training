@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS report_versions (
  id uuid REFERENCES reports, revision int, sections jsonb NOT NULL, editor text REFERENCES users NOT NULL,
  created timestamptz DEFAULT now(), PRIMARY KEY(id,revision)
 );
+ALTER TABLE report_versions ADD COLUMN IF NOT EXISTS title text NOT NULL DEFAULT '';
 CREATE TABLE IF NOT EXISTS review_events (
  event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, id uuid NOT NULL, revision int NOT NULL,
  actor text REFERENCES users NOT NULL, previous text NOT NULL, state text NOT NULL, action text NOT NULL,
@@ -39,3 +40,23 @@ CREATE TABLE IF NOT EXISTS send_receipts (
  destination text NOT NULL DEFAULT 'Local simulation', created timestamptz DEFAULT now(),
  PRIMARY KEY(id,revision), FOREIGN KEY(id,revision) REFERENCES report_versions
 );
+CREATE TABLE IF NOT EXISTS report_jobs (
+ job_id uuid PRIMARY KEY, requested_by text REFERENCES users NOT NULL,
+ project_id text REFERENCES projects NOT NULL, sprint_id int NOT NULL, as_of date NOT NULL,
+ request_key uuid NOT NULL, status text NOT NULL DEFAULT 'queued'
+   CHECK(status IN ('queued','running','ready','failed')),
+ report_id uuid UNIQUE REFERENCES reports, run_id uuid REFERENCES runs, error text,
+ created timestamptz NOT NULL DEFAULT clock_timestamp(), started timestamptz, finished timestamptz,
+ UNIQUE(requested_by,request_key)
+);
+CREATE INDEX IF NOT EXISTS report_jobs_waiting ON report_jobs(created,job_id) WHERE status='queued';
+CREATE INDEX IF NOT EXISTS report_jobs_recent ON report_jobs(created DESC,job_id DESC);
+ALTER TABLE report_jobs ADD COLUMN IF NOT EXISTS demo_scenario text;
+CREATE TABLE IF NOT EXISTS report_job_events (
+ event_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ job_id uuid NOT NULL REFERENCES report_jobs ON DELETE CASCADE,
+ run_id uuid,
+ created timestamptz NOT NULL DEFAULT clock_timestamp(),
+ stage text NOT NULL, outcome text NOT NULL, details jsonb NOT NULL
+);
+CREATE INDEX IF NOT EXISTS report_job_events_job ON report_job_events(job_id,event_id);

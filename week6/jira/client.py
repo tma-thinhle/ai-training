@@ -8,7 +8,7 @@ from .analysis import Issue
 
 
 class Jira:
-    def __init__(self, origin: str, project: str, deadline: float, steps: list, transport=None):
+    def __init__(self, origin: str, project: str, deadline: float, steps: list, transport=None, on_step=None):
         url = urlsplit(origin)
         if (
             not url.hostname
@@ -32,6 +32,7 @@ class Jira:
         self.deadline = deadline
         self.project = project
         self.steps = steps
+        self.on_step = on_step
 
     def sprint(self, sprint: int):
         return self._read(f"/projects/{self.project}/sprints/{sprint}/issues", sprint=sprint)
@@ -54,18 +55,27 @@ class Jira:
             try:
                 remaining = self.deadline - start
                 if remaining <= 0:
+                    step["error_code"] = "deadline_exceeded"
                     raise ConnectionError
                 with self.http.stream("GET", path, timeout=min(5, remaining)) as response:
                     if response.status_code in (401, 403):
+                        step["error_code"] = "access_denied"
                         raise PermissionError
                     if response.status_code in (429, 502, 503, 504):
+                        step["error_code"] = "jira_rate_limited" if response.status_code == 429 else "jira_unavailable"
+                        step["http_status"] = response.status_code
                         raise httpx.ReadTimeout("Transient")
                     if response.status_code != 200:
+                        step.update(error_code="jira_response_error", http_status=response.status_code)
                         raise ConnectionError
                     raw = bytearray()
                     for part in response.iter_bytes(chunk_size=8192):
                         raw.extend(part)
-                        if len(raw) > 256000 or time.monotonic() > self.deadline:
+                        if len(raw) > 256000:
+                            step["error_code"] = "invalid_jira_response"
+                            raise ConnectionError
+                        if time.monotonic() > self.deadline:
+                            step["error_code"] = "deadline_exceeded"
                             raise ConnectionError
                 issues = (
                     [Issue.model_validate_json(raw)]
@@ -73,6 +83,7 @@ class Jira:
                     else TypeAdapter(list[Issue]).validate_json(raw)
                 )
                 if len({item.issue_key for item in issues}) != len(issues):
+                    step["error_code"] = "invalid_jira_response"
                     raise ConnectionError
                 for item in issues:
                     if (
@@ -81,16 +92,22 @@ class Jira:
                         or (key and item.issue_key != key)
                         or (sprint and item.sprint_id != sprint)
                     ):
+                        step["error_code"] = "access_denied"
                         raise PermissionError
                 step.update(outcome="ok", count=len(issues), sources=[i.issue_key for i in issues])
                 return issues
-            except (httpx.NetworkError, httpx.TimeoutException):
-                if attempt == 3:
+            except (httpx.NetworkError, httpx.TimeoutException) as error:
+                step.setdefault("error_code", "jira_timeout" if isinstance(error, httpx.TimeoutException) else "jira_network_error")
+                delay = 0.1 * attempt
+                if attempt == 3 or time.monotonic() + delay >= self.deadline:
                     raise ConnectionError from None
-                step["outcome"] = "retry"
-                time.sleep(0.1 * attempt)
+                step.update(outcome="retry", retry_in_ms=round(delay * 1000))
             except (ValueError, httpx.HTTPError):
+                step["error_code"] = "invalid_jira_response"
                 raise ConnectionError from None
             finally:
                 step["duration_ms"] = round((time.monotonic() - start) * 1000)
                 self.steps.append(step)
+                if self.on_step is not None:
+                    self.on_step(step)
+            time.sleep(delay)
