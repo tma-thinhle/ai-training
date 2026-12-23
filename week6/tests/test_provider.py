@@ -11,8 +11,10 @@ from week6.settings import Settings
 def test_provider_contract():
     def embed(**kwargs):
         assert kwargs["model"] == "text-embedding-3-small"
+        assert kwargs["input"] == ["contract", "deployment", "rollback"]
         return SimpleNamespace(
-            data=[SimpleNamespace(embedding=[1.0] * 1536, index=0)], usage=SimpleNamespace(prompt_tokens=3)
+            data=[SimpleNamespace(embedding=[float(index)] * 1536, index=index) for index in (2, 0, 1)],
+            usage=SimpleNamespace(prompt_tokens=3),
         )
 
     def compose(**kwargs):
@@ -39,7 +41,9 @@ def test_provider_contract():
         outputs=500,
     )
     provider = Provider(cfg, time.monotonic() + 10, client, list)
-    assert len(provider.embed(["query"])[0]) == 1536
+    assert provider.embed(["contract", "deployment", "rollback"]) == [
+        [float(index)] * 1536 for index in range(3)
+    ]
     assert provider.compose({}).actions == []
     assert provider.usage["actual_input"] == 21 and provider.usage["actual_output"] == 5
     with pytest.raises(ValueError):

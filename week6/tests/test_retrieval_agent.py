@@ -1,15 +1,17 @@
 import json
 from dataclasses import replace
 from datetime import date
+from contextlib import nullcontext
 from types import SimpleNamespace
 
 import httpx
 import pytest
 from openai import OpenAI
+from pydantic import ValidationError
 
 from week6.auth import DEMO_USERS
 from week6.db import connect, init
-from week6.documents import agent
+from week6.documents import agent, search
 from week6.documents.ingest import ingest
 from week6.provider import Provider
 from week6.reporting.models import Generate
@@ -24,8 +26,8 @@ def vector(dimension):
     return result
 
 
-def query(keys, text, refs=None):
-    return dict(issue_keys=keys, query=text, doc_refs=refs or [])
+def query(keys, text):
+    return dict(issue_keys=keys, query=text)
 
 
 def issue(number, blocker):
@@ -65,7 +67,10 @@ def indexed_lab(monkeypatch):
         ("RET-03", "# Rollback\nConfirm the release rollback checkpoint.", 1),
         ("RET-04", "# Deploy checklist\nConfirm the traffic canary.", 1),
         ("RET-05", "# Deploy approval\nThe release coordinator checks the deployment checklist.", 1),
-        ("RET-06", "# Storage migration\nUse the backup procedure before migrating storage.", 3),
+        ("RET-06", "# Rollback checklist\nIdentify the release owner.\n\n"
+                   "## Before deploying\nRecord the change window.\n\n"
+                   "## Monitoring\nWatch the staging dashboard.\n\n"
+                   "## Rollback criteria\nRoll back if data integrity checks fail.", 4),
         ("RET-07", "# Identity rollout\nStage the migration through a pilot group.", 2),
     ]
     with connect(cfg) as db:
@@ -76,11 +81,18 @@ def indexed_lab(monkeypatch):
             ("RET-00X", "# Foreign document\nForeign rollout details.", 1),
         ]:
             ingest(db, [dict(
-                doc_id=doc_id, body=body, title=doc_id, source=f"docs/{doc_id}.md",
+                doc_id=doc_id, body=body, title=doc_id,
+                source="docs/rollback-checklist.md" if doc_id == "RET-06" else f"docs/{doc_id}.md",
                 project_id="BETA" if doc_id == "RET-00X" else "RETRIEVAL",
                 approved=doc_id != "RET-00", effective="2099-01-01" if doc_id == "RET-00F" else "2020-01-01",
             )])
             db.execute("UPDATE chunks SET embedding=%s::vector WHERE doc_id=%s", (str(vector(dimension)), doc_id))
+        target = db.execute(
+            """UPDATE chunks SET embedding=%s::vector
+            WHERE doc_id='RET-06' AND excerpt LIKE '%%data integrity checks fail%%'
+            RETURNING position""", (str(vector(3)),),
+        ).fetchone()
+        assert target["position"] >= 2
         raw = db.execute("""SELECT body,excerpt,start_char,end_char FROM chunks JOIN documents USING(doc_id)
                              WHERE doc_id='RET-01' ORDER BY position""").fetchall()
         assert len(raw) == 2
@@ -92,7 +104,7 @@ def test_generate_multi_query_report_and_approve(indexed_lab):
     keys = [f"RETRIEVAL-{i}" for i in range(1, 7)]
     findings = [issue(index, blocker) for index, blocker in enumerate([
         "Awaiting contract verification", "Awaiting the same contract", "Deployment readiness",
-        "Follow docs/RET-06.md", "Identity rollout plan unknown", "Vendor contact unavailable",
+        "Follow docs/rollback-checklist.md", "Identity rollout plan unknown", "See docs/RET-08.md",
     ], start=1)]
     embed_batches = []
     decisions = []
@@ -100,7 +112,10 @@ def test_generate_multi_query_report_and_approve(indexed_lab):
     def model(request):
         body = json.loads(request.content)
         if request.url.path == "/v1/embeddings":
-            dimensions = {"contract verification": 0, "deployment readiness": 1, "identity rollout": 2}
+            dimensions = {
+                "contract verification": 0, "deployment readiness": 1,
+                "rollback checklist for release risks": 3, "identity rollout": 2,
+            }
             embed_batches.append(body["input"])
             return httpx.Response(200, json={
                 "model": "text-embedding-3-small", "object": "list", "usage": {"prompt_tokens": 18, "total_tokens": 18},
@@ -124,27 +139,34 @@ def test_generate_multi_query_report_and_approve(indexed_lab):
             return completion(batch=[
                 query(keys[:2], "contract verification"),
                 query(keys[2:3], "deployment readiness"),
-                query(keys[3:4], "", ["docs/RET-06.md"]),
+                query(keys[3:4], "rollback checklist for release risks"),
             ])
         if len(tool_outputs) == 1:
             returned = tool_outputs[0]["passages"]
-            assert len(returned) == 7
+            rollback_refs = tool_outputs[0]["results"][2]["refs"]
+            assert "data integrity checks fail" in returned[rollback_refs[0]]["excerpt"]
             assert not any(ref.startswith("doc:RET-00") for ref in returned)
             assert sum(ref.startswith("doc:RET-01:") for ref in returned) == 2
             return completion(batch=[
                 query(keys[4:5], "identity rollout"),
-                query(keys[5:6], "", ["docs/RET-06.md"]),
+                query(["UNKNOWN-1"], "outside sprint findings"),
             ])
 
         assert "tools" not in body
         by_issue = {
-            key: [ref for ref in hit["refs"] if key != keys[4] or ref.startswith("doc:RET-07:")]
+            key: [
+                ref for ref in hit["refs"]
+                if key not in (keys[3], keys[4])
+                or ref.startswith("doc:RET-06:" if key == keys[3] else "doc:RET-07:")
+            ]
             for output in tool_outputs for hit in output["results"] for key in hit["issue_keys"]
         }
         assert tool_outputs[1]["skipped_queries"] == 1
         return completion(content={"sources_by_issue": [
             {"issue_key": key, "refs": refs} for key, refs in by_issue.items()
-        ] + [{"issue_key": keys[5], "refs": by_issue[keys[3]]}], "gaps": []})
+        ] + [{"issue_key": keys[5], "refs": by_issue[keys[3]]}], "gaps": [
+            {"issue_keys": [keys[5]], "missing_evidence": "No evidence topic is given beyond the document ID."},
+        ]})
 
     with httpx.Client(transport=httpx.MockTransport(model)) as http:
         sdk = OpenAI(api_key="fake", http_client=http, max_retries=0)
@@ -161,7 +183,10 @@ def test_generate_multi_query_report_and_approve(indexed_lab):
             assert len(decisions) == 1
             links = decisions[0]["step:documents"]["sources_by_issue"]
             assert links[keys[0]] == links[keys[1]]
-            assert embed_batches == [["contract verification", "deployment readiness"], ["identity rollout"]]
+            assert embed_batches == [
+                ["contract verification", "deployment readiness", "rollback checklist for release risks"],
+                ["identity rollout"],
+            ]
             trace = client.get("/api/runs/" + report["run_id"]).json()
             search_step = next(step for step in trace["steps"] if step["name"] == "documents")
             assert search_step["agent_turns"] == 3 and sum(batch["queries"] for batch in search_step["batches"]) == 4
@@ -233,13 +258,61 @@ def test_agent_bounds_search_and_validates_issue_sources(monkeypatch, failure):
         assert len(executed) == 2 and result.batches[-1]["outcome"] == "failed"
 
 
-def test_follow_up_can_reference_a_document_previously_offered_for_that_issue():
-    first, second = (issue(index, "Need a source") for index in (1, 2))
-    findings = {row["issue_key"]: row for row in (first, second)}
-    candidates = {"doc:NOTE:v1:0": {"doc_id": "NOTE", "source": "docs/NOTE.md"}}
-    offered = {first["issue_key"]: set(candidates)}
-    same_issue = agent.Query(**query([first["issue_key"]], "", list(candidates)))
-    assert agent.resolve_query(same_issue, findings, candidates, offered).doc_refs == ["NOTE"]
-    different_issue = agent.Query(**query([second["issue_key"]], "", list(candidates)))
-    with pytest.raises(ValueError, match="earlier results"):
-        agent.resolve_query(different_issue, findings, candidates, offered)
+@pytest.mark.parametrize("text", ["", "   "])
+def test_search_query_requires_text(text):
+    with pytest.raises(ValidationError, match="at least 1 character"):
+        agent.Query(**query(["RETRIEVAL-1"], text))
+
+
+def test_agent_can_return_gap_without_search_for_opaque_document_ref():
+    finding = {**issue(1, "See docs/RET-08.md"), "summary": "Follow up", "blocked": True}
+    key = finding["issue_key"]
+
+    def turn(messages, schema, tools):
+        assert tools
+        payload = json.loads(messages[-1]["content"])
+        assert payload["findings"][0]["blocker"] == "See docs/RET-08.md"
+        return reply(selection={
+            "sources_by_issue": [],
+            "gaps": [{"issue_keys": [key], "missing_evidence": "The linked document has no clear topic."}],
+        })
+
+    result = agent.retrieve(
+        None, "retrieval-pm", Generate(project_id="RETRIEVAL", sprint_id=12),
+        [finding], SimpleNamespace(retrieval_turn=turn),
+        search_batch=lambda *args: pytest.fail("A ref-only gap requires no search"),
+    )
+    assert result.turns == 1 and not result.failed
+    assert result.batches == [] and result.documents == {}
+    assert [gap.issue_keys for gap in result.gaps] == [[key]]
+
+
+def test_semantic_batch_embeds_once_and_queries_each_vector(monkeypatch):
+    calls = []
+    embeddings = [[1.0], [2.0], [3.0]]
+
+    def execute(sql, params):
+        calls.append((sql, params))
+        if sql.startswith("SELECT 1"):
+            return SimpleNamespace(fetchone=lambda: None)
+        chunk_id = str(len(calls) - 1)
+        return SimpleNamespace(fetchall=lambda: [
+            {"chunk_id": chunk_id, "effective": date(2026, 1, 1)},
+        ])
+
+    def embed(texts, *, keep_requests):
+        calls.append(("embed", texts, keep_requests))
+        return embeddings
+
+    monkeypatch.setattr(search, "connect", lambda cfg: nullcontext(SimpleNamespace(execute=execute)))
+    texts = ["contract verification", "deployment readiness", "rollback checklist"]
+    request = Generate(project_id="RETRIEVAL", sprint_id=12)
+    queries = [agent.Query(**query(["RETRIEVAL-1"], text)) for text in texts]
+    results = search.search_documents(None, "retrieval-pm", request, queries, SimpleNamespace(embed=embed))
+    assert calls[1] == ("embed", texts, 2)
+    selects = calls[2:]
+    assert len(selects) == 3
+    for (sql, params), vector in zip(selects, embeddings, strict=True):
+        assert "c.embedding <=>" in sql and "d.approved" in sql and "d.effective<=" in sql
+        assert params == (str(vector), "retrieval-pm", "RETRIEVAL", request.as_of, search.BOILERPLATE, 3)
+    assert [list(result) for result in results] == [["doc:2"], ["doc:3"], ["doc:4"]]

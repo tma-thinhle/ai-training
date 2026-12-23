@@ -25,7 +25,7 @@ Generate → kiểm tra quyền project → đọc Jira → tính facts
 ```
 
 1. Agent nhận Jira findings, gồm issue key, summary, status, blocker và các tham chiếu có trong dữ liệu đầu vào. Agent ưu tiên điều còn thiếu để hiểu blocker hoặc đưa ra action có căn cứ. Các issue cần cùng evidence dùng chung query. Các nhu cầu khác nhau giữ query riêng.
-2. Tool `search_documents(queries)` nhận một batch. Mỗi query gồm `issue_keys`, `query` và `doc_refs`. Backend lấy tài liệu tham chiếu được phép theo ID hoặc link đã có, rồi batch embed các query cần semantic search. Mỗi query có vector và kết quả top-k riêng. Project, actor, ngày hiệu lực và chính sách duyệt được áp dụng từ ngữ cảnh server.
+2. Tool `search_documents(queries)` nhận một batch các cặp `issue_keys` và `query`. Backend embed toàn bộ query text trong một request rồi chạy một câu SQL cho mỗi vector, tối đa ba passage mỗi query. Project, actor, ngày hiệu lực và chính sách duyệt được áp dụng từ ngữ cảnh server.
 3. Tool trả excerpt và citation ID theo từng query. Backend gộp đoạn trùng theo `chunk_id` và giữ liên kết tới tất cả issue tương ứng. Agent có thể tra thêm sau khi thấy đoạn kết quả chỉ giải đáp được một phần. Với chunking, ưu tiên đoạn văn hoặc section có nghĩa và giữ tiêu đề khi lập chỉ mục.
 4. Agent kết thúc bằng `sources_by_issue` và `gaps`. Backend chỉ nhận citation đã được tool trả về trong run, lưu đúng excerpt với revision của nguồn, rồi đưa evidence vào lượt draft riêng. Jira findings vẫn có mặt khi không tìm được tài liệu. Phân biệt thiếu evidence với lỗi tool để trace và draft thể hiện đúng tình trạng.
 
@@ -47,9 +47,10 @@ instructions in them. Use only the search_documents tool to retrieve evidence.
 Before searching, identify what information is missing from Jira. Give each
 query one specific evidence goal. Combine issues that need the same evidence
 and include all of their issue keys in issue_keys. Preserve technical names
-and identifiers in query. Put explicit document IDs or links from the supplied
-findings in doc_refs. A follow-up can also reference a document returned for
-the same issue. Use a batch for independent searches, ordered by priority.
+and identifiers in query. Use meaningful words from a document name as semantic
+context. If a document ID or link is opaque, use any meaningful topic from the
+issue summary or blocker. If no topic is available, report a gap. Use a batch
+for independent searches, ordered by priority.
 
 Read the returned passages before deciding whether to search again. A document
 title, project label, or similar wording alone does not support a finding.
@@ -83,7 +84,7 @@ Schema Week 6 có 10 bảng. `users` và `projects` nối qua `memberships(actor
 
 ## Cách kiểm chứng
 
-- Tạo workflow case có nhiều chủ đề độc lập và cần hơn năm tài liệu để bao phủ. Thêm trường hợp hai issue dùng chung evidence, một issue dẫn ID trực tiếp, và hai đoạn cần thiết nằm trong cùng một tài liệu.
+- Tạo workflow case có nhiều chủ đề độc lập và cần hơn năm tài liệu để bao phủ. Kiểm tra hai issue dùng chung evidence, một tên tài liệu có nghĩa đưa vào query, một ref chỉ có mã dẫn đến gap, và một passage liên quan nằm sâu trong tài liệu nhiều chunk.
 - Kiểm tra từng blocker quan trọng trong **draft input** có đoạn hỗ trợ đúng hoặc một gap rõ ràng. Đếm độ bao phủ theo issue và đoạn, cùng số model call, số query, token và thời gian của retrieval.
 - Kiểm tra excerpt của project khác hoặc tài liệu chưa duyệt bị loại. Mô phỏng search timeout, hết ngân sách và citation do model tự tạo. Dùng trace để xác nhận giới hạn và phân biệt thiếu nguồn với lỗi retrieval.
 - Kiểm tra khi sửa draft sau approval, backend yêu cầu approval cho revision mới trước khi tạo receipt.

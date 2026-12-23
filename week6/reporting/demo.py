@@ -41,7 +41,6 @@ class DemoProvider:
             batch = SearchBatch(queries=[{
                 "issue_keys": keys,
                 "query": finding["summary"][:600] if finding else "Project context",
-                "doc_refs": [],
             }])
             call = SimpleNamespace(id=f"demo-search-{len(results) + 1}", function=SimpleNamespace(
                 name="search_documents", arguments=batch.model_dump_json(), parsed_arguments=batch,

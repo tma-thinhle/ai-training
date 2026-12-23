@@ -10,40 +10,28 @@ CHUNKS_PER_QUERY = 3
 
 
 def search_documents(cfg, actor, request, queries, provider):
+    if not queries:
+        return []
     scope = (actor, request.project_id, request.as_of, BOILERPLATE)
-    results = [[] for _ in queries]
-    semantic = []
     with connect(cfg) as db:
-        for index, query in enumerate(queries):
-            for ref in dict.fromkeys(query.doc_refs):
-                rows = db.execute(
-                    f"""SELECT {FIELDS} {SCOPE} {PASSAGES}
-                    AND (d.doc_id=%s OR d.source=%s)
-                    ORDER BY ts_rank_cd(to_tsvector('simple', c.excerpt),
-                        plainto_tsquery('simple', %s)) DESC, c.position, c.chunk_id LIMIT 2""",
-                    (*scope, ref, ref, query.query),
-                ).fetchall()
-                results[index].extend(rows)
-            if query.query and not results[index]:
-                semantic.append(index)
-        if semantic and db.execute(
+        if db.execute(
             "SELECT 1 " + SCOPE + PASSAGES + " AND c.embedding IS NULL LIMIT 1", scope
         ).fetchone():
             raise ConnectionError("Approved project documents need embeddings.")
 
-    if semantic:
-        vectors = provider.embed([queries[index].query for index in semantic], keep_requests=2)
-        with connect(cfg) as db:
-            for index, vector in zip(semantic, vectors, strict=True):
-                results[index] = db.execute(
-                    f"""SELECT * FROM (
-                        SELECT DISTINCT ON (c.excerpt) {FIELDS}, c.embedding <=> %s::vector AS distance
-                        {SCOPE} {PASSAGES} AND c.embedding IS NOT NULL
-                        ORDER BY c.excerpt, distance, c.chunk_id
-                    ) passages ORDER BY distance, chunk_id LIMIT %s""",
-                    (str(vector), *scope, CHUNKS_PER_QUERY),
-                ).fetchall()
-    return [passages(rows) for rows in results]
+    vectors = provider.embed([query.query for query in queries], keep_requests=2)
+    with connect(cfg) as db:
+        return [
+            passages(db.execute(
+                f"""SELECT * FROM (
+                    SELECT DISTINCT ON (c.excerpt) {FIELDS}, c.embedding <=> %s::vector AS distance
+                    {SCOPE} {PASSAGES} AND c.embedding IS NOT NULL
+                    ORDER BY c.excerpt, distance, c.chunk_id
+                ) passages ORDER BY distance, chunk_id LIMIT %s""",
+                (str(vector), *scope, CHUNKS_PER_QUERY),
+            ).fetchall())
+            for _, vector in zip(queries, vectors, strict=True)
+        ]
 
 
 def passages(rows):
