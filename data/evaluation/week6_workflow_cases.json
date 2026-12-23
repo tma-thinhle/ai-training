@@ -113,9 +113,8 @@
     "sprint": 12,
     "title": "Jira timeout",
     "expected": {
-      "generation_status": 200,
-      "complete": false,
-      "outcome": "partial"
+      "generation_status": 503,
+      "outcome": "failed"
     },
     "fault": "jira_timeout"
   },

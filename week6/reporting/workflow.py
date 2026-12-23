@@ -65,26 +65,27 @@ def generate_report(
 
     failure_code = "generation_failed"
     try:
-        provider = provider_factory(cfg, deadline)
         jira = Jira(cfg.jira, request.project_id, deadline, steps, transport,
                     on_step=jira_step if activity is not None else None)
-        linked = []
-        gaps = []
         emit("jira", "running")
         try:
-            issues = [i.finding(request.as_of) for i in jira.sprint(request.sprint_id)]
+            try:
+                sprint = jira.sprint(request.sprint_id)
+            except ConnectionError:
+                failure_code = steps[-1]["error_code"]
+                warnings.append("Could not read the Jira sprint. Try generation again.")
+                raise
+            issues = [i.finding(request.as_of) for i in sprint]
             linked, gaps = dependencies(issues, request.project_id, jira.detail, request.as_of)
-        except ConnectionError:
-            issues = None
-            warnings.append("Jira unavailable")
         finally:
             jira.http.close()
+        provider = provider_factory(cfg, deadline)
         before = clock()
         retrieval = None
         documents_failed = False
         emit("documents", "running")
         try:
-            args = (cfg, actor, request, None if issues is None else issues + linked, provider)
+            args = (cfg, actor, request, issues + linked, provider)
             if search is retrieve:
                 result = retrieve(*args, search_batch=search_batch,
                                   on_batch=document_batch if activity is not None else None)
@@ -123,17 +124,13 @@ def generate_report(
             record("documents", before, "failed", error_code=code)
         if documents_failed:
             warnings.append("Document search incomplete. Verified passages are included." if docs else "Document retrieval unavailable")
-        if issues is None and docs is None:
-            failure_code = "no_evidence"
-            warnings.append("Jira and document retrieval unavailable. Try generation again.")
-            raise ConnectionError
         before = clock()
-        evidence = {"jira:" + i["issue_key"]: i for i in (issues or []) + linked}
+        evidence = {"jira:" + i["issue_key"]: i for i in issues + linked}
         evidence.update(docs or {})
         evidence["step:sprint"] = {
-            "result": "unavailable" if issues is None else "snapshot",
+            "result": "snapshot",
             "notes": gaps,
-            "count": len(issues) if issues is not None else None,
+            "count": len(issues),
         }
         evidence["step:documents"] = {
             "result": "unavailable" if docs is None else "partial" if documents_failed else "retrieved",
@@ -163,7 +160,7 @@ def generate_report(
             failure_code = "deadline_exceeded"
             raise TimeoutError
         run.update(
-            outcome="partial" if issues is None or documents_failed or docs is None or gaps else "ok",
+            outcome="partial" if documents_failed or docs is None or gaps else "ok",
             duration_ms=round((clock() - start) * 1000),
         )
         warnings.extend(gaps)

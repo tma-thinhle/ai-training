@@ -98,6 +98,17 @@ def run_case(number, cfg, record):
         run = record["trace"] = request("GET", trace_url)
         assert run["mode"] == "live"
         assert record["elapsed_ms"] < 120000
+        if number == 8:
+            assert run["outcome"] == expected["outcome"]
+            assert job["report_id"] is None
+            assert [(step["name"], step["outcome"], step["error_code"]) for step in run["steps"]] == [
+                ("sprint", "retry", "jira_timeout"),
+                ("sprint", "retry", "jira_timeout"),
+                ("sprint", "failed", "jira_timeout"),
+            ]
+            with connect(cfg) as db:
+                assert not db.execute("SELECT 1 FROM reports WHERE run_id=%s", (run_id,)).fetchone()
+            return
         if number == 10:
             assert run["outcome"] == "failed" and run["steps"][-1]["name"] == "draft"
             assert run["steps"][-1]["outcome"] == "failed"
@@ -202,20 +213,15 @@ def run_case(number, cfg, record):
             action("approve", 3)
             receipt = action("send", 3)["receipt"]
             assert receipt == action("send", 3)["receipt"]
-        elif number in (8, 9):
+        elif number == 9:
             assert run["outcome"] == "partial"
             action("submit", expected=409)
             action("send", expected=409)
-            if number == 8:
-                attempts = [step["outcome"] for step in run["steps"] if step["name"] == "sprint"]
-                assert attempts == ["retry", "retry", "failed"]
-                assert any(key.startswith("doc:") for key in evidence)
-            else:
-                assert any(
-                    step["name"] == "documents" and step["outcome"] == "failed"
-                    for step in run["steps"]
-                )
-                assert any(key.startswith("jira:") for key in evidence)
+            assert any(
+                step["name"] == "documents" and step["outcome"] == "failed"
+                for step in run["steps"]
+            )
+            assert any(key.startswith("jira:") for key in evidence)
 
         final = request("GET", path)
         record["review"] = {

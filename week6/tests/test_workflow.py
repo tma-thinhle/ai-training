@@ -16,7 +16,7 @@ from week6.worker import run_next
 
 from .support import (
     complete_job, completed_report, fake_provider, fixture_search, prepare,
-    query_timeout, relay, session, timeout,
+    relay, session, timeout,
 )
 
 BODY = {"project_id": "ALPHA", "sprint_id": 12}
@@ -136,7 +136,7 @@ def test_queue_is_shared_and_only_one_worker_claims_job(lab):
 
 @pytest.mark.parametrize(("scenario", "jira_outcomes", "batch_outcomes"), [
     ("jira-retry", ["retry", "ok"], ["ok"]),
-    ("jira-unavailable", ["retry", "retry", "failed"], ["ok"]),
+    ("jira-unavailable", ["retry", "retry", "failed"], []),
     ("retrieval-partial", ["ok"], ["ok", "failed"]),
 ])
 def test_demo_job_activity(lab, monkeypatch, scenario, jira_outcomes, batch_outcomes):
@@ -156,15 +156,22 @@ def test_demo_job_activity(lab, monkeypatch, scenario, jira_outcomes, batch_outc
 
     result = client.get(path).json()
     job, events = result["job"], result["events"]
-    assert job["status"] == "ready" and job["demo_scenario"] == scenario
-    partial = scenario != "jira-retry"
+    failed = scenario == "jira-unavailable"
+    partial = scenario == "retrieval-partial"
+    assert job["status"] == ("failed" if failed else "ready")
+    assert job["demo_scenario"] == scenario
     assert job["partial"] == partial
     assert [event["outcome"] for event in events if event["stage"] == "job"] == [
-        "queued", "running", "partial" if partial else "ok",
+        "queued", "running", "failed" if failed else "partial" if partial else "ok",
     ]
     assert [event["outcome"] for event in events if event["stage"] == "jira_sprint"] == jira_outcomes
     assert [event["outcome"] for event in events if event["stage"] == "document_batch"] == batch_outcomes
     assert events[-1]["run_id"] == job["run_id"]
+    if failed:
+        assert job["report_id"] is None
+        assert events[-1]["details"]["error_code"] == "jira_timeout"
+        assert all(event["stage"] not in {"documents", "analysis", "draft"} for event in events)
+        return
 
     report_path = "/api/reports/" + job["report_id"]
     report = client.get(report_path).json()
@@ -361,12 +368,22 @@ def test_edit_preserves_snapshot_of_existing_revision(lab):
     assert saved["sections"] == sections
 
 
-def test_both_failed_and_scoped_trace(lab):
+def test_jira_timeout_stops_before_retrieval_and_drafting(lab):
+    def unexpected_step(*args):
+        pytest.fail("Generation must stop after the Jira sprint read fails.")
+
     client = lab.client
-    job = complete_job(client, lab.cfg, BODY, transport=httpx.MockTransport(timeout), search=query_timeout)
+    job = complete_job(
+        client, lab.cfg, BODY, transport=httpx.MockTransport(timeout),
+        search=unexpected_step, provider_factory=unexpected_step,
+    )
     assert job["status"] == "failed"
+    assert job["report_id"] is None
     run = job["run_id"]
-    assert client.get("/api/runs/" + run).json()["outcome"] == "failed"
+    trace = client.get("/api/runs/" + run).json()
+    assert trace["outcome"] == "failed"
+    assert [step["outcome"] for step in trace["steps"]] == ["retry", "retry", "failed"]
+    assert all(step["name"] == "sprint" and step["error_code"] == "jira_timeout" for step in trace["steps"])
     with connect(lab.cfg) as db:
         assert not db.execute("SELECT id FROM reports WHERE run_id=%s", (run,)).fetchone()
 
