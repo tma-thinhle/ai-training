@@ -2,6 +2,8 @@
 
 Generate a project-scoped sprint snapshot in the background and inspect its Jira and document citations. Project members can edit the draft. The author submits it for PM review. Delivery creates a local receipt. All Jira requests are read-only.
 
+[Week 6 submission](reports/submission-for-week6/README.md) · [Demo slides](presentation/index.html) · [Evaluation reports](reports/README.md)
+
 ## Start locally
 
 Run from the repository root with Python 3.11+ and the virtual environment activated. Install with `python -m pip install -r week6/requirements.txt`. The original kit Jira mock serves the 30 starter issues.
@@ -83,7 +85,7 @@ Supply `OPENAI_API_KEY`, set `WEEK6_ENABLE_MODEL_CALLS=1`, and set `WEEK6_MODEL`
 
 Existing embeddings are readable. Run `python -m week6.setup seed` and then `python -m week6.setup index` when ready to rebuild existing kit documents as section chunks with titles included in their embeddings. Index after changes to approved documents. Embeddings use `text-embedding-3-small` with 1536 dimensions.
 
-Review model-generated prose against source excerpts. Citation validation checks source IDs and protects computed facts. Model failure or invalid citations produce a failed run and a visible retry message. When one evidence source fails, a successful model call can still produce a partial draft with review blocked. The mock provides current statuses without completion timestamps.
+Review model-generated prose against source excerpts. Citation validation checks source IDs and protects computed facts. Model failure or invalid citations stop draft generation and show a retry message. When one evidence source fails, a successful model call can still produce a partial draft with review blocked. The mock provides current statuses without completion timestamps.
 
 ## Verify
 
@@ -92,4 +94,4 @@ python -B -m pytest -q -p no:cacheprovider week6/tests
 python -B -m week6.evaluation.run
 ~~~
 
-The runner uses the application index and the kit's `data/evaluation/retrieval_gold.json`. It reports Recall@5 across distinct document IDs and writes a dated JSON report. Use `--case RET-01` for a single paid query. These labels measure retrieval. The Week 6 tests cover report review and failure behavior with injected dependencies. See [submission evidence](reports/README.md).
+The runner uses the application index and the kit's `data/evaluation/retrieval_gold.json`. It reports Recall@5 across distinct document IDs and writes a dated JSON report. Use `--case RET-01` for a single paid query. These labels measure retrieval. The Week 6 tests cover report review and failure behavior with injected dependencies. See the [Week 6 submission](reports/submission-for-week6/README.md) for saved results and traces.

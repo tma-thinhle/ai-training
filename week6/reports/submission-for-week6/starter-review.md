@@ -1,6 +1,6 @@
 # Starter Jira workflow review
 
-This evaluation uses the restored original app and the kit's 30 starter issues. The first run passed 9/10 cases. After correcting the model's citation instructions, case 9 passed its targeted paid rerun, bringing the latest results to 10/10. The remaining cases retain their first-run results. [Current summary](current-summary.json) · [First run](starter-artifacts/summary.json) · [Earlier failed retry](starter-retry/case-09.json)
+This evaluation uses the restored original app and the kit's 30 starter issues. The first run passed 9/10 cases. After correcting the model's citation instructions, case 9 passed its targeted paid rerun, bringing the latest results to 10/10. The remaining cases retain their first-run results. [Current summary](current-summary.json) · [First run](starter-artifacts/summary.json) · [Earlier case 9 trace](starter-retry/case-09.json)
 
 | Case | Scenario | Outcome |
 | --- | --- | --- |
