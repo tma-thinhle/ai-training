@@ -1,0 +1,429 @@
+{
+  "suite": "retrieval_gold.json",
+  "mode": "live",
+  "total": 20,
+  "failed": 0,
+  "mean_recall_at_5": 1.0,
+  "cases": [
+    {
+      "id": "RET-01",
+      "expected": [
+        "REQ-01"
+      ],
+      "retrieved": [
+        "REQ-04",
+        "PM-03",
+        "REQ-01",
+        "TEC-05",
+        "TEC-02"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 114,
+        "actual_input": 12,
+        "actual_output": 0
+      },
+      "duration_ms": 2703
+    },
+    {
+      "id": "RET-02",
+      "expected": [
+        "REQ-02"
+      ],
+      "retrieved": [
+        "REQ-02",
+        "PM-01",
+        "PM-04",
+        "TEC-03",
+        "REQ-05"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 111,
+        "actual_input": 9,
+        "actual_output": 0
+      },
+      "duration_ms": 922
+    },
+    {
+      "id": "RET-03",
+      "expected": [
+        "REQ-03"
+      ],
+      "retrieved": [
+        "PM-02",
+        "REQ-03",
+        "TEC-04",
+        "PM-05",
+        "TEC-01"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 112,
+        "actual_input": 10,
+        "actual_output": 0
+      },
+      "duration_ms": 1141
+    },
+    {
+      "id": "RET-04",
+      "expected": [
+        "REQ-04"
+      ],
+      "retrieved": [
+        "REQ-04",
+        "REQ-01",
+        "TEC-02",
+        "PM-03",
+        "TEC-05"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 110,
+        "actual_input": 8,
+        "actual_output": 0
+      },
+      "duration_ms": 922
+    },
+    {
+      "id": "RET-05",
+      "expected": [
+        "REQ-05"
+      ],
+      "retrieved": [
+        "PM-01",
+        "TEC-03",
+        "REQ-02",
+        "REQ-05",
+        "PM-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 114,
+        "actual_input": 12,
+        "actual_output": 0
+      },
+      "duration_ms": 1046
+    },
+    {
+      "id": "RET-06",
+      "expected": [
+        "TEC-01"
+      ],
+      "retrieved": [
+        "PM-05",
+        "REQ-03",
+        "TEC-01",
+        "PM-02",
+        "TEC-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 111,
+        "actual_input": 9,
+        "actual_output": 0
+      },
+      "duration_ms": 1016
+    },
+    {
+      "id": "RET-07",
+      "expected": [
+        "TEC-02"
+      ],
+      "retrieved": [
+        "TEC-02",
+        "PM-03",
+        "REQ-01",
+        "TEC-05",
+        "REQ-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 112,
+        "actual_input": 10,
+        "actual_output": 0
+      },
+      "duration_ms": 984
+    },
+    {
+      "id": "RET-08",
+      "expected": [
+        "TEC-03"
+      ],
+      "retrieved": [
+        "PM-01",
+        "TEC-03",
+        "REQ-02",
+        "REQ-05",
+        "PM-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 110,
+        "actual_input": 8,
+        "actual_output": 0
+      },
+      "duration_ms": 1047
+    },
+    {
+      "id": "RET-09",
+      "expected": [
+        "TEC-04"
+      ],
+      "retrieved": [
+        "PM-02",
+        "TEC-04",
+        "REQ-03",
+        "PM-05",
+        "TEC-01"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 114,
+        "actual_input": 12,
+        "actual_output": 0
+      },
+      "duration_ms": 1063
+    },
+    {
+      "id": "RET-10",
+      "expected": [
+        "TEC-05"
+      ],
+      "retrieved": [
+        "TEC-02",
+        "PM-03",
+        "REQ-01",
+        "TEC-05",
+        "REQ-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 111,
+        "actual_input": 9,
+        "actual_output": 0
+      },
+      "duration_ms": 1140
+    },
+    {
+      "id": "RET-11",
+      "expected": [
+        "PM-01"
+      ],
+      "retrieved": [
+        "PM-01",
+        "REQ-02",
+        "TEC-03",
+        "PM-04",
+        "REQ-05"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 112,
+        "actual_input": 10,
+        "actual_output": 0
+      },
+      "duration_ms": 1141
+    },
+    {
+      "id": "RET-12",
+      "expected": [
+        "PM-02"
+      ],
+      "retrieved": [
+        "PM-05",
+        "TEC-01",
+        "PM-02",
+        "TEC-04",
+        "REQ-03"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 110,
+        "actual_input": 8,
+        "actual_output": 0
+      },
+      "duration_ms": 1266
+    },
+    {
+      "id": "RET-13",
+      "expected": [
+        "PM-03"
+      ],
+      "retrieved": [
+        "REQ-04",
+        "PM-03",
+        "REQ-01",
+        "TEC-05",
+        "TEC-02"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 114,
+        "actual_input": 12,
+        "actual_output": 0
+      },
+      "duration_ms": 1078
+    },
+    {
+      "id": "RET-14",
+      "expected": [
+        "PM-04"
+      ],
+      "retrieved": [
+        "REQ-02",
+        "PM-01",
+        "PM-04",
+        "TEC-03",
+        "REQ-05"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 111,
+        "actual_input": 9,
+        "actual_output": 0
+      },
+      "duration_ms": 1140
+    },
+    {
+      "id": "RET-15",
+      "expected": [
+        "PM-05"
+      ],
+      "retrieved": [
+        "PM-02",
+        "REQ-03",
+        "TEC-04",
+        "PM-05",
+        "TEC-01"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 112,
+        "actual_input": 10,
+        "actual_output": 0
+      },
+      "duration_ms": 1016
+    },
+    {
+      "id": "RET-16",
+      "expected": [
+        "REQ-01"
+      ],
+      "retrieved": [
+        "REQ-04",
+        "REQ-01",
+        "TEC-02",
+        "PM-03",
+        "TEC-05"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 110,
+        "actual_input": 8,
+        "actual_output": 0
+      },
+      "duration_ms": 1016
+    },
+    {
+      "id": "RET-17",
+      "expected": [
+        "REQ-02"
+      ],
+      "retrieved": [
+        "PM-01",
+        "TEC-03",
+        "REQ-02",
+        "REQ-05",
+        "PM-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 114,
+        "actual_input": 12,
+        "actual_output": 0
+      },
+      "duration_ms": 1000
+    },
+    {
+      "id": "RET-18",
+      "expected": [
+        "REQ-03"
+      ],
+      "retrieved": [
+        "PM-05",
+        "REQ-03",
+        "TEC-01",
+        "PM-02",
+        "TEC-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 111,
+        "actual_input": 9,
+        "actual_output": 0
+      },
+      "duration_ms": 1000
+    },
+    {
+      "id": "RET-19",
+      "expected": [
+        "REQ-04"
+      ],
+      "retrieved": [
+        "TEC-02",
+        "PM-03",
+        "REQ-01",
+        "TEC-05",
+        "REQ-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 112,
+        "actual_input": 10,
+        "actual_output": 0
+      },
+      "duration_ms": 1093
+    },
+    {
+      "id": "RET-20",
+      "expected": [
+        "REQ-05"
+      ],
+      "retrieved": [
+        "PM-01",
+        "TEC-03",
+        "REQ-02",
+        "REQ-05",
+        "PM-04"
+      ],
+      "recall_at_5": 1.0,
+      "usage": {
+        "requests": 1,
+        "estimated_input": 110,
+        "actual_input": 8,
+        "actual_output": 0
+      },
+      "duration_ms": 1125
+    }
+  ]
+}

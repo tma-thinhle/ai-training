@@ -1,0 +1,109 @@
+{
+  "matches_manifest": true,
+  "expected_documents": 15,
+  "matching_documents": 15,
+  "expected_chunks": 15,
+  "stored_chunks": 15,
+  "matching_chunks": 15,
+  "missing_chunk_ids": [],
+  "unexpected_chunk_ids": [],
+  "duplicate_chunk_ids": [],
+  "mismatched_chunks": [],
+  "documents": [
+    {
+      "doc_id": "PM-03",
+      "project_id": "ALPHA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "REQ-01",
+      "project_id": "ALPHA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "REQ-04",
+      "project_id": "ALPHA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "TEC-02",
+      "project_id": "ALPHA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "TEC-05",
+      "project_id": "ALPHA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "PM-01",
+      "project_id": "BETA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "PM-04",
+      "project_id": "BETA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "REQ-02",
+      "project_id": "BETA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "REQ-05",
+      "project_id": "BETA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "TEC-03",
+      "project_id": "BETA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "PM-02",
+      "project_id": "GAMMA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "PM-05",
+      "project_id": "GAMMA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "REQ-03",
+      "project_id": "GAMMA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "TEC-01",
+      "project_id": "GAMMA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    },
+    {
+      "doc_id": "TEC-04",
+      "project_id": "GAMMA",
+      "expected_chunks": 1,
+      "matching_chunks": 1
+    }
+  ],
+  "server_versions": {
+    "postgresql_version": "16.16 (Ubuntu 16.16-1.pgdg24.04+1)",
+    "pgvector_version": "0.8.7"
+  },
+  "prepared_chunks_fingerprint": "383b711672e8b7240ef438e6c84935a85157b9e8d6c2db260a359d8101ee9a5a"
+}

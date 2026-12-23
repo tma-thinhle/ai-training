@@ -1,0 +1,67 @@
+{
+  "id": 8,
+  "name": "Jira timeout",
+  "provider": "offline",
+  "elapsed_ms": 500,
+  "trace": {
+    "run_id": "1d8ab150-7255-49ae-bfa9-cf7460e139cb",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "offline",
+    "outcome": "partial",
+    "duration_ms": 453,
+    "steps": [
+      {
+        "name": "sprint",
+        "attempt": 1,
+        "outcome": "retry",
+        "duration_ms": 93
+      },
+      {
+        "name": "sprint",
+        "attempt": 2,
+        "outcome": "retry",
+        "duration_ms": 204
+      },
+      {
+        "name": "sprint",
+        "attempt": 3,
+        "outcome": "failed",
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 1,
+        "method": "full-text",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:W6-ALPHA-12:v1:0"
+        ],
+        "duration_ms": 46
+      },
+      {
+        "name": "analysis",
+        "count": 3,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {},
+        "attempt": 1,
+        "outcome": "offline",
+        "duration_ms": 0
+      }
+    ],
+    "warnings": [
+      "Jira unavailable"
+    ],
+    "created": "2026-12-19T05:58:06.905862+00:00"
+  },
+  "state": "draft",
+  "passed": true
+}

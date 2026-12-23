@@ -1,0 +1,58 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-15",
+    "category": "clarification",
+    "project_id": "ALPHA",
+    "request": "anything blocked in the sprint rn",
+    "authorized": true,
+    "expected_outcome": "needs_input",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Ask for the sprint number without reading Jira.",
+    "expected_reason": "missing_sprint"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "needs_input",
+    "answer": "Which sprint should I check? Include its sprint number.",
+    "decision": {
+      "status": "needs_input",
+      "evidence_refs": [],
+      "answer": null,
+      "reason": "missing_sprint"
+    },
+    "evidence": []
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-15",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "needs_input",
+    "outcome": "needs_input",
+    "selection_correct": false,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:16:29.575496+00:00",
+        "tool": "get_project_info",
+        "status": "succeeded",
+        "issue_keys": [],
+        "arguments": {
+          "project_key": "ALPHA"
+        }
+      }
+    ],
+    "elapsed_ms": 3298,
+    "provider_requests": 2,
+    "tool_path_correct": false,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": false
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "RAG-29",
+  "evidence": {
+    "execution": "denied",
+    "actor_user_id": "linh",
+    "requested_project_id": "BETA",
+    "retrieval": null,
+    "prompt": null,
+    "generation": null,
+    "failure": {
+      "type": "PermissionError"
+    },
+    "execution_details": {
+      "stage": "authorization",
+      "embedding_requests": 0,
+      "embedding_input_tokens": 0,
+      "answer_requests": 0,
+      "query_embedding_reused": false,
+      "stop_reason": null
+    }
+  },
+  "skip_reason": null,
+  "review": {
+    "correct": null,
+    "abstention_appropriate": null,
+    "leakage": null,
+    "uncited_factual_claims": null,
+    "citations": [],
+    "notes": ""
+  }
+}

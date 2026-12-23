@@ -14,5 +14,27 @@ __pycache__/
 pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
+.playwright-cli/
 .coverage
 htmlcov/
+
+# Local test runs and presentation scratch output.
+/tmp/
+/pytest-of-*/
+/.presentation-verification-*/
+
+# Week 3 local artifacts.
+week3/cache/
+.week3-backups/
+week3/presentation/
+week3/docs/
+
+# Week 4 local study notes.
+week4/docs/
+week4/.secrets/
+week4/runs/
+
+# Week 5 local notes, credentials and generated output.
+week5/docs/
+week5/.secrets/
+week5/runs/

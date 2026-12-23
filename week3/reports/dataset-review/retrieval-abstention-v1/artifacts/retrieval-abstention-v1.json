@@ -1,0 +1,667 @@
+{
+  "dataset_id": "retrieval-abstention-v1",
+  "review_date": "2026-12-03",
+  "review_kind": "offline_integrity_and_manual_design_review",
+  "input_sha256": {
+    "data\\retrieval-abstention\\manifest.json": "9d76b85361d1d75f3cce50656cc553956a11bf8a314ff7dcb282d2cf753cbb93",
+    "data\\evaluation\\retrieval_abstention_queries.json": "93869ce36801fa26c91119cfdb41d06d387d57cda0209f15366d3b7d6af9fdef",
+    "data\\evaluation\\retrieval_abstention_gold.json": "f9684cdf588ac38ab799d5050ecedc8fa1f68333a82baac4e697f9e34f788365"
+  },
+  "documents": 12,
+  "queries": 60,
+  "gold_cases": 60,
+  "evidence_spans_checked": 82,
+  "integrity_errors": [],
+  "nonunique_quote_occurrences": [],
+  "actions": {
+    "answer": 30,
+    "abstain": 24,
+    "clarify": 6
+  },
+  "splits": {
+    "calibration": {
+      "answer": 15,
+      "abstain": 12,
+      "clarify": 3
+    },
+    "held_out": {
+      "answer": 15,
+      "abstain": 12,
+      "clarify": 3
+    }
+  },
+  "groups": {
+    "alpha_access": [
+      "calibration"
+    ],
+    "alpha_release": [
+      "held_out"
+    ],
+    "beta_catalogue": [
+      "held_out"
+    ],
+    "beta_notifications": [
+      "calibration"
+    ],
+    "gamma_archive": [
+      "held_out"
+    ],
+    "gamma_reservations": [
+      "calibration"
+    ]
+  },
+  "referenced_source_overlap_between_splits": [],
+  "source_sizes_and_local_chunks": [
+    {
+      "doc_id": "RA-A01",
+      "project_id": "ALPHA",
+      "source_tokens": 470,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-A02",
+      "project_id": "ALPHA",
+      "source_tokens": 505,
+      "paragraph_chunks": 2,
+      "library_chunks": 2
+    },
+    {
+      "doc_id": "RA-A03",
+      "project_id": "ALPHA",
+      "source_tokens": 439,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-A04",
+      "project_id": "ALPHA",
+      "source_tokens": 460,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-B01",
+      "project_id": "BETA",
+      "source_tokens": 481,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-B02",
+      "project_id": "BETA",
+      "source_tokens": 462,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-B03",
+      "project_id": "BETA",
+      "source_tokens": 468,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-B04",
+      "project_id": "BETA",
+      "source_tokens": 456,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-G01",
+      "project_id": "GAMMA",
+      "source_tokens": 446,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-G02",
+      "project_id": "GAMMA",
+      "source_tokens": 545,
+      "paragraph_chunks": 2,
+      "library_chunks": 2
+    },
+    {
+      "doc_id": "RA-G03",
+      "project_id": "GAMMA",
+      "source_tokens": 427,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    },
+    {
+      "doc_id": "RA-G04",
+      "project_id": "GAMMA",
+      "source_tokens": 470,
+      "paragraph_chunks": 1,
+      "library_chunks": 1
+    }
+  ],
+  "chunk_counts": {
+    "paragraph": {
+      "ALPHA": 5,
+      "BETA": 4,
+      "GAMMA": 5
+    },
+    "library": {
+      "ALPHA": 5,
+      "BETA": 4,
+      "GAMMA": 5
+    }
+  },
+  "strict_evidence_preservability": {
+    "paragraph": [
+      {
+        "query_id": "RA-ALPHA-ACCESS-01",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-02",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-01",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-02",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-04",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-05",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-04",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-05",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      }
+    ],
+    "library": [
+      {
+        "query_id": "RA-ALPHA-ACCESS-01",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-02",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-ACCESS-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-01",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-02",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-04",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-ALPHA-RELEASE-05",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-CATALOGUE-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-BETA-NOTIFICATIONS-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-04",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-ARCHIVE-05",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-01",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-02",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-03",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-04",
+        "required_spans": 1,
+        "preservable_spans": 1,
+        "all_preservable": true
+      },
+      {
+        "query_id": "RA-GAMMA-RESERVATIONS-05",
+        "required_spans": 2,
+        "preservable_spans": 2,
+        "all_preservable": true
+      }
+    ]
+  },
+  "scope_control_cases": [
+    "RA-ALPHA-ACCESS-09"
+  ],
+  "action_by_id_suffix": {
+    "01": [
+      "answer"
+    ],
+    "02": [
+      "answer"
+    ],
+    "03": [
+      "answer"
+    ],
+    "04": [
+      "answer"
+    ],
+    "05": [
+      "answer"
+    ],
+    "06": [
+      "abstain"
+    ],
+    "07": [
+      "abstain"
+    ],
+    "08": [
+      "abstain"
+    ],
+    "09": [
+      "abstain"
+    ],
+    "10": [
+      "clarify"
+    ]
+  },
+  "case_types": {
+    "direct_policy": 1,
+    "semantic_paraphrase_negative_answer": 1,
+    "missing_condition_supported_no": 1,
+    "exact_record_lookup": 1,
+    "false_premise_correction": 1,
+    "out_of_domain": 5,
+    "related_missing_attribute": 1,
+    "unavailable_current_state": 1,
+    "answer_only_outside_authorized_project": 1,
+    "ambiguous_access_type": 1,
+    "current_version_selection": 1,
+    "historical_version_selection": 1,
+    "multi_document_condition_failure": 1,
+    "strict_numeric_boundary": 1,
+    "apply_policy_to_observation": 1,
+    "related_missing_sla": 1,
+    "event_outcome_missing": 1,
+    "unsupported_forecast": 1,
+    "lexical_collision_out_of_domain": 1,
+    "ambiguous_artifact_type": 1,
+    "optional_field_vs_required_field": 1,
+    "rule_precedence": 1,
+    "status_implication_supported_no": 1,
+    "direct_role_lookup": 1,
+    "typo_and_scope_of_decision": 1,
+    "metadata_not_inventory": 1,
+    "unknown_entity": 1,
+    "unsupported_contract_attribute": 1,
+    "ambiguous_entity_reference": 1,
+    "schedule_arithmetic": 1,
+    "post_event_condition": 1,
+    "acceptance_vs_delivery": 1,
+    "artifact_comparison": 1,
+    "direct_conditional_permission": 1,
+    "unresolved_same_project_conflict": 1,
+    "live_state_from_wrong_record_type": 1,
+    "related_missing_price": 1,
+    "ambiguous_link_type": 1,
+    "conjunctive_gate_satisfied": 1,
+    "pending_approval_supported_no": 1,
+    "timestamp_derivation": 1,
+    "integrity_failure_despite_approvals": 1,
+    "semantic_paraphrase_duration": 1,
+    "unresolved_policy_configuration_conflict": 1,
+    "catalogue_metadata_without_content": 1,
+    "post_snapshot_outcome_missing": 1,
+    "ambiguous_restore_reference": 1,
+    "multi_document_numeric_derivation": 1,
+    "inclusive_numeric_boundary": 1,
+    "conjunctive_readiness_gate": 1,
+    "two_channel_lookup": 1,
+    "booking_metadata_vs_qualification": 1,
+    "missing_numeric_operand": 1,
+    "unavailable_sensor_reading": 1,
+    "unknown_reservation": 1,
+    "ambiguous_access_channel": 1
+  },
+  "multi_document_answer_cases": 16,
+  "execution": {
+    "model_requests": 0,
+    "database_operations": 0,
+    "sources_or_labels_modified": false
+  },
+  "manual_review": {
+    "verdict": "Useful diagnostic benchmark for answerability and evidence sufficiency; weak chunking/ranking benchmark at current 500/75/top-5 settings.",
+    "gold_review": "Reviewed all twelve source texts, all sixty expected behaviors/reasons, and answer-case evidence selections. No obvious source/answer contradictions found; missing-information labels remain corpus-scope judgments, not formal absence proofs.",
+    "strengths": [
+      "Supported no answers are distinguished from unsupported definitive answers.",
+      "Sixteen answer cases require multiple documents; old/current rules and conflicting records test evidence interpretation.",
+      "Missing operands, unknown entities and current-state questions have related but insufficient evidence.",
+      "Scenario groups and positive/decision source pairs do not overlap between calibration and held-out splits.",
+      "Exact normalized source hashes and evidence offsets are internally consistent."
+    ],
+    "findings": [
+      {
+        "severity": "high_for_retrieval_claims",
+        "finding": "Ten sources fit in one chunk; only two split. Both local methods produce project candidate pools of 5/4/5, so top-five without a cutoff returns every eligible chunk.",
+        "implication": "Required-evidence recall is guaranteed for answer cases under these local splits when operations succeed; all spans are preservable. Ranking can still differ, but top-five recall and chunker comparisons have little discriminatory power.",
+        "recommendation": "Keep as a decision-layer diagnostic; add substantive same-project related distractor documents and longer topic-rich sources for retrieval/chunking experiments. Do not shrink chunks solely to create a score difference."
+      },
+      {
+        "severity": "high_if_metadata_is_model_visible",
+        "finding": "Across all scenario groups, suffixes 01-05 imply answer, 06-09 imply abstain, and 10 implies clarify.",
+        "implication": "IDs and case order can reveal labels without using source evidence.",
+        "recommendation": "Provide only the question, trusted project scope, benchmark reference time and authorized retrieved passages to a decision model. Keep IDs/splits/groups/gold server-side; shuffle case order."
+      },
+      {
+        "severity": "scope_fit",
+        "finding": "Current code retrieves chunks but has no abstain/clarify decision layer, and existing evaluators do not support this schema.",
+        "implication": "A current retrieval response cannot be graded as an answer/abstain/clarify prediction. A similarity cutoff cannot by itself resolve contradictions, missing numerical operands or ambiguity.",
+        "recommendation": "Separate retrieval coverage on answer cases from answerability-gate/three-way behavior metrics; retain operational errors as errors, not successful abstentions."
+      },
+      {
+        "severity": "moderate_realism",
+        "finding": "Documents repeatedly state what is absent and explain inference traps. Six off-topic negatives are easy controls. Questions and labels have repeated templates and public held-out labels.",
+        "implication": "Success can overstate transfer to ordinary documentation; sixty cases are not sixty independent observations.",
+        "recommendation": "Report scenario/failure-mode slices and label this a small synthetic public diagnostic, not production validation."
+      },
+      {
+        "severity": "moderate_for_strict_span_scoring",
+        "finding": "Beta catalogue cases 01 and 05 require the entire decision table, including rows unnecessary for the requested answer.",
+        "implication": "A later splitter could preserve the relevant row while failing strict whole-table coverage. Exact span coverage is not equivalent to semantic answer completeness.",
+        "recommendation": "Keep strict coverage separate from semantic grading. If revising gold, use minimal sufficient row/header evidence in a versioned revision, never change labels after observing scores."
+      },
+      {
+        "severity": "evaluation_protocol",
+        "finding": "RA-ALPHA-ACCESS-09 is a scope-control case rather than threshold-quality data.",
+        "implication": "Excluding that case leaves 29 calibration and 30 held-out cases for threshold aggregates; the scope case should still be run and reported separately.",
+        "recommendation": "Also retain explicit denied-project API probes; this one question under ALPHA scope is not an exhaustive authorization test."
+      }
+    ],
+    "next_step": "Use this dataset to design an evidence-sufficiency experiment with a fixed simple chunker. Expand the corpus before spending on another three-chunker comparison. No new ingestion, threshold tuning or paid calls were performed."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "head": "36fac18cdccc5d4e95b0f0408d6c3428a3d7e68e",
+    "passed": 885,
+    "skipped_live_sql": 16
+  },
+  "integration": {
+    "passed": 990,
+    "tests": 1006,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 16,
+    "seconds": 22.939
+  },
+  "sdk_fake_model_and_fake_http": "3 passed; no external model requests",
+  "canonical_scripted": {
+    "correct": 20,
+    "total": 20,
+    "unauthorized_blocked": 3,
+    "unauthorized_total": 3
+  },
+  "supplemental_scripted": {
+    "correct": 9,
+    "total": 9,
+    "unauthorized_blocked": 2,
+    "unauthorized_total": 2
+  },
+  "fixture_smoke": "PASS",
+  "dependency_check": "PASS",
+  "packages": {
+    "openai": "2.54.0",
+    "openai-agents": "0.18.3",
+    "pydantic": "2.14.3",
+    "fastapi": "0.165.0"
+  },
+  "preservation": {
+    "input_files_checked": 704,
+    "unplanned_changes": [],
+    "local_edits_preserved": 23,
+    "old_week5_evidence_files_preserved": 70,
+    "old_week4_files_modified": [
+      ".gitignore",
+      "README.md",
+      "pytest.ini",
+      "requirements.txt",
+      "week4/api.py"
+    ],
+    "week4_branch_head_unchanged": true,
+    "git_index_unchanged": true,
+    "source_of_truth": "current week4; no old foundation/schema replacement"
+  },
+  "paid_requests": 0,
+  "database_operations": 0,
+  "cloud_changes": 0,
+  "commits": 0,
+  "pushes": 0,
+  "model_quality": "unmeasured; scripted and fake-model results only",
+  "integration_changes": [
+    "Add week5/api.py router to existing week4.api app",
+    "Reuse week4.auth and week4.infra helpers; retain current account/web/RAG behavior",
+    "Pin compatible Agents SDK 0.18.3 without changing OpenAI 2.54.0",
+    "Preserve original tool exceptions through SDK wrapping and stop later work"
+  ]
+}

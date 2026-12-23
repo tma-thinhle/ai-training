@@ -1,0 +1,172 @@
+{
+  "dataset": "canonical-short-v1",
+  "chunker": "paragraph",
+  "started_at": "2026-12-04T02:02:08.751858+00:00",
+  "finished_at": "2026-12-04T02:03:23.257104+00:00",
+  "documents": 15,
+  "chunks": 15,
+  "canonical_queries": 20,
+  "recall_at_5": 1.0,
+  "gold_fingerprint": "8981cd5455e2675dd1c2149278d0cd958f527253ef124f0a26dc068e1ae5b316",
+  "requirements": {
+    "fifteen_documents_indexed": true,
+    "deterministic_metadata": true,
+    "recall_at_5_at_least_80_percent": true,
+    "project_scope": true
+  },
+  "denied_project_checks": 6,
+  "foreign_chunks": 0,
+  "evaluation_summary": {
+    "query_count": 23,
+    "successful_queries": 23,
+    "retrieval_successful_queries": 23,
+    "failed_or_missing_queries": 0,
+    "answerable_queries": 20,
+    "accepted_answerable_queries": 17,
+    "decision_accuracy": 0.8695652173913043,
+    "mean_recall_at_5": 1.0,
+    "mean_evidence_recall_at_5": null,
+    "mean_answerable_context_tokens": 552.75,
+    "unrelated_probes": 3,
+    "unrelated_rejected_by_cutoff": 3,
+    "denied_permission_checks": 6,
+    "scope_violation_queries": 0,
+    "execution_checks_passed": true,
+    "complete_evidence_hit_rate_at_1": null,
+    "complete_evidence_hit_rate_at_3": null,
+    "complete_evidence_hit_rate_at_5": null
+  },
+  "supplementary_checks": {
+    "unrelated_questions": 3,
+    "unrelated_abstentions": 3,
+    "rag_decisions_on_canonical_queries": {
+      "answer": 17,
+      "abstain": 3
+    },
+    "note": "Supplementary checks do not change the twenty-query Week 3 retrieval denominator. Action labels are not answer-correctness scores."
+  },
+  "source_files": [
+    {
+      "path": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+      "sha256": "3e9f9fa8f381651c9b74b0b91bcdd2cd48287b77519e8f28472df92b3cb251df"
+    },
+    {
+      "path": "data/documents/REQ-02_beta_release_readiness.md",
+      "sha256": "3bd43af9928e55ddd4ba9de6ea1c1f3022d937f2820d1523c0a17c0ef9cedb4e"
+    },
+    {
+      "path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+      "sha256": "67a32e500eada04933e946040648b8566db564d1664cd9f6b47446f9907a2375"
+    },
+    {
+      "path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+      "sha256": "6c8a16b92b48016380c08f11de2ede01bd96bb10285318e877c8a8e0aaca2661"
+    },
+    {
+      "path": "data/documents/REQ-05_beta_integration_requirements.md",
+      "sha256": "530e324edb7543698ab08b1b1e69b149dda7cdc29c438a526ba5d932f3b66b62"
+    },
+    {
+      "path": "data/documents/TEC-01_gamma_api_design.md",
+      "sha256": "f9ca8ee56710c216fd7416911f092590863c111b9ce20f73f52c3d6af6dcf20f"
+    },
+    {
+      "path": "data/documents/TEC-02_alpha_security_architecture.md",
+      "sha256": "e6766794faa789d6465184289f368993699f41c42e035dd8e39135ba49c3c65f"
+    },
+    {
+      "path": "data/documents/TEC-03_beta_data_architecture.md",
+      "sha256": "954f2e37aa0622421431eaf728f31882059b00930eb03c8e08b99efa8ab7b859"
+    },
+    {
+      "path": "data/documents/TEC-04_gamma_ci_and_staging.md",
+      "sha256": "b6a1317f595447c2a5cf8c3fe9714a5399654779eab74ab8fa5186079c63cdfa"
+    },
+    {
+      "path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+      "sha256": "66c60eb1a20e7f3e91ed8c3f9196e1e0b55b1495ee4da8ec554cae931e1eadfd"
+    },
+    {
+      "path": "data/documents/PM-01_beta_delivery_plan.txt",
+      "sha256": "3d367147e3839cca448208febad2f40b12e9900511842063c61aac67f877dab3"
+    },
+    {
+      "path": "data/documents/PM-02_gamma_risk_register.txt",
+      "sha256": "eadc79b3829658ff4ec44f056724360fa762e0a4d0f35b1bab48d7b7495c8624"
+    },
+    {
+      "path": "data/documents/PM-03_alpha_sprint_goals.txt",
+      "sha256": "531510d3ffb82befd5315d7fe094431d0b2258ca36fd1e7903b6632fa3382955"
+    },
+    {
+      "path": "data/documents/PM-04_beta_weekly_project_notes.txt",
+      "sha256": "102e07b5a025a65143d86e674a9c96379cf2a98ce758c1cccff8963dbcaa3fc3"
+    },
+    {
+      "path": "data/documents/PM-05_gamma_approval_workflow.txt",
+      "sha256": "c1f82a985757cdc8d5cc801bdb6cce5190d87d5e4d20800c028ea21a259f70b1"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact": "artifacts/comparison.csv",
+      "sha256": "a7833284b592d5311c4bb2508df53d0e76298d2e5bacd725e309ccabab724ab1"
+    },
+    {
+      "artifact": "artifacts/comparison.json",
+      "sha256": "d83a6ac055992d5cbe179904f1bf3d5b05b4dd26c5b16970a274ef354160bd37"
+    },
+    {
+      "artifact": "artifacts/corpus-manifest.json",
+      "sha256": "547a9796127a0502e971ec98b13df94a189dc1ac9a4ee775ffe5af809f052ebe"
+    },
+    {
+      "artifact": "artifacts/questions.json",
+      "sha256": "b6134cbe79631b6df62fdab5925b2f0bf07443324346b2407d6753f49940cf01"
+    },
+    {
+      "artifact": "artifacts/retrieval-gold.json",
+      "sha256": "3ea21e3d41b7c36a7097f98ea0fd963cbee8ae83a9dc6355124641d09f39672e"
+    },
+    {
+      "artifact": "artifacts/run.json",
+      "sha256": "f75d879904c743d74bafca78ffe25a87922de678e69ddd3074a1f037f53dcfb8"
+    },
+    {
+      "artifact": "artifacts/schema.sql",
+      "sha256": "403b2003f567976b91238cb03f7b59fbd9fba999ceaa438f08c41c5ed37cdb42"
+    },
+    {
+      "artifact": "paragraph-chunking/chunks.json",
+      "sha256": "f8a4a2d0f112e20e56c03f4ee3564313f007a92eda6b62bf1aa8bc2098273dc1"
+    },
+    {
+      "artifact": "paragraph-chunking/ingestion.json",
+      "sha256": "31935067694fe95abf83ba6a208115053a254216da3b8f43e8ee8a23d58d0260"
+    },
+    {
+      "artifact": "paragraph-chunking/retrieval.csv",
+      "sha256": "c08a56f76b2065623a49ebc06307f8bb5de98c57b1abb8dbe5d42ba910deec7a"
+    },
+    {
+      "artifact": "paragraph-chunking/retrieval.json",
+      "sha256": "9b4ce5b2c8ac863f7c1a3e93aca42bf8f6cc9a22758e7538ed9454ce1a31b249"
+    },
+    {
+      "artifact": "paragraph-chunking/summary.json",
+      "sha256": "bdde4ffc62836e2cfdbf748f07a5ba17d20e2b4a834b49dd2fff07622f8d0926"
+    },
+    {
+      "artifact": "paragraph-chunking/verification.json",
+      "sha256": "32c2f3ee10ba5e011057d132abe79f0403c6d77c053a1f1598def076bc34c78e"
+    }
+  ],
+  "mentor_review": "pending",
+  "provenance": "Fresh paragraph run through week3.experiment -> week3.run.run_pipeline; raw reports are script outputs. This submission summary and the main README were assembled from those outputs. Original corpus and gold were not modified.",
+  "validation": {
+    "unit_tests_passed": 385,
+    "live_pgvector_tests_passed": 10,
+    "canonical_fixture_smoke": "PASS",
+    "final_index_verified_after_tests": true
+  }
+}

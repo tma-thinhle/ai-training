@@ -9,3 +9,7 @@ These are **illustrative public fixtures** so members can reproduce local checks
 - `security_cases.json`: 10 adversarial and safety scenarios
 
 No real customer/project confidential data is included.
+
+## Week 6 workflow cases
+
+`week6_workflow_cases.json` contains ten project-defined report and approval scenarios using the original kit data. It records projects, sprints, injected failure types, expected outcomes and selected Jira facts. These cases were written during Week 6 implementation. The runner is `python -m week6.evaluation.workflow --output week6/runs/workflow`. Published kit gold files retain their original labels.

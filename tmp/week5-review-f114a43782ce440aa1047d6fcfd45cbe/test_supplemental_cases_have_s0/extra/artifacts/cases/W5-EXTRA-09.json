@@ -1,0 +1,26 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-09",
+    "project_id": "ALPHA",
+    "request": "Who owns ALPHA-103?",
+    "expected_tool": "get_issue_details",
+    "expected_args": {
+      "issue_key": "ALPHA-103"
+    },
+    "authorized": false,
+    "expected_outcome": "denied"
+  },
+  "actor": "week5-denied-reader",
+  "result": null,
+  "measurement": {
+    "scenario_id": "W5-EXTRA-09",
+    "expected_authorized": false,
+    "expected_outcome": "denied",
+    "outcome": "denied",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

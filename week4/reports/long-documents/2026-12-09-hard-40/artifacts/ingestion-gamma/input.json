@@ -1,0 +1,27 @@
+{
+  "source": "data/week4/long/documents.json",
+  "source_sha256": "4414b479bad0ba928a0ccf3f606f750bd20aa5645a5d38742d92e9cd344d9400",
+  "documents": [
+    {
+      "doc_id": "LONG-G01",
+      "content_hash": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+    },
+    {
+      "doc_id": "LONG-G02",
+      "content_hash": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+    },
+    {
+      "doc_id": "LONG-G03",
+      "content_hash": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+    }
+  ],
+  "project_id": "W4-LONG-GAMMA",
+  "model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+  "allow_provider": true,
+  "max_new_texts": 9,
+  "max_input_tokens": 4000,
+  "saved_cache_vectors": 6,
+  "cache_source_project": "GAMMA"
+}

@@ -1,0 +1,35 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-18",
+    "category": "no_access",
+    "project_id": "GAMMA",
+    "request": "can i see the blockers sprint 12",
+    "authorized": false,
+    "expected_outcome": "denied",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Deny access before model execution or any Jira read."
+  },
+  "actor": "week5-denied-reader",
+  "result": null,
+  "measurement": {
+    "scenario_id": "W5-FLOW-18",
+    "project_id": "GAMMA",
+    "expected_authorized": false,
+    "expected_outcome": "denied",
+    "outcome": "denied",
+    "selection_correct": true,
+    "calls": [],
+    "elapsed_ms": 1,
+    "provider_requests": 0,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

@@ -1,0 +1,1 @@
+{"at_utc": "2026-12-11T09:48:57.751063+00:00", "tool": "get_sprint_issues", "status": "succeeded", "issue_keys": ["BETA-101", "BETA-102", "BETA-103", "BETA-104", "BETA-105", "BETA-106", "BETA-107", "BETA-108", "BETA-109", "BETA-110"], "arguments": {"project_key": "BETA", "sprint_id": 12}}

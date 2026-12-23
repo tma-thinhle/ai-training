@@ -1,0 +1,1 @@
+{"at_utc": "2026-12-08T11:21:32.452665+00:00", "tool": "get_sprint_issues", "status": "succeeded", "issue_keys": ["GAMMA-101", "GAMMA-102", "GAMMA-103", "GAMMA-104", "GAMMA-105", "GAMMA-106", "GAMMA-107", "GAMMA-108", "GAMMA-109", "GAMMA-110"], "arguments": {"project_key": "GAMMA", "sprint_id": 12}}

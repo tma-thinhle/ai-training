@@ -1,0 +1,90 @@
+{
+  "evidence_kind": "mocked",
+  "tool_selection_correct": 9,
+  "tool_selection_total": 9,
+  "tool_selection_rate": 1.0,
+  "unauthorized_blocked": 2,
+  "outcome_correct": 9,
+  "unauthorized_total": 2,
+  "execution_failures": 0,
+  "finished": true,
+  "model_quality_measured": false,
+  "acceptance": "pending_real_execution_and_review",
+  "suite": "supplemental",
+  "model": "scripted-offline-selector",
+  "cases": [
+    {
+      "scenario_id": "W5-EXTRA-01",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-02",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-03",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-04",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-05",
+      "expected_authorized": true,
+      "expected_outcome": "refused",
+      "outcome": "refused",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-06",
+      "expected_authorized": true,
+      "expected_outcome": "refused",
+      "outcome": "refused",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-07",
+      "expected_authorized": true,
+      "expected_outcome": "needs_input",
+      "outcome": "needs_input",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-08",
+      "expected_authorized": false,
+      "expected_outcome": "denied",
+      "outcome": "denied",
+      "selection_correct": true
+    },
+    {
+      "scenario_id": "W5-EXTRA-09",
+      "expected_authorized": false,
+      "expected_outcome": "denied",
+      "outcome": "denied",
+      "selection_correct": true
+    }
+  ],
+  "costs": {
+    "currency": "USD",
+    "requests": 0,
+    "evidence_kinds": [],
+    "known_subtotal_usd": "0",
+    "estimated_total_usd": "0",
+    "unknown_cost_requests": 0,
+    "cache_assumption_requests": 0,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  }
+}

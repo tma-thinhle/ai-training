@@ -1,0 +1,84 @@
+{
+  "id": 6,
+  "name": "Project and role boundaries",
+  "provider": "offline",
+  "elapsed_ms": 281,
+  "trace": {
+    "run_id": "f3a33fbf-532f-4e8e-b77b-e622f9a8441d",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "offline",
+    "outcome": "ok",
+    "duration_ms": 203,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 8,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1201",
+          "ALPHA-1202",
+          "ALPHA-1203",
+          "ALPHA-1204",
+          "ALPHA-1205",
+          "ALPHA-1206",
+          "ALPHA-1207",
+          "ALPHA-1208"
+        ],
+        "duration_ms": 31
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1080"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1070"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 1,
+        "method": "full-text",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:W6-ALPHA-12:v1:0"
+        ],
+        "duration_ms": 63
+      },
+      {
+        "name": "analysis",
+        "count": 13,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {},
+        "attempt": 1,
+        "outcome": "offline",
+        "duration_ms": 0
+      }
+    ],
+    "warnings": [],
+    "created": "2026-12-19T05:58:02.603624+00:00"
+  },
+  "state": "awaiting_review",
+  "passed": true
+}

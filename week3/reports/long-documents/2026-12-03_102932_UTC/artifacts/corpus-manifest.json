@@ -1,0 +1,92 @@
+[
+  {
+    "doc_id": "LONG-A01",
+    "project_id": "ALPHA",
+    "title": "Alpha identity leases and emergency access",
+    "path": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2081,
+    "text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+  },
+  {
+    "doc_id": "LONG-A02",
+    "project_id": "ALPHA",
+    "title": "Alpha event replay and reconciliation",
+    "path": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2095,
+    "text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+  },
+  {
+    "doc_id": "LONG-A03",
+    "project_id": "ALPHA",
+    "title": "Alpha export delivery and deletion evidence",
+    "path": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2100,
+    "text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+  },
+  {
+    "doc_id": "LONG-A04",
+    "project_id": "ALPHA",
+    "title": "Alpha release gates and rollback evidence",
+    "path": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2049,
+    "text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+  },
+  {
+    "doc_id": "LONG-B01",
+    "project_id": "BETA",
+    "title": "Beta warehouse scanner handover and reconciliation",
+    "path": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2033,
+    "text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+  },
+  {
+    "doc_id": "LONG-B02",
+    "project_id": "BETA",
+    "title": "Beta supplier catalog validation and publication",
+    "path": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2061,
+    "text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+  },
+  {
+    "doc_id": "LONG-B03",
+    "project_id": "BETA",
+    "title": "Beta delivery notifications and address changes",
+    "path": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2028,
+    "text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+  },
+  {
+    "doc_id": "LONG-G01",
+    "project_id": "GAMMA",
+    "title": "Gamma rig reservations and readiness evidence",
+    "path": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2043,
+    "text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+  },
+  {
+    "doc_id": "LONG-G02",
+    "project_id": "GAMMA",
+    "title": "Gamma usage ledger and reservation accounting",
+    "path": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2006,
+    "text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+  },
+  {
+    "doc_id": "LONG-G03",
+    "project_id": "GAMMA",
+    "title": "Gamma research archive restoration and release",
+    "path": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+    "dataset_id": "long-documents-v1",
+    "token_count": 2037,
+    "text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+  }
+]

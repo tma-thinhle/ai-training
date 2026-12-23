@@ -1,0 +1,71 @@
+{
+  "results": [
+    {
+      "strategy": "paragraph",
+      "complete_queries": 20,
+      "mean_completion_rank_among_complete_queries": 1.7,
+      "completion_rank_distribution": {
+        "1": 13,
+        "2": 0,
+        "3": 7,
+        "4": 0,
+        "5": 0
+      }
+    },
+    {
+      "strategy": "library",
+      "complete_queries": 20,
+      "mean_completion_rank_among_complete_queries": 2.05,
+      "completion_rank_distribution": {
+        "1": 8,
+        "2": 6,
+        "3": 4,
+        "4": 1,
+        "5": 1
+      }
+    },
+    {
+      "strategy": "llm",
+      "complete_queries": 20,
+      "mean_completion_rank_among_complete_queries": 1.6,
+      "completion_rank_distribution": {
+        "1": 12,
+        "2": 5,
+        "3": 2,
+        "4": 1,
+        "5": 0
+      }
+    }
+  ],
+  "definitions": {
+    "mean_completion_rank_among_complete_queries": "First retrieved prefix containing every required source span, averaged only over complete-evidence queries; lower is earlier. Always read with complete query count.",
+    "all_evidence_hit_rate_at_5": "Questions with every required span in top five / all 20 questions."
+  },
+  "interpretation": [
+    "All three methods returned all required evidence for 20/20 questions; this fixture cannot distinguish their top-five evidence success.",
+    "Luna completed evidence earlier on average in this single run (1.60 vs paragraph 1.70 and library 2.05), while adding model calls and producing more chunks.",
+    "This single small synthetic benchmark does not establish a generally superior chunker; paragraph remains a simple sufficient baseline here.",
+    "All document MRR values are 1.0; document rank does not show when all required passages have arrived.",
+    "Later evaluations reused all 20 query vectors; timing includes cache/run-order effects, not a controlled speed benchmark."
+  ],
+  "activity": {
+    "document_embedding_requests": 165,
+    "query_embedding_requests": 20,
+    "embedding_reported_prompt_tokens": 66142,
+    "luna_requests": 10,
+    "luna_input_tokens": 28612,
+    "luna_output_tokens": 1649
+  },
+  "cleanup": {
+    "removed_chunks_in_run_order": [
+      15,
+      50,
+      50
+    ],
+    "backups_created": false,
+    "final_strategy": "llm",
+    "final_active_chunks": 66,
+    "final_index_report": "final-index.json"
+  },
+  "artifact_check": "JSON/CSV query identifiers and metrics agree for all 60 query rows; input fingerprints agree with run.json."
+}

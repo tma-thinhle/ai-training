@@ -1,0 +1,4 @@
+# Preserve archived evidence bytes for the recorded SHA-256 checksums.
+week3/submission/first-run/* -text
+week3/reports/submission-for-week3/artifacts/* -text
+week3/reports/submission-for-week3/paragraph-chunking/* -text

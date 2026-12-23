@@ -1,0 +1,239 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-02",
+    "project_id": "ALPHA",
+    "request": "Analyze overdue work in Sprint 12",
+    "expected_tool": "get_sprint_issues",
+    "expected_args": {
+      "project_key": "ALPHA",
+      "sprint_id": 12
+    },
+    "authorized": true,
+    "expected_outcome": "answered"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-08",
+    "status": "answered",
+    "answer": "Sprint 12 has 8 overdue issues as of 2026-12-08:\n- ALPHA-102 \u2014 In Progress; assigned to Binh; due 2026-11-17.\n- ALPHA-103 \u2014 Blocked; assigned to Chi; due 2026-11-17. Blocker: Awaiting API contract.\n- ALPHA-104 \u2014 To Do; assigned to Duy; due 2026-12-02.\n- ALPHA-105 \u2014 In Progress; assigned to Ha; due 2026-11-17.\n- ALPHA-107 \u2014 Blocked; assigned to Binh; due 2026-11-17. Blocker: Awaiting API contract.\n- ALPHA-108 \u2014 In Review; assigned to Chi; due 2026-12-02.\n- ALPHA-109 \u2014 To Do; assigned to Duy; due 2026-12-02.\n- ALPHA-110 \u2014 In Progress; assigned to Ha; due 2026-12-02.\n\nTwo overdue issues are blocked (ALPHA-103 and ALPHA-107), both awaiting the API contract. The other six overdue issues have no recorded blocker.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "sprint:ALPHA:12"
+      ],
+      "answer": "Sprint 12 has 8 overdue issues as of 2026-12-08:\n- ALPHA-102 \u2014 In Progress; assigned to Binh; due 2026-11-17.\n- ALPHA-103 \u2014 Blocked; assigned to Chi; due 2026-11-17. Blocker: Awaiting API contract.\n- ALPHA-104 \u2014 To Do; assigned to Duy; due 2026-12-02.\n- ALPHA-105 \u2014 In Progress; assigned to Ha; due 2026-11-17.\n- ALPHA-107 \u2014 Blocked; assigned to Binh; due 2026-11-17. Blocker: Awaiting API contract.\n- ALPHA-108 \u2014 In Review; assigned to Chi; due 2026-12-02.\n- ALPHA-109 \u2014 To Do; assigned to Duy; due 2026-12-02.\n- ALPHA-110 \u2014 In Progress; assigned to Ha; due 2026-12-02.\n\nTwo overdue issues are blocked (ALPHA-103 and ALPHA-107), both awaiting the API contract. The other six overdue issues have no recorded blocker.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "sprint:ALPHA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "sprint_id": 12,
+          "as_of": "2026-12-08",
+          "issues": [
+            {
+              "issue_key": "ALPHA-101",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "ALPHA integration verification task 1",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-102",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration deployment task 2",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-103",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "ALPHA integration verification task 3",
+              "assignee": "Chi",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-104",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "ALPHA integration deployment task 4",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-105",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration verification task 5",
+              "assignee": "Ha",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-106",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "ALPHA integration deployment task 6",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-107",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "ALPHA integration verification task 7",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "ALPHA-108",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Review",
+              "summary": "ALPHA integration deployment task 8",
+              "assignee": "Chi",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-109",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "ALPHA integration verification task 9",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "ALPHA-110",
+              "project_id": "ALPHA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "ALPHA integration deployment task 10",
+              "assignee": "Ha",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            }
+          ],
+          "overdue_issue_keys": [
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-104",
+            "ALPHA-105",
+            "ALPHA-107",
+            "ALPHA-108",
+            "ALPHA-109",
+            "ALPHA-110"
+          ],
+          "blocked_issue_keys": [
+            "ALPHA-103",
+            "ALPHA-107"
+          ],
+          "summary": "8 overdue; 2 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-02",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:16:40.552575+00:00",
+        "tool": "get_sprint_issues",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-101",
+          "ALPHA-102",
+          "ALPHA-103",
+          "ALPHA-104",
+          "ALPHA-105",
+          "ALPHA-106",
+          "ALPHA-107",
+          "ALPHA-108",
+          "ALPHA-109",
+          "ALPHA-110"
+        ],
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 12
+        }
+      }
+    ],
+    "elapsed_ms": 4396,
+    "provider_requests": 2
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

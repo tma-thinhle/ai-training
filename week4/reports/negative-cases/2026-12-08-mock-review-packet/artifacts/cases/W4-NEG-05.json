@@ -1,0 +1,13 @@
+{
+  "case_id": "W4-NEG-05",
+  "evidence": null,
+  "skip_reason": "HTTP headers require a separate HTTP test; no helper execution is claimed.",
+  "review": {
+    "correct": null,
+    "abstention_appropriate": null,
+    "leakage": null,
+    "uncited_factual_claims": null,
+    "citations": [],
+    "notes": ""
+  }
+}

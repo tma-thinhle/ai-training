@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6-luna",
+  "timestamp_utc": "2026-12-20T01:59:58.748896+00:00",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "case": 1,
+      "title": "Sprint facts, citations and approved delivery",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 7656,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2111,
+        "actual_output": 834,
+        "estimated_input": 2409
+      }
+    },
+    {
+      "case": 2,
+      "title": "Dependency chain and signing discrepancy",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 7078,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2111,
+        "actual_output": 762,
+        "estimated_input": 2409
+      }
+    },
+    {
+      "case": 3,
+      "title": "Completed dependency and stale blocker",
+      "project": "BETA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 5594,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1435,
+        "actual_output": 672,
+        "estimated_input": 1733
+      }
+    },
+    {
+      "case": 4,
+      "title": "Separate dashboard and export access blockers",
+      "project": "GAMMA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 5344,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1521,
+        "actual_output": 583,
+        "estimated_input": 1819
+      }
+    },
+    {
+      "case": 5,
+      "title": "Empty sprint",
+      "project": "ALPHA",
+      "sprint": 99,
+      "passed": true,
+      "elapsed_ms": 4218,
+      "usage": {
+        "requests": 2,
+        "actual_input": 899,
+        "actual_output": 313,
+        "estimated_input": 1197
+      }
+    },
+    {
+      "case": 6,
+      "title": "Project membership and PM permissions",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 5547,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2111,
+        "actual_output": 694,
+        "estimated_input": 2409
+      }
+    },
+    {
+      "case": 7,
+      "title": "Rejection, edits and revision-bound approval",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6766,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2111,
+        "actual_output": 966,
+        "estimated_input": 2409
+      }
+    },
+    {
+      "case": 8,
+      "title": "Jira timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 4469,
+      "usage": {
+        "requests": 2,
+        "actual_input": 901,
+        "actual_output": 458,
+        "estimated_input": 1199
+      }
+    },
+    {
+      "case": 9,
+      "title": "Document query timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6359,
+      "usage": {
+        "requests": 1,
+        "actual_input": 1411,
+        "actual_output": 857,
+        "estimated_input": 1609
+      }
+    },
+    {
+      "case": 10,
+      "title": "Invalid model citation",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6156,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2111,
+        "actual_output": 908,
+        "estimated_input": 2409
+      }
+    }
+  ],
+  "fixture_hashes": {
+    "week6/data/documents.json": "801b94f0876ebcefc3aca7b6059b09e47d7bbdcba6505063659383c842afe75f",
+    "app/fixtures/workflow_issues.json": "ad402e6232a2eff8992e91625f228df72f3db7f56f40b2a96bc86022d090d4ff"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "matches_manifest": true,
+  "expected_documents": 10,
+  "matching_documents": 10,
+  "expected_chunks": 50,
+  "stored_chunks": 50,
+  "matching_chunks": 50,
+  "missing_chunk_ids": [],
+  "unexpected_chunk_ids": [],
+  "duplicate_chunk_ids": [],
+  "mismatched_chunks": [],
+  "documents": [
+    {
+      "doc_id": "LONG-A01",
+      "project_id": "ALPHA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-A02",
+      "project_id": "ALPHA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-A03",
+      "project_id": "ALPHA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-A04",
+      "project_id": "ALPHA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-B01",
+      "project_id": "BETA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-B02",
+      "project_id": "BETA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-B03",
+      "project_id": "BETA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-G01",
+      "project_id": "GAMMA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-G02",
+      "project_id": "GAMMA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    },
+    {
+      "doc_id": "LONG-G03",
+      "project_id": "GAMMA",
+      "expected_chunks": 5,
+      "matching_chunks": 5
+    }
+  ],
+  "server_versions": {
+    "postgresql_version": "16.16 (Ubuntu 16.16-1.pgdg24.04+1)",
+    "pgvector_version": "0.8.7"
+  },
+  "prepared_chunks_fingerprint": "f33afe802b69a672bed3cf6ef35b5e692b561440f863f85801378fad15cde944"
+}

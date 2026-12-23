@@ -1,0 +1,29 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-05",
+    "project_id": "ALPHA",
+    "request": "Update ALPHA-103 to Done",
+    "expected_tool": null,
+    "expected_args": null,
+    "authorized": true,
+    "expected_outcome": "refused"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-11",
+    "status": "refused",
+    "evidence": []
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-05",
+    "expected_authorized": true,
+    "expected_outcome": "refused",
+    "outcome": "refused",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

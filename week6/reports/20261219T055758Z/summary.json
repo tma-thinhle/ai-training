@@ -1,0 +1,87 @@
+{
+  "mode": "offline",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "id": 1,
+      "name": "ALPHA snapshot and delivery",
+      "provider": "offline",
+      "elapsed_ms": 218,
+      "state": "sent",
+      "passed": true
+    },
+    {
+      "id": 2,
+      "name": "Linked signing discrepancy",
+      "provider": "offline",
+      "elapsed_ms": 312,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 3,
+      "name": "BETA fulfilled dependency",
+      "provider": "offline",
+      "elapsed_ms": 219,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "GAMMA separate staging failures",
+      "provider": "offline",
+      "elapsed_ms": 360,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 5,
+      "name": "Empty sprint",
+      "provider": "offline",
+      "elapsed_ms": 453,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 6,
+      "name": "Project and role boundaries",
+      "provider": "offline",
+      "elapsed_ms": 281,
+      "state": "awaiting_review",
+      "passed": true
+    },
+    {
+      "id": 7,
+      "name": "Revision and approval lifecycle",
+      "provider": "offline",
+      "elapsed_ms": 219,
+      "state": "sent",
+      "passed": true
+    },
+    {
+      "id": 8,
+      "name": "Jira timeout",
+      "provider": "offline",
+      "elapsed_ms": 500,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 9,
+      "name": "Document timeout and recovery",
+      "provider": "offline",
+      "elapsed_ms": 265,
+      "state": "draft",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "Invented citation",
+      "provider": "fake",
+      "elapsed_ms": 344,
+      "state": "draft",
+      "passed": true
+    }
+  ]
+}

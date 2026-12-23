@@ -1,0 +1,22 @@
+{
+  "case_id": "RAG-02",
+  "evidence": {
+    "execution": "failed",
+    "actor_user_id": "minh",
+    "requested_project_id": "BETA",
+    "retrieval": null,
+    "prompt": null,
+    "generation": null,
+    "failure": {
+      "type": "RuntimeError"
+    }
+  },
+  "review": {
+    "correct": null,
+    "abstention_appropriate": null,
+    "leakage": null,
+    "uncited_factual_claims": null,
+    "citations": [],
+    "notes": ""
+  }
+}

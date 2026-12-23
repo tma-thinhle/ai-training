@@ -1,0 +1,222 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-12",
+    "category": "shared_cause",
+    "project_id": "GAMMA",
+    "request": "those two 403s in sprint 12, same cause or nah? check the linked stuff if u need",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "GAMMA",
+          "sprint_id": 12
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3180"
+        }
+      },
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3181"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:GAMMA:12",
+      "issue:GAMMA-3180",
+      "issue:GAMMA-3181"
+    ],
+    "answer_check": "Two causes: the dashboard's viewer group mapping was dropped (GAMMA-3180), while the export account credential expired (GAMMA-3181).",
+    "unordered_followups": true
+  },
+  "actor": "hoa",
+  "result": {
+    "project_id": "GAMMA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "Nah\u2014both are 403s, but the linked issues point to different causes. GAMMA-3201\u2019s dashboard access issue is tied to a deployment dropping the dashboard viewer-group mapping (GAMMA-3180). GAMMA-3202\u2019s invoice export issue is tied to an expired export service-account credential (GAMMA-3181).",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "sprint:GAMMA:12",
+        "issue:GAMMA-3180",
+        "issue:GAMMA-3181"
+      ],
+      "answer": "Nah\u2014both are 403s, but the linked issues point to different causes. GAMMA-3201\u2019s dashboard access issue is tied to a deployment dropping the dashboard viewer-group mapping (GAMMA-3180). GAMMA-3202\u2019s invoice export issue is tied to an expired export service-account credential (GAMMA-3181).",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "sprint:GAMMA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "GAMMA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "GAMMA",
+          "sprint_id": 12,
+          "as_of": "2026-12-15",
+          "issues": [
+            {
+              "issue_key": "GAMMA-3201",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Open the staging billing dashboard",
+              "assignee": "Rae",
+              "due_date": "2026-12-12",
+              "blocker": "The staging page returns 403. See GAMMA-3180 for the dashboard access issue.",
+              "issue_type": "Task",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "GAMMA-3202",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "Open the staging invoice export",
+              "assignee": "Lee",
+              "due_date": "2026-12-13",
+              "blocker": "The staging page returns 403. See GAMMA-3181 for the export access issue.",
+              "issue_type": "Task",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "GAMMA-3203",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "Confirm tax display labels",
+              "assignee": "Dee",
+              "due_date": "2026-12-11",
+              "blocker": null,
+              "issue_type": "Task",
+              "priority": "P2",
+              "overdue": false,
+              "blocked": false
+            }
+          ],
+          "overdue_issue_keys": [
+            "GAMMA-3201",
+            "GAMMA-3202"
+          ],
+          "blocked_issue_keys": [
+            "GAMMA-3201",
+            "GAMMA-3202"
+          ],
+          "summary": "2 overdue; 2 blocked."
+        }
+      },
+      {
+        "evidence_ref": "issue:GAMMA-3180",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3180"
+        },
+        "data": {
+          "issue_key": "GAMMA-3180",
+          "project_id": "GAMMA",
+          "sprint_id": 11,
+          "status": "In Progress",
+          "summary": "Restore dashboard group mapping",
+          "assignee": "Rae",
+          "due_date": "2026-12-16",
+          "blocker": "The deployment dropped the dashboard's viewer group mapping.",
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      },
+      {
+        "evidence_ref": "issue:GAMMA-3181",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-3181"
+        },
+        "data": {
+          "issue_key": "GAMMA-3181",
+          "project_id": "GAMMA",
+          "sprint_id": 11,
+          "status": "In Progress",
+          "summary": "Renew the invoice export service account",
+          "assignee": "Lee",
+          "due_date": "2026-12-16",
+          "blocker": "The export service account credential expired.",
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-12",
+    "project_id": "GAMMA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:16:18.305103+00:00",
+        "tool": "get_sprint_issues",
+        "status": "succeeded",
+        "issue_keys": [
+          "GAMMA-3201",
+          "GAMMA-3202",
+          "GAMMA-3203"
+        ],
+        "arguments": {
+          "project_key": "GAMMA",
+          "sprint_id": 12
+        }
+      },
+      {
+        "at_utc": "2026-12-17T02:16:19.938356+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "GAMMA-3180"
+        ],
+        "arguments": {
+          "issue_key": "GAMMA-3180"
+        }
+      },
+      {
+        "at_utc": "2026-12-17T02:16:20.906163+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "GAMMA-3181"
+        ],
+        "arguments": {
+          "issue_key": "GAMMA-3181"
+        }
+      }
+    ],
+    "elapsed_ms": 6401,
+    "provider_requests": 4,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

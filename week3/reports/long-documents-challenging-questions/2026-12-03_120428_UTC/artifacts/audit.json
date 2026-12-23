@@ -1,0 +1,25 @@
+{
+  "status": "completed_with_one_response_error",
+  "unit_tests_passed": 383,
+  "canonical_fixture_smoke": "PASS",
+  "question_fixture_unchanged": true,
+  "all_retrieved_chunks_match_authorized_sources": true,
+  "outcomes": 129,
+  "successful_outcomes": 128,
+  "errors": [
+    {
+      "strategy": "paragraph",
+      "query_id": "LONG-HARD-36",
+      "error_type": "ValueError"
+    }
+  ],
+  "unrelated_abstentions": 9,
+  "denied_project_checks": 18,
+  "final_luna_index_matches": true,
+  "final_chunks": 67,
+  "post_run_change": "Reporting only: retain completed retrieval scores after a response error; add failing stage. No additional model calls. Raw run reports remain unchanged.",
+  "final_reporting_code_sha256": {
+    "run.py": "2d5b50c66040c34b052ec2a2b669c2a3c9e641bb0cd05109f696c98489273790",
+    "evaluate.py": "40d0415b48bb56e32aa0fec1c91d0d0dd06f53091b04cae6c9a8a40120c672c4"
+  }
+}

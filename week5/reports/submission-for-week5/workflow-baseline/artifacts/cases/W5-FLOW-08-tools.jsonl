@@ -1,0 +1,2 @@
+{"at_utc": "2026-12-17T02:13:24.382052+00:00", "tool": "get_issue_details", "status": "succeeded", "issue_keys": ["ALPHA-1210"], "arguments": {"issue_key": "ALPHA-1210"}}
+{"at_utc": "2026-12-17T02:13:24.391672+00:00", "tool": "get_issue_details", "status": "succeeded", "issue_keys": ["ALPHA-1080"], "arguments": {"issue_key": "ALPHA-1080"}}

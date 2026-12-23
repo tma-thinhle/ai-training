@@ -1,0 +1,108 @@
+{
+  "status": "execution_complete_human_review_and_security_pending",
+  "feature": "F01 grounded Knowledge Assistant",
+  "canonical_data": "data/week4/course_documents.json",
+  "canonical_gold": "data/evaluation/rag_gold.json",
+  "new_batch_cases": [
+    "RAG-02",
+    "RAG-03",
+    "RAG-04",
+    "RAG-05",
+    "RAG-06",
+    "RAG-07",
+    "RAG-08",
+    "RAG-09",
+    "RAG-10",
+    "RAG-11",
+    "RAG-12",
+    "RAG-13",
+    "RAG-14",
+    "RAG-15",
+    "RAG-16",
+    "RAG-17",
+    "RAG-18",
+    "RAG-19",
+    "RAG-20",
+    "RAG-21",
+    "RAG-22",
+    "RAG-23",
+    "RAG-24",
+    "RAG-25",
+    "RAG-26",
+    "RAG-27",
+    "RAG-28",
+    "RAG-29",
+    "RAG-30"
+  ],
+  "saved_pilot_case": "RAG-01",
+  "execution_scope": {
+    "maximum_requests": 34,
+    "maximum_new_query_embeddings": 7,
+    "maximum_answer_requests": 27,
+    "max_input_tokens": 60000,
+    "max_output_tokens": 27648,
+    "retries": 0
+  },
+  "runtime": {
+    "python": "3.13.0",
+    "openai": "2.54.0",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.3",
+    "psycopg": "3.3.9",
+    "tiktoken": "0.14.0"
+  },
+  "source_hashes": {
+    "data/evaluation/rag_gold.json": "2edb303e0369356cb3561274f2ca951ea51a6ec6e626c486a349ac1d1b9d872a",
+    "data/week4/course_documents.json": "c8de7f3e68f7bc22eebee40bf6dafe7153f6a08d7d2a71fa49f8faadef953802",
+    "week4/schema.sql": "7802385b191d641fedcea200d3af8a6a067639b23ab6693cd5378f26b8ed26c1",
+    "week4/pricing.json": "812982fa9119491fc295cd3b25afc946ee53ad6e5c120bb53d0850683be754c8",
+    "requirements.txt": "24a30f8b07d076e375af524ca8352141796ccf7099fa0279f1a21c818705413e"
+  },
+  "not_claimed": [
+    "Formal answer correctness score",
+    "Human citation support score",
+    "Full security-suite acceptance",
+    "Live HTTP bearer verification",
+    "Mentor Gate 2 acceptance"
+  ],
+  "new_batch": {
+    "path": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts",
+    "requests": 34,
+    "costs": {
+      "currency": "USD",
+      "requests": 34,
+      "evidence_kinds": [
+        "real_provider"
+      ],
+      "known_subtotal_usd": "0.003638435",
+      "estimated_total_usd": "0.003638435",
+      "unknown_cost_requests": 0,
+      "cache_assumption_requests": 0,
+      "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+    },
+    "budget": {
+      "max_requests": 34,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 27648,
+      "requests": 34,
+      "charged_input_tokens": 41650,
+      "charged_output_tokens": 1423,
+      "known_input_tokens": 37408,
+      "known_output_tokens": 1423,
+      "usage_unknown": false
+    }
+  },
+  "combined_packet": "reports/submission-for-week4/artifacts/canonical",
+  "combined_costs": {
+    "currency": "USD",
+    "requests": 36,
+    "evidence_kinds": [
+      "real_provider"
+    ],
+    "known_subtotal_usd": "0.003799715",
+    "estimated_total_usd": "0.003799715",
+    "unknown_cost_requests": 0,
+    "cache_assumption_requests": 1,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  }
+}

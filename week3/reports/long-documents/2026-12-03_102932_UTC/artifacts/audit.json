@@ -1,0 +1,50 @@
+{
+  "strategies": [
+    {
+      "strategy": "paragraph",
+      "chunks": 50,
+      "complete_evidence_at_1": 0.65,
+      "complete_evidence_at_3": 1.0,
+      "complete_evidence_at_5": 1.0,
+      "answer_decisions_on_positive_cases": 20,
+      "unrelated_rejected_by_cutoff": 3,
+      "unrelated_abstained_end_to_end": 3,
+      "answer_requests": 20,
+      "answer_input_tokens": 53599,
+      "answer_output_tokens": 1739,
+      "document_embedding_requests": 0
+    },
+    {
+      "strategy": "library",
+      "chunks": 50,
+      "complete_evidence_at_1": 0.4,
+      "complete_evidence_at_3": 0.9,
+      "complete_evidence_at_5": 1.0,
+      "answer_decisions_on_positive_cases": 20,
+      "unrelated_rejected_by_cutoff": 3,
+      "unrelated_abstained_end_to_end": 3,
+      "answer_requests": 20,
+      "answer_input_tokens": 57633,
+      "answer_output_tokens": 1800,
+      "document_embedding_requests": 0
+    },
+    {
+      "strategy": "llm",
+      "chunks": 67,
+      "complete_evidence_at_1": 0.6,
+      "complete_evidence_at_3": 0.95,
+      "complete_evidence_at_5": 1.0,
+      "answer_decisions_on_positive_cases": 20,
+      "unrelated_rejected_by_cutoff": 2,
+      "unrelated_abstained_end_to_end": 3,
+      "answer_requests": 21,
+      "answer_input_tokens": 40220,
+      "answer_output_tokens": 1830,
+      "document_embedding_requests": 5
+    }
+  ],
+  "checks": "Source hashes, per-chunk cutoff, scoped citation IDs, CSV alignment, negative model bypass and final index checked.",
+  "interpretation": "All positive cases had complete evidence at five and an answer decision; no independent automatic semantic answer-correctness grading. All three unrelated probes abstained per strategy. Luna needed the evidence step for Canary Islands (distance 0.6756543507427611). The cutoff was not tuned on these outcomes.",
+  "final_active_strategy": "llm",
+  "final_active_chunks": 67
+}
