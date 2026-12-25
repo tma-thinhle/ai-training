@@ -1,0 +1,92 @@
+name: week7-local
+
+x-reporting: &reporting
+  image: ${WEEK7_IMAGE:-week7-reporting:local}
+  build:
+    context: ..
+    dockerfile: week7/Dockerfile
+
+x-database-url: &database-url postgresql://local_reporting:local_reporting@db:5432/reporting
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: local_reporting
+      POSTGRES_PASSWORD: local_reporting
+      POSTGRES_DB: reporting
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U local_reporting -d reporting]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  setup:
+    <<: *reporting
+    command: [sh, -ec, 'python -m week7.setup init && python -m week7.setup seed']
+    environment:
+      WEEK7_DATABASE_URL: *database-url
+      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  jira:
+    <<: *reporting
+    command: [python, -m, uvicorn, 'week7.mock_jira:app', --host, 0.0.0.0, --port, '8001', --no-access-log]
+    environment:
+      WEEK7_RELEASE_FIXTURES: '1'
+
+  api:
+    <<: *reporting
+    environment:
+      WEEK7_DATABASE_URL: *database-url
+      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+      WEEK7_MAX_QUEUED: ${WEEK7_MAX_QUEUED:-25}
+      WEEK7_RELEASE: ${WEEK7_RELEASE:-local}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    ports:
+      - 127.0.0.1:8007:8007
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8007/readyz', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+
+  worker:
+    <<: *reporting
+    command: [python, -m, week7.worker]
+    stop_grace_period: 110s
+    environment:
+      WEEK7_DATABASE_URL: *database-url
+      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+      WEEK7_JIRA_URL: http://jira:8001
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      WEEK7_ENABLE_MODEL_CALLS: ${WEEK7_ENABLE_MODEL_CALLS:-0}
+      WEEK7_MODEL: ${WEEK7_MODEL:-}
+      WEEK7_MAX_REQUESTS: ${WEEK7_MAX_REQUESTS:-7}
+      WEEK7_MAX_INPUT_TOKENS: ${WEEK7_MAX_INPUT_TOKENS:-30000}
+      WEEK7_MAX_OUTPUT_TOKENS: ${WEEK7_MAX_OUTPUT_TOKENS:-4000}
+      WEEK7_DAILY_MICROUSD: ${WEEK7_DAILY_MICROUSD:-0}
+      WEEK7_EVALUATION_MICROUSD: ${WEEK7_EVALUATION_MICROUSD:-0}
+      WEEK7_INPUT_MICROUSD_PER_MILLION: ${WEEK7_INPUT_MICROUSD_PER_MILLION:-0}
+      WEEK7_OUTPUT_MICROUSD_PER_MILLION: ${WEEK7_OUTPUT_MICROUSD_PER_MILLION:-0}
+      WEEK7_EMBEDDING_MICROUSD_PER_MILLION: ${WEEK7_EMBEDDING_MICROUSD_PER_MILLION:-0}
+      WEEK7_RELEASE: ${WEEK7_RELEASE:-local}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      jira:
+        condition: service_started
+    healthcheck:
+      test: [CMD, python, -m, week7.worker, --check]
+      interval: 5s
+      timeout: 8s
+      retries: 8
+
+volumes:
+  database:

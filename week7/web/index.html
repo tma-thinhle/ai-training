@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project reports</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><strong><span class="mark">W</span>Project reports</strong>
+<nav class="page-nav" aria-label="Workspace">
+<a id="reports-link" href="#reports">Reports</a><a id="queue-link" href="#queue">Queue</a>
+</nav>
+<span id="signed-in" hidden></span>
+<div class="access" id="demo-access">
+<label>Demo user<select id="actor">
+<option value="alpha-member">ALPHA member</option><option value="alpha-pm">ALPHA PM</option>
+<option value="beta-pm">BETA PM</option><option value="gamma-pm">GAMMA PM</option>
+</select></label>
+<label class="authorize"><input type="checkbox" id="authorize" role="switch" autocomplete="off">Authorize</label>
+</div></header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="queue-page" hidden>
+<section class="activity-card" id="activity-panel" aria-labelledby="activity-heading" hidden>
+<div class="activity-header">
+<div><h2 id="activity-heading" tabindex="-1">Job activity</h2><p id="activity-caption" class="muted"></p></div>
+<button id="close-activity" type="button">Close</button>
+</div>
+<div class="activity-layout">
+<section class="activity-summary" aria-labelledby="activity-summary-heading">
+<h3 id="activity-summary-heading">Job details</h3>
+<div id="activity-state" role="status"></div>
+<dl id="activity-meta"></dl>
+<p id="activity-failure" class="activity-error" hidden></p>
+<div id="activity-actions"></div>
+</section>
+<section class="activity-timeline" aria-labelledby="activity-timeline-heading">
+<h3 id="activity-timeline-heading">Backend timeline</h3>
+<p id="activity-message" class="muted" role="status"></p>
+<ol id="activity-events" aria-label="Job events" tabindex="0"></ol>
+</section>
+</div>
+</section>
+<section class="queue-card" aria-labelledby="queue-heading">
+<div class="sidebar-heading"><h1 id="queue-heading">Report queue</h1></div>
+<p id="queue-message" role="status" aria-live="polite"></p>
+<div class="queue-table-wrap" id="queue-table-wrap" hidden>
+<table class="queue-table">
+<thead><tr><th scope="col">Project / Sprint</th><th scope="col">Requested by</th><th scope="col">Submitted to</th><th scope="col">Status</th><th scope="col">Requested at</th><th scope="col">Actions</th></tr></thead>
+<tbody id="queue-rows"></tbody>
+</table>
+</div>
+<div class="queue-pagination" id="queue-pagination" hidden>
+<button id="queue-prev" type="button">Previous</button><span id="queue-range"></span><button id="queue-next" type="button">Next</button>
+</div>
+</section>
+</main>
+<main id="workspace" hidden>
+<nav class="sidebar" aria-label="Reports">
+<div class="sidebar-heading"><h1>Reports</h1><button id="new-report" class="primary">New report</button></div>
+<label>Project<select id="project"></select></label>
+<label>Show<select id="filter">
+<option value="">All reports</option><option value="draft">Drafts</option>
+<option value="awaiting_review">Awaiting review</option><option value="rejected">Changes requested</option>
+<option value="approved">Approved</option><option value="sent">Sent</option>
+</select></label>
+<div id="recent"></div>
+</nav>
+<div class="content">
+<section id="new-panel">
+<h2>New weekly report</h2>
+<form id="generate">
+<label>Sprint<input type="number" min="1" max="100000" required value="12" id="sprint"></label>
+<label>Report date<input type="date" id="date" readonly aria-describedby="date-note"></label>
+<button class="primary">Generate draft</button>
+</form>
+<p id="date-note" class="muted">New reports use today's date.</p>
+<details id="demo-cases" class="demo-cases">
+<summary>Demo cases</summary>
+<p class="muted">Run a simulated failure using the selected project and sprint.</p>
+<div class="demo-options">
+<button type="button" data-scenario="jira-retry"><strong>Jira recovers after retry</strong><small>First read times out. The next attempt succeeds.</small></button>
+<button type="button" data-scenario="jira-unavailable"><strong>Jira stays unavailable</strong><small>All sprint reads time out. The job fails before drafting.</small></button>
+<button type="button" data-scenario="retrieval-partial"><strong>Document search partially fails</strong><small>Batch 2 times out. Draft keeps evidence from batch 1.</small></button>
+</div>
+</details>
+</section>
+<article id="report-panel" hidden>
+<div id="summary"></div><p id="report-meta" class="muted"></p>
+<p id="guidance"></p><div id="warnings"></div>
+<section id="feedback" hidden aria-label="PM feedback"></section>
+<label id="title-editor" hidden>Report title<input id="edit-title" maxlength="160" required></label>
+<div id="controls"></div>
+<section id="conflict" hidden aria-labelledby="conflict-title">
+<h2 id="conflict-title" tabindex="-1">Review changes before saving</h2>
+<p id="conflict-note"></p>
+<div id="conflict-fields"></div>
+<div id="conflict-controls"></div>
+</section>
+<form id="feedback-form" hidden>
+<label>Feedback for the author<textarea id="feedback-text" required maxlength="500" placeholder="Explain what needs to change before approval."></textarea></label>
+<button class="primary">Request changes</button><button type="button" id="cancel-feedback">Cancel</button>
+</form>
+<div id="sections"></div>
+<details id="audit">
+<summary>Review history</summary>
+<div class="review-history-scroll" role="region" aria-label="Review history" tabindex="0">
+<table class="review-history" aria-label="Report review history">
+<thead><tr><th scope="col">Version</th><th scope="col">Action</th><th scope="col">Account</th><th scope="col">Time</th><th scope="col">Note</th></tr></thead>
+<tbody id="history"></tbody>
+</table>
+</div>
+</details>
+<details id="generation-trace" hidden><summary>Generation trace</summary><div id="trace-steps"></div></details>
+</article>
+</div>
+<aside id="source" hidden><div class="sidebar-heading"><h2>Source evidence</h2><button id="close-source">Close</button></div><div id="excerpt"></div></aside>
+</main></body></html>

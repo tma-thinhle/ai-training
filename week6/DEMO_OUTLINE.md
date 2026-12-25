@@ -8,11 +8,6 @@
 
 Bộ kết quả đã lưu ghi nhận **10 trên 10 workflow cases đạt** và **3 trên 3 ca lỗi được xử lý an toàn**. Đây là lần đánh giá trước cập nhật retrieval hiện tại. [Kết quả Gate 3](reports/submission-for-week6/README.md)
 
-## 2. Tạo draft và kiểm tra nguồn
-
-Mình tạo một draft mới cho cùng sprint. Trong khi app chạy, **Job activity** cho biết đang đọc Jira, tìm tài liệu hay soạn draft.
-
-Khi draft sẵn sàng, có hai loại nội dung. Tiến độ, việc đã xong và blocker được Python tính từ snapshot Jira. Risks và next actions là phần model suy luận hoặc đề xuất từ evidence đã thu thập. Citation cho phép mình quay về đúng issue hoặc đoạn tài liệu để kiểm tra nội dung đó có căn cứ hay không. Phần nào chưa đủ căn cứ sẽ xuất hiện trong gaps.
 
 ## 3. Từ Generate đến Sent
 
