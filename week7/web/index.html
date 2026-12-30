@@ -7,7 +7,7 @@
 <body>
 <header><strong><span class="mark">W</span>Project reports</strong>
 <nav id="workspace-nav" class="page-nav" aria-label="Workspace" hidden>
-<a id="reports-link" href="#reports">Reports</a><a id="queue-link" href="#queue">Queue</a>
+<a id="reports-link" href="#reports">Reports</a><a id="queue-link" href="#queue">Queue</a><a id="demo-link" href="#demo">Week 7 demo</a>
 </nav>
 <span id="signed-in" hidden></span>
 <button id="sign-out" type="button" hidden>Sign out</button></header>
@@ -106,4 +106,23 @@
 </article>
 </div>
 <aside id="source" hidden><div class="sidebar-heading"><h2>Source evidence</h2><button id="close-source">Close</button></div><div id="excerpt"></div></aside>
-</main></body></html>
+</main>
+<main id="demo-page" hidden aria-labelledby="demo-heading">
+<section class="demo-card">
+<h1 id="demo-heading">Week 7 demo</h1>
+<p id="demo-identity" class="muted"></p>
+<p>Use separate browser profiles for author, reviewer and outsider. Requests use the signed-in account.</p>
+<div class="demo-settings">
+<label>Project<select id="demo-project"></select></label>
+<label>Sprint<input id="demo-sprint" type="number" min="1" max="100000" value="12"></label>
+<label>Report / job ID<input id="demo-record" placeholder="Paste a UUID from Queue activity" maxlength="36"></label>
+</div>
+<p id="demo-provider" class="muted"></p>
+<div class="demo-buttons"><button id="demo-prepare">Use project and sprint in New report</button><button id="demo-release">Read deployed release</button><button id="demo-inspect">Inspect report and telemetry</button><button id="demo-export">Download evidence</button><button id="demo-clear">Clear results</button></div>
+<p id="demo-status" role="status" aria-live="polite"></p>
+</section>
+<section class="demo-grid" id="demo-cases" aria-label="Demo cases"></section>
+<section class="demo-card"><h2>Request results</h2><p>Expected rejection confirms the HTTP result. For isolation, use an existing record verified by its owner.</p><ol id="demo-results" aria-live="polite"></ol></section>
+</main>
+<script defer src="/demo.js"></script>
+</body></html>

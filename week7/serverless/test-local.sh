@@ -27,4 +27,4 @@ else:
 '
 docker run --rm --network "${project}_default" --entrypoint python \
     -e WEEK7_DDB_TEST_ENDPOINT=http://db:8000 -v "$PWD:/test:ro" -w /test \
-    "$WEEK7_SERVERLESS_IMAGE" -m pytest -q -p no:cacheprovider week7/serverless/tests
+    "$WEEK7_SERVERLESS_IMAGE" -m pytest -q -p no:cacheprovider week7/serverless/tests week7/tests/test_demo_fixture.py

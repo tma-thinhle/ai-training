@@ -1,5 +1,9 @@
 # Week 7 reporting runtime
 
+[Week 7 presentation (VI)](presentation/index.html) opens directly in a browser. The [speaker notes](presentation/SPEAKER_NOTES.md) contain the narration for the AWS architecture, release and recovery diagrams.
+
+[Week 7 demo](DEMO.md) describes the UI walkthrough, real API probes, injection fixture and resource-machine verification checklist.
+
 [Serverless staging](serverless/README.md) documents the Lambda and DynamoDB deployment, local tests, and operational checks.
 
 Week 7 carries its own copy of the reporting app, worker, Jira mock, and tests. It uses the `week7` database schema and `WEEK7_*` settings. The app reads `week7/.env` and process environment values, and uses shared synthetic fixtures under `data/`.

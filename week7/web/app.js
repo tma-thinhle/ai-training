@@ -248,12 +248,16 @@ el("generate").onsubmit = event => {
 function queueVisible() { return location.hash === "#queue"; }
 function showPage() {
     const queue = queueVisible();
+    const demo = location.hash === "#demo";
     for (const id of ["workspace-nav", "signed-in", "sign-out"]) el(id).hidden = !authorized;
     el("sign-in-panel").hidden = Boolean(accessToken);
     el("queue-page").hidden = !authorized || !queue;
-    el("workspace").hidden = !authorized || queue || !projectAccess.length;
+    el("workspace").hidden = !authorized || queue || demo || !projectAccess.length;
+    el("demo-page").hidden = !authorized || !demo;
+    el("demo-link").setAttribute("aria-current", demo ? "page" : "false");
+    window.dispatchEvent(new Event("week7-access"));
     el("queue-link").setAttribute("aria-current", queue ? "page" : "false");
-    el("reports-link").setAttribute("aria-current", queue ? "false" : "page");
+    el("reports-link").setAttribute("aria-current", queue || demo ? "false" : "page");
     queueVersion += 1;
     lastQueue = null;
     el("queue-table-wrap").hidden = el("queue-pagination").hidden = true;
