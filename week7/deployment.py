@@ -132,7 +132,7 @@ class ComposeRuntime:
             raise ValueError("Supply distinct release account passwords before deploying.")
 
     def command(self, release, *args):
-        env = {**os.environ, "WEEK7_IMAGE": release.image, "WEEK7_RELEASE": release.commit, "WEEK7_LOCAL_AUTH_MODE": "accounts"}
+        env = {**os.environ, "WEEK7_IMAGE": release.image, "WEEK7_RELEASE": release.commit}
         subprocess.run(["docker", "compose", "-f", "week7/compose.local.yml", *args], cwd=ROOT, env=env, check=True)
 
     def verify_image(self, release):

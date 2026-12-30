@@ -9,6 +9,8 @@
 !week7/jira/*.py
 !week7/reporting/
 !week7/reporting/*.py
+!week7/staging/
+!week7/staging/*.py
 !week7/web/
 !week7/web/index.html
 !week7/web/app.js
@@ -20,3 +22,6 @@
 !data/documents/**
 **/.env*
 **/__pycache__/
+week7/.runtime/
+week7/reports/
+week7/learning-docs/

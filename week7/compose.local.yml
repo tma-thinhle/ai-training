@@ -28,7 +28,7 @@ services:
     command: [sh, -ec, 'python -m week7.setup init && python -m week7.setup seed']
     environment:
       WEEK7_DATABASE_URL: *database-url
-      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+      WEEK7_AUTH_MODE: accounts
     depends_on:
       db:
         condition: service_healthy
@@ -43,14 +43,15 @@ services:
     <<: *reporting
     environment:
       WEEK7_DATABASE_URL: *database-url
-      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+      WEEK7_AUTH_MODE: accounts
+      WEEK7_COOKIE_SECURE: "0"
       WEEK7_MAX_QUEUED: ${WEEK7_MAX_QUEUED:-25}
       WEEK7_RELEASE: ${WEEK7_RELEASE:-local}
     depends_on:
       setup:
         condition: service_completed_successfully
     ports:
-      - 127.0.0.1:8007:8007
+      - 127.0.0.1:${WEEK7_LOCAL_PORT:-8007}:8007
     healthcheck:
       test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8007/readyz', timeout=3).close()"]
       interval: 5s
@@ -63,7 +64,7 @@ services:
     stop_grace_period: 110s
     environment:
       WEEK7_DATABASE_URL: *database-url
-      WEEK7_AUTH_MODE: ${WEEK7_LOCAL_AUTH_MODE:-accounts}
+      WEEK7_AUTH_MODE: accounts
       WEEK7_JIRA_URL: http://jira:8001
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       WEEK7_ENABLE_MODEL_CALLS: ${WEEK7_ENABLE_MODEL_CALLS:-0}

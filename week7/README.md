@@ -1,5 +1,7 @@
 # Week 7 reporting runtime
 
+[Serverless staging](serverless/README.md) documents the Lambda and DynamoDB deployment, local tests, and operational checks.
+
 Week 7 carries its own copy of the reporting app, worker, Jira mock, and tests. It uses the `week7` database schema and `WEEK7_*` settings. The app reads `week7/.env` and process environment values, and uses shared synthetic fixtures under `data/`.
 
 ## Local baseline
@@ -22,7 +24,9 @@ docker compose -f week7/compose.local.yml run --rm setup python -m week7.setup i
 docker compose -f week7/compose.local.yml run --rm setup python -m week7.setup invite release-check-reviewer RELEASECHECK pm
 ```
 
-Open [Weekly reports](http://127.0.0.1:8007/) and sign in using an invited account. Browser credentials are scoped to the browser session, so use separate profiles to exercise a two-person review. Each release account has its own password and project role. The release project uses a controlled model at the provider boundary and runs the ordinary worker, Jira HTTP client, pgvector search, and approval flow.
+Open [Weekly reports](http://127.0.0.1:8007/) and sign in using an invited account. Use separate browser profiles to exercise a two-person review. Access tokens are kept in the page's memory and expire after ten minutes. A rotating HttpOnly refresh cookie restores a session after reload. Hosted staging uses a Secure cookie over HTTPS. Sign out, disable the account, or reset its password to revoke its sessions. For older local databases, run the setup `init` step before starting the updated API.
+
+Each release account has its own password and project role. The release check signs in through the same endpoint and uses short-lived bearer tokens. The release project uses a controlled model at the provider boundary and runs the ordinary worker, Jira HTTP client, pgvector search, and approval flow.
 
 Set `WEEK7_RELEASE_REQUESTER_PASSWORD` and `WEEK7_RELEASE_REVIEWER_PASSWORD` in the terminal from which you run the check. The ordinary release check does not need an OpenAI key.
 
@@ -40,6 +44,8 @@ docker compose -f week7/compose.local.yml logs -f worker
 Use `docker compose -f week7/compose.local.yml down` to stop the services and retain the database volume. The worker stops claiming jobs on shutdown. An interrupted report becomes eligible for reclaim after its lease expires. The newer claim has exclusive permission to publish the report.
 
 ## Local release controller
+
+See the [short-lived AWS staging runbook](staging/README.md) for the GitHub Actions pipeline, lifecycle scripts and local failure rehearsals.
 
 Build a candidate from a clean checkout with `python -m week7.candidate --base <verified-commit>`. Configure `WEEK7_TEST_DATABASE_URL` to an isolated `week7_test` database with pgvector. Required tests must run and pass. The candidate records the tested commit, schema fingerprint, and exact local Docker image ID. Use `--live` only when authorized to run paid evaluation. It requires a disposable `WEEK7_EVAL_DATABASE_URL` ending in `week7_eval`, local Jira, and the shared spending ledger configured in `WEEK7_BUDGET_DATABASE_URL`.
 

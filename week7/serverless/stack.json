@@ -1,0 +1,1247 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Disposable Week 7 Lambda and DynamoDB reporting staging",
+  "Parameters": {
+    "ImageUri": {
+      "Type": "String",
+      "AllowedPattern": "[0-9]{12}\\.dkr\\.ecr\\.[a-z0-9-]+\\.amazonaws\\.com/[a-z0-9/_-]+@sha256:[a-f0-9]{64}"
+    },
+    "AlertEmail": {
+      "Type": "String"
+    },
+    "Release": {
+      "Type": "String",
+      "AllowedPattern": "[a-f0-9]{40}"
+    },
+    "OpenAISecretArn": {
+      "Type": "String",
+      "Default": ""
+    },
+    "Model": {
+      "Type": "String",
+      "Default": ""
+    },
+    "DailyMicroUSD": {
+      "Type": "String",
+      "Default": "0"
+    },
+    "InputRate": {
+      "Type": "String",
+      "Default": "0"
+    },
+    "OutputRate": {
+      "Type": "String",
+      "Default": "0"
+    },
+    "EmbeddingRate": {
+      "Type": "String",
+      "Default": "0"
+    },
+    "QueueThreshold": {
+      "Type": "Number",
+      "Default": 180,
+      "MinValue": 60
+    },
+    "ExistingTable": {
+      "Type": "String",
+      "Default": "",
+      "AllowedPattern": "(?:week7-demo-[a-z0-9-]+-restored)?"
+    }
+  },
+  "Conditions": {
+    "Live": {
+      "Fn::Not": [
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "OpenAISecretArn"
+            },
+            ""
+          ]
+        }
+      ]
+    },
+    "NewTable": {
+      "Fn::Equals": [
+        {
+          "Ref": "ExistingTable"
+        },
+        ""
+      ]
+    }
+  },
+  "Resources": {
+    "Data": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "vector_project",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "vector_approved",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "vector_effective",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TimeToLiveSpecification": {
+          "AttributeName": "ttl",
+          "Enabled": true
+        },
+        "PointInTimeRecoverySpecification": {
+          "PointInTimeRecoveryEnabled": true,
+          "RecoveryPeriodInDays": 1
+        },
+        "VectorIndexes": [
+          {
+            "IndexName": "DocumentVectors",
+            "Dimensions": 1536,
+            "DistanceFunction": "COSINE",
+            "Projection": {
+              "ProjectionType": "KEYS_ONLY"
+            },
+            "VectorAttribute": {
+              "AttributeName": "embedding"
+            },
+            "SearchSchema": [
+              {
+                "AttributeName": "vector_project",
+                "SearchSchemaElementType": "HASH"
+              },
+              {
+                "AttributeName": "vector_approved",
+                "SearchSchemaElementType": "INLINE_FILTER"
+              },
+              {
+                "AttributeName": "vector_effective",
+                "SearchSchemaElementType": "INLINE_FILTER"
+              }
+            ]
+          }
+        ]
+      },
+      "Condition": "NewTable"
+    },
+    "RequesterSecret": {
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}/requester"
+        },
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "ReviewerSecret": {
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}/reviewer"
+        },
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "ApiLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-app"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "ApiRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Api",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ApiLogs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Api": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-app"
+        },
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "ImageConfig": {
+          "Command": [
+            "week7.serverless.entry.api"
+          ]
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "ApiRole",
+            "Arn"
+          ]
+        },
+        "MemorySize": 384,
+        "Timeout": 20,
+        "Environment": {
+          "Variables": {
+            "WEEK7_DDB_TABLE": {
+              "Fn::If": [
+                "NewTable",
+                {
+                  "Ref": "Data"
+                },
+                {
+                  "Ref": "ExistingTable"
+                }
+              ]
+            },
+            "WEEK7_RELEASE": {
+              "Ref": "Release"
+            }
+          }
+        }
+      }
+    },
+    "WorkerLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-worker"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "WorkerRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Worker",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "WorkerLogs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "dynamodb:SearchVectors",
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::Sub": "${Data.Arn}/index/DocumentVectors"
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}/index/DocumentVectors"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "lambda:InvokeFunction",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-jira"
+                  }
+                },
+                {
+                  "Fn::If": [
+                    "Live",
+                    {
+                      "Effect": "Allow",
+                      "Action": "secretsmanager:GetSecretValue",
+                      "Resource": {
+                        "Ref": "OpenAISecretArn"
+                      }
+                    },
+                    {
+                      "Ref": "AWS::NoValue"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Worker": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-worker"
+        },
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "ImageConfig": {
+          "Command": [
+            "week7.serverless.worker.handler"
+          ]
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "WorkerRole",
+            "Arn"
+          ]
+        },
+        "MemorySize": 768,
+        "Timeout": 125,
+        "Environment": {
+          "Variables": {
+            "WEEK7_DDB_TABLE": {
+              "Fn::If": [
+                "NewTable",
+                {
+                  "Ref": "Data"
+                },
+                {
+                  "Ref": "ExistingTable"
+                }
+              ]
+            },
+            "WEEK7_JIRA_FUNCTION": {
+              "Ref": "Jira"
+            },
+            "WEEK7_JIRA_URL": "https://internal-jira.invalid",
+            "WEEK7_JOB_LEASE_SECONDS": "150",
+            "WEEK7_ENABLE_MODEL_CALLS": {
+              "Fn::If": [
+                "Live",
+                "1",
+                "0"
+              ]
+            },
+            "WEEK7_MODEL": {
+              "Ref": "Model"
+            },
+            "WEEK7_MAX_REQUESTS": "10",
+            "WEEK7_MAX_INPUT_TOKENS": "50000",
+            "WEEK7_MAX_OUTPUT_TOKENS": "4000",
+            "WEEK7_DAILY_MICROUSD": {
+              "Ref": "DailyMicroUSD"
+            },
+            "WEEK7_INPUT_MICROUSD_PER_MILLION": {
+              "Ref": "InputRate"
+            },
+            "WEEK7_OUTPUT_MICROUSD_PER_MILLION": {
+              "Ref": "OutputRate"
+            },
+            "WEEK7_EMBEDDING_MICROUSD_PER_MILLION": {
+              "Ref": "EmbeddingRate"
+            },
+            "WEEK7_OPENAI_SECRET": {
+              "Ref": "OpenAISecretArn"
+            }
+          }
+        }
+      }
+    },
+    "JiraLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-jira"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "JiraRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Jira",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "JiraLogs",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Jira": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-jira"
+        },
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "ImageConfig": {
+          "Command": [
+            "week7.serverless.entry.jira"
+          ]
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "JiraRole",
+            "Arn"
+          ]
+        },
+        "MemorySize": 256,
+        "Timeout": 10,
+        "Environment": {
+          "Variables": {
+            "WEEK7_RELEASE_FIXTURES": "1"
+          }
+        }
+      }
+    },
+    "SeedLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-seed"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "SeedRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Seed",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "SeedLogs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "secretsmanager:GetSecretValue",
+                  "Resource": [
+                    {
+                      "Ref": "RequesterSecret"
+                    },
+                    {
+                      "Ref": "ReviewerSecret"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "dynamodb:SearchVectors",
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::Sub": "${Data.Arn}/index/DocumentVectors"
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}/index/DocumentVectors"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Seed": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-seed"
+        },
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "ImageConfig": {
+          "Command": [
+            "week7.serverless.setup.handler"
+          ]
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "SeedRole",
+            "Arn"
+          ]
+        },
+        "MemorySize": 384,
+        "Timeout": 120,
+        "Environment": {
+          "Variables": {
+            "WEEK7_DDB_TABLE": {
+              "Fn::If": [
+                "NewTable",
+                {
+                  "Ref": "Data"
+                },
+                {
+                  "Ref": "ExistingTable"
+                }
+              ]
+            },
+            "WEEK7_REQUESTER_SECRET": {
+              "Ref": "RequesterSecret"
+            },
+            "WEEK7_REVIEWER_SECRET": {
+              "Ref": "ReviewerSecret"
+            }
+          }
+        }
+      }
+    },
+    "MonitorLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-monitor"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "MonitorRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Monitor",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "MonitorLogs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "cloudwatch:PutMetricData",
+                  "Resource": "*",
+                  "Condition": {
+                    "StringEquals": {
+                      "cloudwatch:namespace": "Week7/Serverless"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Monitor": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-monitor"
+        },
+        "PackageType": "Image",
+        "Code": {
+          "ImageUri": {
+            "Ref": "ImageUri"
+          }
+        },
+        "Architectures": [
+          "x86_64"
+        ],
+        "ImageConfig": {
+          "Command": [
+            "week7.serverless.monitor.handler"
+          ]
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "MonitorRole",
+            "Arn"
+          ]
+        },
+        "MemorySize": 128,
+        "Timeout": 20,
+        "Environment": {
+          "Variables": {
+            "WEEK7_DDB_TABLE": {
+              "Fn::If": [
+                "NewTable",
+                {
+                  "Ref": "Data"
+                },
+                {
+                  "Ref": "ExistingTable"
+                }
+              ]
+            },
+            "WEEK7_STACK": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        }
+      }
+    },
+    "HttpApi": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": {
+          "Ref": "AWS::StackName"
+        },
+        "ProtocolType": "HTTP"
+      }
+    },
+    "HttpIntegration": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "Api",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0"
+      }
+    },
+    "HttpRoute": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "$default",
+        "Target": {
+          "Fn::Sub": "integrations/${HttpIntegration}"
+        }
+      }
+    },
+    "HttpStage": {
+      "Type": "AWS::ApiGatewayV2::Stage",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "StageName": "$default",
+        "AutoDeploy": true,
+        "DefaultRouteSettings": {
+          "ThrottlingBurstLimit": 20,
+          "ThrottlingRateLimit": 10
+        }
+      }
+    },
+    "HttpPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Api"
+        },
+        "Principal": "apigateway.amazonaws.com",
+        "Action": "lambda:InvokeFunction",
+        "SourceArn": {
+          "Fn::Sub": "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*"
+        }
+      }
+    },
+    "ScheduleRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "scheduler.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Invoke",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "lambda:InvokeFunction",
+                  "Resource": [
+                    {
+                      "Fn::GetAtt": [
+                        "Worker",
+                        "Arn"
+                      ]
+                    },
+                    {
+                      "Fn::GetAtt": [
+                        "Monitor",
+                        "Arn"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "WorkerSchedule": {
+      "Type": "AWS::Scheduler::Schedule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-worker"
+        },
+        "ScheduleExpression": "rate(1 minute)",
+        "FlexibleTimeWindow": {
+          "Mode": "OFF"
+        },
+        "Target": {
+          "Arn": {
+            "Fn::GetAtt": [
+              "Worker",
+              "Arn"
+            ]
+          },
+          "RoleArn": {
+            "Fn::GetAtt": [
+              "ScheduleRole",
+              "Arn"
+            ]
+          },
+          "RetryPolicy": {
+            "MaximumEventAgeInSeconds": 60,
+            "MaximumRetryAttempts": 0
+          },
+          "Input": "{}"
+        }
+      }
+    },
+    "MonitorSchedule": {
+      "Type": "AWS::Scheduler::Schedule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-monitor"
+        },
+        "ScheduleExpression": "rate(1 minute)",
+        "FlexibleTimeWindow": {
+          "Mode": "OFF"
+        },
+        "Target": {
+          "Arn": {
+            "Fn::GetAtt": [
+              "Monitor",
+              "Arn"
+            ]
+          },
+          "RoleArn": {
+            "Fn::GetAtt": [
+              "ScheduleRole",
+              "Arn"
+            ]
+          },
+          "RetryPolicy": {
+            "MaximumEventAgeInSeconds": 60,
+            "MaximumRetryAttempts": 0
+          },
+          "Input": "{}"
+        }
+      }
+    },
+    "Alerts": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "Subscription": [
+          {
+            "Protocol": "email",
+            "Endpoint": {
+              "Ref": "AlertEmail"
+            }
+          }
+        ]
+      }
+    },
+    "QueueAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Week 7 report generation is not making progress.",
+        "Namespace": "Week7/Serverless",
+        "MetricName": "OldestQueuedSeconds",
+        "Dimensions": [
+          {
+            "Name": "Stack",
+            "Value": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Threshold": {
+          "Ref": "QueueThreshold"
+        },
+        "TreatMissingData": "missing",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ]
+      }
+    },
+    "LeaseAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Week 7 report generation is not making progress.",
+        "Namespace": "Week7/Serverless",
+        "MetricName": "ExpiredClaim",
+        "Dimensions": [
+          {
+            "Name": "Stack",
+            "Value": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Threshold": 1,
+        "TreatMissingData": "missing",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ]
+      }
+    },
+    "MonitorAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Week 7 queue telemetry is missing.",
+        "Namespace": "Week7/Serverless",
+        "MetricName": "OldestQueuedSeconds",
+        "Dimensions": [
+          {
+            "Name": "Stack",
+            "Value": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        ],
+        "Statistic": "SampleCount",
+        "Period": 60,
+        "EvaluationPeriods": 3,
+        "ComparisonOperator": "LessThanThreshold",
+        "Threshold": 1,
+        "TreatMissingData": "breaching",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "ApiFunction": {
+      "Value": {
+        "Ref": "Api"
+      }
+    },
+    "WorkerFunction": {
+      "Value": {
+        "Ref": "Worker"
+      }
+    },
+    "JiraFunction": {
+      "Value": {
+        "Ref": "Jira"
+      }
+    },
+    "SeedFunction": {
+      "Value": {
+        "Ref": "Seed"
+      }
+    },
+    "MonitorFunction": {
+      "Value": {
+        "Ref": "Monitor"
+      }
+    },
+    "Url": {
+      "Value": {
+        "Fn::GetAtt": [
+          "HttpApi",
+          "ApiEndpoint"
+        ]
+      }
+    },
+    "Table": {
+      "Value": {
+        "Fn::If": [
+          "NewTable",
+          {
+            "Ref": "Data"
+          },
+          {
+            "Ref": "ExistingTable"
+          }
+        ]
+      }
+    },
+    "RequesterSecret": {
+      "Value": {
+        "Ref": "RequesterSecret"
+      }
+    },
+    "ReviewerSecret": {
+      "Value": {
+        "Ref": "ReviewerSecret"
+      }
+    },
+    "WorkerSchedule": {
+      "Value": {
+        "Ref": "WorkerSchedule"
+      }
+    }
+  }
+}

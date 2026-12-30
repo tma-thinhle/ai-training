@@ -1,0 +1,714 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Disposable Week 7 staging. Export or snapshot data deliberately before teardown.",
+  "Parameters": {
+    "RestoreSnapshot": {"Type": "String", "Default": ""},
+    "HostedZoneId": {"Type": "String", "Default": ""},
+    "SourceAdminSecret": {"Type": "String", "Default": "arn:aws:secretsmanager:us-east-1:000000000000:secret:unused"},
+    "SourceRuntimeSecret": {"Type": "String", "Default": "arn:aws:secretsmanager:us-east-1:000000000000:secret:unused"},
+    "SourceRequesterSecret": {"Type": "String", "Default": "arn:aws:secretsmanager:us-east-1:000000000000:secret:unused"},
+    "SourceReviewerSecret": {"Type": "String", "Default": "arn:aws:secretsmanager:us-east-1:000000000000:secret:unused"},
+    "Site": {
+      "Type": "String",
+      "AllowedPattern": "[a-z0-9]([a-z0-9.-]*[a-z0-9])?"
+    },
+    "GitHubRepository": {
+      "Type": "String",
+      "AllowedPattern": "[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+    },
+    "GitHubOidcProviderArn": {
+      "Type": "String",
+      "AllowedPattern": "arn:[a-z0-9-]+:iam::[0-9]{12}:oidc-provider/token.actions.githubusercontent.com"
+    },
+    "AlertEmail": {
+      "Type": "String"
+    },
+    "Ami": {
+      "Type": "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>",
+      "Default": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+    },
+    "InstanceType": {
+      "Type": "String",
+      "Default": "t3.small"
+    },
+    "DbClass": {
+      "Type": "String",
+      "Default": "db.t4g.micro"
+    },
+    "QueueThreshold": {
+      "Type": "Number",
+      "Default": 180,
+      "MinValue": 30
+    }
+  },
+  "Conditions": {
+    "Restore": {"Fn::Not": [{"Fn::Equals": [{"Ref": "RestoreSnapshot"}, ""]}]},
+    "Fresh": {"Fn::Equals": [{"Ref": "RestoreSnapshot"}, ""]},
+    "ManagedDns": {"Fn::Not": [{"Fn::Equals": [{"Ref": "HostedZoneId"}, ""]}]}
+  },
+  "Resources": {
+    "Dns": {
+      "Type": "AWS::Route53::RecordSet",
+      "Condition": "ManagedDns",
+      "Properties": {
+        "HostedZoneId": {"Ref": "HostedZoneId"},
+        "Name": {"Ref": "Site"},
+        "Type": "A",
+        "TTL": "60",
+        "ResourceRecords": [{"Ref": "Address"}]
+      }
+    },
+    "Vpc": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.72.0.0/16",
+        "EnableDnsSupport": true,
+        "EnableDnsHostnames": true
+      }
+    },
+    "Gateway": {
+      "Type": "AWS::EC2::InternetGateway",
+      "Properties": {}
+    },
+    "Attach": {
+      "Type": "AWS::EC2::VPCGatewayAttachment",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "InternetGatewayId": {
+          "Ref": "Gateway"
+        }
+      }
+    },
+    "PublicSubnet": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.72.0.0/24",
+        "MapPublicIpOnLaunch": true
+      }
+    },
+    "DbSubnetA": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "AvailabilityZone": {
+          "Fn::Select": [
+            0,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.72.10.0/24"
+      }
+    },
+    "DbSubnetB": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "AvailabilityZone": {
+          "Fn::Select": [
+            1,
+            {
+              "Fn::GetAZs": ""
+            }
+          ]
+        },
+        "CidrBlock": "10.72.11.0/24"
+      }
+    },
+    "PublicRoutes": {
+      "Type": "AWS::EC2::RouteTable",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        }
+      }
+    },
+    "Route": {
+      "Type": "AWS::EC2::Route",
+      "Properties": {
+        "RouteTableId": {
+          "Ref": "PublicRoutes"
+        },
+        "DestinationCidrBlock": "0.0.0.0/0",
+        "GatewayId": {
+          "Ref": "Gateway"
+        }
+      },
+      "DependsOn": "Attach"
+    },
+    "PublicAssociation": {
+      "Type": "AWS::EC2::SubnetRouteTableAssociation",
+      "Properties": {
+        "SubnetId": {
+          "Ref": "PublicSubnet"
+        },
+        "RouteTableId": {
+          "Ref": "PublicRoutes"
+        }
+      }
+    },
+    "HostGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "GroupDescription": "Public HTTPS only; HTTP for ACME and redirect",
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 80,
+            "ToPort": 80,
+            "CidrIp": "0.0.0.0/0"
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "DbGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "Vpc"
+        },
+        "GroupDescription": "PostgreSQL from Week 7 host only",
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 5432,
+            "ToPort": 5432,
+            "SourceSecurityGroupId": {
+              "Ref": "HostGroup"
+            }
+          }
+        ]
+      }
+    },
+    "DbSubnets": {
+      "Type": "AWS::RDS::DBSubnetGroup",
+      "Properties": {
+        "DBSubnetGroupDescription": "Private Week 7 subnets",
+        "SubnetIds": [
+          {
+            "Ref": "DbSubnetA"
+          },
+          {
+            "Ref": "DbSubnetB"
+          }
+        ]
+      }
+    },
+    "AdminSecret": {
+      "Condition": "Fresh",
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "RuntimeSecret": {
+      "Condition": "Fresh",
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "RequesterSecret": {
+      "Condition": "Fresh",
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "ReviewerSecret": {
+      "Condition": "Fresh",
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "GenerateSecretString": {
+          "PasswordLength": 36,
+          "ExcludePunctuation": true
+        }
+      }
+    },
+    "Database": {
+      "Type": "AWS::RDS::DBInstance",
+      "Properties": {
+        "Engine": "postgres",
+        "EngineVersion": "16",
+        "DBInstanceClass": {
+          "Ref": "DbClass"
+        },
+        "AllocatedStorage": "20",
+        "StorageType": "gp3",
+        "StorageEncrypted": true,
+        "DBSnapshotIdentifier": {"Fn::If": ["Restore", {"Ref": "RestoreSnapshot"}, {"Ref": "AWS::NoValue"}]},
+        "DBName": {"Fn::If": ["Fresh", "reporting", {"Ref": "AWS::NoValue"}]},
+        "MasterUsername": {"Fn::If": ["Fresh", "week7_admin", {"Ref": "AWS::NoValue"}]},
+        "MasterUserPassword": {
+          "Fn::If": ["Fresh", {"Fn::Sub": "{{resolve:secretsmanager:${AdminSecret}:SecretString}}"}, {"Ref": "AWS::NoValue"}]
+        },
+        "BackupRetentionPeriod": 1,
+        "PubliclyAccessible": false,
+        "MultiAZ": false,
+        "DBSubnetGroupName": {
+          "Ref": "DbSubnets"
+        },
+        "VPCSecurityGroups": [
+          {
+            "Ref": "DbGroup"
+          }
+        ]
+      },
+      "DeletionPolicy": "Delete",
+      "UpdateReplacePolicy": "Snapshot"
+    },
+    "Images": {
+      "Type": "AWS::ECR::Repository",
+      "Properties": {
+        "EmptyOnDelete": true,
+        "ImageTagMutability": "IMMUTABLE",
+        "ImageScanningConfiguration": {
+          "ScanOnPush": true
+        }
+      }
+    },
+    "Logs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "RetentionInDays": 7
+      }
+    },
+    "Alerts": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "Subscription": [
+          {
+            "Protocol": "email",
+            "Endpoint": {
+              "Ref": "AlertEmail"
+            }
+          }
+        ]
+      }
+    },
+    "QueueAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Oldest queued report exceeded the staging threshold. Inspect journalctl -u week7-probe.",
+        "Namespace": "Week7/Staging",
+        "MetricName": "OldestQueuedSeconds",
+        "Dimensions": [
+          {
+            "Name": "Stack",
+            "Value": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Threshold": {
+          "Ref": "QueueThreshold"
+        },
+        "TreatMissingData": "missing",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ]
+      }
+    },
+    "ProbeAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Queue monitor stopped sending data.",
+        "Namespace": "Week7/Staging",
+        "MetricName": "OldestQueuedSeconds",
+        "Dimensions": [
+          {
+            "Name": "Stack",
+            "Value": {
+              "Ref": "AWS::StackName"
+            }
+          }
+        ],
+        "Statistic": "SampleCount",
+        "Period": 60,
+        "EvaluationPeriods": 3,
+        "ComparisonOperator": "LessThanThreshold",
+        "Threshold": 1,
+        "TreatMissingData": "breaching",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "ActionsEnabled": true
+      }
+    },
+    "HostRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "ec2.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
+          }
+        ],
+        "Policies": [
+          {
+            "PolicyName": "Runtime",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "secretsmanager:GetSecretValue"
+                  ],
+                  "Resource": [
+                    {
+                      "Fn::If": ["Fresh", {"Ref": "AdminSecret"}, {"Ref": "SourceAdminSecret"}]
+                    },
+                    {
+                      "Fn::If": ["Fresh", {"Ref": "RuntimeSecret"}, {"Ref": "SourceRuntimeSecret"}]
+                    },
+                    {
+                      "Fn::If": ["Fresh", {"Ref": "RequesterSecret"}, {"Ref": "SourceRequesterSecret"}]
+                    },
+                    {
+                      "Fn::If": ["Fresh", {"Ref": "ReviewerSecret"}, {"Ref": "SourceReviewerSecret"}]
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "ecr:GetAuthorizationToken",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:BatchGetImage",
+                    "ecr:GetDownloadUrlForLayer",
+                    "ecr:BatchCheckLayerAvailability"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Images",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Logs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "logs:DescribeLogStreams",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Logs",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "cloudwatch:PutMetricData",
+                  "Resource": "*",
+                  "Condition": {
+                    "StringEquals": {
+                      "cloudwatch:namespace": "Week7/Staging"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Profile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "HostRole"
+          }
+        ]
+      }
+    },
+    "Host": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {
+          "Ref": "Ami"
+        },
+        "InstanceType": {
+          "Ref": "InstanceType"
+        },
+        "IamInstanceProfile": {
+          "Ref": "Profile"
+        },
+        "SubnetId": {
+          "Ref": "PublicSubnet"
+        },
+        "SecurityGroupIds": [
+          {
+            "Ref": "HostGroup"
+          }
+        ],
+        "MetadataOptions": {
+          "HttpTokens": "required",
+          "HttpPutResponseHopLimit": 1
+        },
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "DeleteOnTermination": true,
+              "Encrypted": true,
+              "VolumeType": "gp3",
+              "VolumeSize": 16
+            }
+          }
+        ],
+        "UserData": {
+        "Fn::Base64": "#!/bin/bash\nset -euo pipefail\ndnf install -y docker\nsystemctl enable --now docker\ninstall -d -m 0700 /opt/week7\ninstall -d /usr/local/lib/docker/cli-plugins\ncd /tmp\nbase=https://github.com/docker/compose/releases/download/v2.39.4\ncurl --retry 4 -fsSLO \"$base/docker-compose-linux-x86_64\"\ncurl --retry 4 -fsSLO \"$base/docker-compose-linux-x86_64.sha256\"\nsha256sum --check docker-compose-linux-x86_64.sha256\ninstall -m 0755 docker-compose-linux-x86_64 /usr/local/lib/docker/cli-plugins/docker-compose\ndocker compose version\ncurl --retry 4 -fsS https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o /opt/week7/rds.pem\nchmod 0644 /opt/week7/rds.pem\ntouch /opt/week7/bootstrap-ready\n"
+        }
+      },
+      "DependsOn": [
+        "PublicAssociation",
+        "Route"
+      ]
+    },
+    "Address": {
+      "Type": "AWS::EC2::EIP",
+      "Properties": {
+        "Domain": "vpc",
+        "InstanceId": {
+          "Ref": "Host"
+        }
+      },
+      "DependsOn": "Attach"
+    },
+    "DeployRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": {
+                  "Ref": "GitHubOidcProviderArn"
+                }
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                  "token.actions.githubusercontent.com:sub": {
+                    "Fn::Sub": "repo:${GitHubRepository}:environment:week7-staging"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "Deploy",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "ecr:GetAuthorizationToken",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:BatchGetImage",
+                    "ecr:BatchCheckLayerAvailability",
+                    "ecr:InitiateLayerUpload",
+                    "ecr:UploadLayerPart",
+                    "ecr:CompleteLayerUpload",
+                    "ecr:PutImage",
+                    "ecr:DescribeImages"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Images",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "ssm:SendCommand",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Host}"
+                    }
+                  ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "ssm:GetCommandInvocation",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "secretsmanager:GetSecretValue",
+                  "Resource": [
+                    {"Fn::If": ["Fresh", {"Ref": "RequesterSecret"}, {"Ref": "SourceRequesterSecret"}]},
+                    {"Fn::If": ["Fresh", {"Ref": "ReviewerSecret"}, {"Ref": "SourceReviewerSecret"}]}
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "Site": {
+      "Value": {
+        "Ref": "Site"
+      }
+    },
+    "PublicIp": {
+      "Value": {
+        "Ref": "Address"
+      }
+    },
+    "Host": {
+      "Value": {
+        "Ref": "Host"
+      }
+    },
+    "Repository": {
+      "Value": {
+        "Ref": "Images"
+      }
+    },
+    "DeployRole": {
+      "Value": {
+        "Fn::GetAtt": [
+          "DeployRole",
+          "Arn"
+        ]
+      }
+    },
+    "DbHost": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Database",
+          "Endpoint.Address"
+        ]
+      }
+    },
+    "AdminSecret": {
+      "Value": {
+        "Fn::If": ["Fresh", {"Ref": "AdminSecret"}, {"Ref": "SourceAdminSecret"}]
+      }
+    },
+    "RuntimeSecret": {
+      "Value": {
+        "Fn::If": ["Fresh", {"Ref": "RuntimeSecret"}, {"Ref": "SourceRuntimeSecret"}]
+      }
+    },
+    "RequesterSecret": {
+      "Value": {
+        "Fn::If": ["Fresh", {"Ref": "RequesterSecret"}, {"Ref": "SourceRequesterSecret"}]
+      }
+    },
+    "ReviewerSecret": {
+      "Value": {
+        "Fn::If": ["Fresh", {"Ref": "ReviewerSecret"}, {"Ref": "SourceReviewerSecret"}]
+      }
+    },
+    "LogGroup": {
+      "Value": {
+        "Ref": "Logs"
+      }
+    },
+    "Database": {
+      "Value": {
+        "Ref": "Database"
+      }
+    }
+  }
+}

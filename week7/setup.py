@@ -59,6 +59,9 @@ def main():
     invite.add_argument("actor")
     invite.add_argument("project")
     invite.add_argument("role", choices=["member", "pm"])
+    invite.add_argument("--reactivate", action="store_true", help="Reactivate an explicitly disabled account")
+    disable = commands.add_parser("disable", help="Disable an account and revoke its sessions")
+    disable.add_argument("actor")
     args = parser.parse_args()
     command = args.command
     cfg = settings()
@@ -79,6 +82,13 @@ def main():
     with connect(cfg) as db:
         if command == "init":
             return init(db)
+        if command == "disable":
+            actor = db.execute("UPDATE users SET active=false WHERE actor=%s RETURNING actor",
+                               (args.actor,)).fetchone()
+            if actor is None:
+                parser.error("Account unavailable.")
+            db.execute("UPDATE auth_sessions SET revoked_at=now() WHERE actor=%s AND revoked_at IS NULL",
+                       (args.actor,))
         if command == "invite":
             db.execute("INSERT INTO users(actor) VALUES(%s) ON CONFLICT DO NOTHING", (args.actor,))
             if password:
@@ -88,14 +98,19 @@ def main():
                     parser.error(str(error))
             elif db.execute("SELECT 1 FROM account_passwords WHERE actor=%s", (args.actor,)).fetchone() is None:
                 parser.error("A new account requires a password.")
+            if args.reactivate:
+                if not password:
+                    parser.error("Reactivation requires a new password.")
+                db.execute("UPDATE users SET active=true WHERE actor=%s", (args.actor,))
             db.execute(
                 """INSERT INTO memberships(actor,project_id,role) VALUES(%s,%s,%s)
                 ON CONFLICT(actor,project_id) DO UPDATE SET role=EXCLUDED.role""",
                 (args.actor, args.project, args.role),
             )
-        else:
+        if command == "seed":
             seed(db, demo_users=not cfg.accounts)
-    print("Account membership saved." if command == "invite" else "Training documents seeded.")
+    print({"invite": "Account membership saved.", "disable": "Account disabled.",
+           "seed": "Training documents seeded."}[command])
 
 
 if __name__ == "__main__":

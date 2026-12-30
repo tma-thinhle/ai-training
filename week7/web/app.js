@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 let report = null, editing = null, reports = [], epoch = 0, busy = false;
 let conflict = null, draftRequest = null, projectAccess = [], authorized = false;
-let accountMode = false;
+let accessToken = null, refreshing = null;
 let queueOffset = 0, queueVersion = 0, queueLoading = null, lastQueue = null;
 let selectedJob = null, activityVersion = 0, activityLoading = null, lastActivity = null;
 const queueLimit = 25;
@@ -76,9 +76,9 @@ function clearReport() {
 function lock(value) {
     busy = value;
     document.querySelectorAll("button,input,select,textarea").forEach(control => {
-        if (!["authorize","actor","close-source"].includes(control.id)) control.disabled = value;
+        if (control.id !== "close-source") control.disabled = value;
     });
-    if (editing) document.querySelectorAll("#new-report,#project,#filter,#recent button,#generate button,#demo-cases button")
+    if (editing) document.querySelectorAll("#new-report,#project,#filter,#recent button,#generate button")
         .forEach(item => item.disabled = true);
     el("queue-rows").querySelectorAll("[data-open-report]").forEach(item => item.disabled = value || Boolean(editing));
     el("activity-actions").querySelectorAll("button").forEach(item => item.disabled = value || Boolean(editing));
@@ -87,10 +87,40 @@ function lock(value) {
     el("queue-prev").disabled = value || queueOffset === 0;
     el("queue-next").disabled = value || !lastQueue?.has_more;
 }
-async function api(path, method = "GET", data, extraHeaders = {}) {
+function sendRequest(path, method, data, extraHeaders) {
     const headers = {"Content-Type":"application/json", ...extraHeaders};
-    if (!accountMode && el("authorize").checked) headers["X-Demo-User"] = el("actor").value;
-    const response = await fetch("/api/" + path, {method, headers, body:JSON.stringify(data), cache:"no-store"});
+    if (accessToken) headers.Authorization = "Bearer " + accessToken;
+    return fetch("/api/" + path, {method, headers, body:JSON.stringify(data), cache:"no-store"});
+}
+function sessionLock(work) {
+    return navigator.locks ? navigator.locks.request("week7-auth-session", work) : work();
+}
+function refreshSession() {
+    if (!refreshing) {
+        refreshing = sessionLock(async () => {
+            const response = await sendRequest("auth/refresh", "POST", {});
+            if (response.status === 401) return false;
+            if (!response.ok) throw new Error("Session refresh failed. Try again.");
+            accessToken = (await response.json()).access_token;
+            return true;
+        }).finally(() => { refreshing = null; });
+    }
+    return refreshing;
+}
+async function api(path, method = "GET", data, extraHeaders = {}) {
+    const tokenUsed = accessToken;
+    let response = await sendRequest(path, method, data, extraHeaders);
+    if (response.status === 401 && !path.startsWith("auth/")) {
+        if ((accessToken && accessToken !== tokenUsed) || await refreshSession()) {
+            response = await sendRequest(path, method, data, extraHeaders);
+        }
+        if (response.status === 401) {
+            accessToken = null;
+            updateAccess();
+            el("message").textContent = "Your session ended. Sign in again.";
+        }
+    }
+    if (response.status === 204) return null;
     const result = await response.json();
     if (!response.ok) {
         const message = result.detail?.message || result.detail || "Request failed";
@@ -154,12 +184,12 @@ function updateAccess() {
     el("filter").value = "";
     showPage();
     lock(false);
-    if (!accountMode && !el("authorize").checked) return;
+    if (!accessToken) return;
     task(async valid => {
         const user = await api("me");
         if (!valid()) return;
         authorized = true;
-        if (accountMode) el("signed-in").textContent = user.actor;
+        el("signed-in").textContent = user.actor;
         projectAccess = user.projects.map(p => p.project_id);
         el("project").replaceChildren(...user.projects.map(p => new Option(p.project_id + " · " + p.role, p.project_id)));
         showPage();
@@ -168,9 +198,25 @@ function updateAccess() {
         await recent(valid);
     });
 }
-el("authorize").checked = false;
-el("authorize").onchange = updateAccess;
-el("actor").onchange = updateAccess;
+el("sign-in").onsubmit = event => {
+    event.preventDefault();
+    task(async () => {
+        const password = el("password").value;
+        el("password").value = "";
+        const tokens = await sessionLock(() => api("auth/login", "POST", {
+            username:el("username").value, password
+        }));
+        accessToken = tokens.access_token;
+        updateAccess();
+    });
+};
+el("sign-out").onclick = () => task(async () => {
+    await sessionLock(async () => {
+        await api("auth/logout", "POST", {});
+        accessToken = null;
+    });
+    updateAccess();
+});
 el("filter").onchange = renderList;
 el("project").onchange = () => { reports=[]; clearReport(); task(recent); };
 el("new-report").onclick = () => { clearReport(); refreshDate(); };
@@ -190,23 +236,22 @@ function generate(payload) {
         showActivity(job);
     });
 }
-function generateFromForm(scenario) {
+function generateFromForm() {
     if (!el("generate").reportValidity()) return;
     const payload = {project_id:el("project").value, sprint_id:Number(el("sprint").value)};
-    generate(scenario ? {...payload, demo_scenario:scenario} : payload);
+    generate(payload);
 }
 el("generate").onsubmit = event => {
     event.preventDefault();
     generateFromForm();
 };
-for (const item of el("demo-cases").querySelectorAll("[data-scenario]")) {
-    item.onclick = () => generateFromForm(item.dataset.scenario);
-}
 function queueVisible() { return location.hash === "#queue"; }
 function showPage() {
     const queue = queueVisible();
-    el("queue-page").hidden = !queue;
-    el("workspace").hidden = queue || !projectAccess.length;
+    for (const id of ["workspace-nav", "signed-in", "sign-out"]) el(id).hidden = !authorized;
+    el("sign-in-panel").hidden = Boolean(accessToken);
+    el("queue-page").hidden = !authorized || !queue;
+    el("workspace").hidden = !authorized || queue || !projectAccess.length;
     el("queue-link").setAttribute("aria-current", queue ? "page" : "false");
     el("reports-link").setAttribute("aria-current", queue ? "false" : "page");
     queueVersion += 1;
@@ -214,7 +259,7 @@ function showPage() {
     el("queue-table-wrap").hidden = el("queue-pagination").hidden = true;
     el("queue-rows").replaceChildren();
     if (!queue) return;
-    el("queue-message").textContent = accountMode || el("authorize").checked ? "Loading queue…" : "Authorize a demo account to view the queue.";
+    el("queue-message").textContent = "Loading queue…";
     if (authorized) {
         refreshQueue();
         refreshActivity();
@@ -373,12 +418,12 @@ function renderActivity({job, events}) {
     el("activity-failure").textContent = problem;
     const actions = [];
     if (job.status === "ready") actions.push(button("Open report", () => openJob(job), "primary"));
-    if (accountMode && job.retryable) {
+    if (job.retryable) {
         actions.push(button("Retry report", () => task(async valid => {
             const queued = await api("jobs/" + job.job_id + "/retry", "POST", {});
             if (valid()) showActivity(queued);
         })));
-    } else if (job.partial || (!accountMode && job.status === "failed")) {
+    } else if (job.partial) {
         actions.push(button("Generate again", () => generate({project_id:job.project_id, sprint_id:job.sprint_id})));
     }
     for (const action of actions) action.disabled = busy || Boolean(editing);
@@ -779,12 +824,8 @@ function render() {
 }
 refreshDate();
 showPage();
-api("access-mode").then(({accounts}) => {
-    if (!accounts) return;
-    accountMode = true;
-    for (const id of ["demo-access", "demo-cases"]) el(id).hidden = true;
-    el("signed-in").hidden = false;
-    updateAccess();
+refreshSession().then(restored => {
+    if (restored) updateAccess();
 }).catch(error => { el("message").textContent = error.message; });
 window.addEventListener("focus", refreshDate);
 setInterval(refreshDate,60000);

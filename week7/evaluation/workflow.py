@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import time
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -237,7 +238,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--case", type=int, choices=range(1, 11))
     args = parser.parse_args()
-    cfg = settings()
+    cfg = replace(settings(), accounts=False)
     Provider(cfg, time.monotonic() + 1)
     args.output.mkdir(parents=True)
     results = []

@@ -1,0 +1,15 @@
+services:
+  api:
+    logging: &cloud
+      driver: awslogs
+      options:
+        awslogs-region: ${AWS_REGION:?}
+        awslogs-group: ${LOG_GROUP:?}
+        awslogs-stream: api
+  worker:
+    logging:
+      <<: *cloud
+      options:
+        awslogs-region: ${AWS_REGION:?}
+        awslogs-group: ${LOG_GROUP:?}
+        awslogs-stream: worker

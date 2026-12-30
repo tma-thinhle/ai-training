@@ -1,0 +1,109 @@
+name: Week 7 staging
+
+on:
+  pull_request:
+    paths: ['week7/**', 'data/**', '.github/workflows/week7-stage.yml']
+  workflow_dispatch:
+    inputs:
+      recover:
+        description: 'Failed commit acknowledged for a roll-forward deploy (optional)'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: week7_test
+          POSTGRES_USER: reporting_test
+          POSTGRES_PASSWORD: reporting_test
+        ports: ['5432/tcp']
+        options: >-
+          --health-cmd "pg_isready -U reporting_test -d week7_test"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r week7/requirements.txt cfn-lint
+      - run: cfn-lint week7/staging/stack.json
+      - env:
+          WEEK7_TEST_DATABASE_URL: postgresql://reporting_test:reporting_test@localhost:${{ job.services.postgres.ports[5432] }}/week7_test
+        run: |
+          python -c 'from week7.db import connect, init; from week7.settings import settings; db = connect(settings(test=True)); init(db); db.commit(); db.close()'
+          python -m pytest -q week7/tests --junitxml=week7-tests.xml
+          python -c 'from xml.etree.ElementTree import parse; assert all(not int(s.get("skipped", "0")) for s in parse("week7-tests.xml").iter("testsuite"))'
+      - run: docker build -f week7/Dockerfile -t week7-tested .
+      - run: python -m week7.staging.rehearse --image week7-tested
+      - if: github.event_name == 'workflow_dispatch'
+        run: docker save week7-tested -o week7-image.tar
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: week7-image
+          path: week7-image.tar
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/week7'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: week7-staging
+    concurrency:
+      group: week7-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WEEK7_STAGE_CONFIG: ${{ vars.WEEK7_STAGE_CONFIG }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: week7-image
+      - id: settings
+        run: |
+          echo "region=$(jq -er '.region' <<< "$WEEK7_STAGE_CONFIG")" >> "$GITHUB_OUTPUT"
+          echo "role=$(jq -er '.deploy_role' <<< "$WEEK7_STAGE_CONFIG")" >> "$GITHUB_OUTPUT"
+          echo "repository=$(jq -er '.repository' <<< "$WEEK7_STAGE_CONFIG")" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ steps.settings.outputs.region }}
+          role-to-assume: ${{ steps.settings.outputs.role }}
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+      - name: Publish release and resolve its immutable digest
+        id: image
+        env:
+          REPO: ${{ steps.settings.outputs.repository }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          TAG="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker load -i week7-image.tar
+          docker tag week7-tested "$REGISTRY/$REPO:$TAG"
+          docker push "$REGISTRY/$REPO:$TAG"
+          DIGEST=$(aws ecr describe-images --repository-name "$REPO" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text)
+          echo "ref=$REGISTRY/$REPO@$DIGEST" >> "$GITHUB_OUTPUT"
+      - name: Deploy and verify synthetic report
+        env:
+          IMAGE: ${{ steps.image.outputs.ref }}
+          RECOVER: ${{ inputs.recover }}
+        run: python -m week7.staging.remote deploy --image "$IMAGE" --commit "$GITHUB_SHA" --recover "$RECOVER"
+      - name: Verify full HTTPS workflow from outside AWS host
+        run: |
+          SITE=$(jq -er '.site' <<< "$WEEK7_STAGE_CONFIG")
+          requester=$(aws secretsmanager get-secret-value --secret-id "$(jq -er '.requester_secret' <<< "$WEEK7_STAGE_CONFIG")" --query SecretString --output text)
+          reviewer=$(aws secretsmanager get-secret-value --secret-id "$(jq -er '.reviewer_secret' <<< "$WEEK7_STAGE_CONFIG")" --query SecretString --output text)
+          echo "::add-mask::$requester"
+          echo "::add-mask::$reviewer"
+          export WEEK7_RELEASE_REQUESTER_PASSWORD="$requester" WEEK7_RELEASE_REVIEWER_PASSWORD="$reviewer"
+          docker run --rm -e WEEK7_RELEASE_REQUESTER_PASSWORD -e WEEK7_RELEASE_REVIEWER_PASSWORD \
+            week7-tested python -m week7.release_check "https://$SITE" --expected-release "$GITHUB_SHA"

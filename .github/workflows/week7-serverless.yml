@@ -1,0 +1,87 @@
+name: Week 7 serverless
+
+on:
+  pull_request:
+    paths: ['week7/**', 'data/**', '.github/workflows/week7-serverless.yml']
+  workflow_dispatch:
+    inputs:
+      publish_only:
+        description: 'Publish the verified image for the first CloudFormation deployment'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install cfn-lint
+      - run: cfn-lint --non-zero-exit-code error -t week7/serverless/registry.json week7/serverless/stack.json
+      - run: docker build --platform linux/amd64 --provenance=false --build-arg RELEASE_SHA="$GITHUB_SHA" -f week7/serverless/Dockerfile -t week7-serverless:ci .
+      - run: bash week7/serverless/test-local.sh week7-serverless:ci
+      - if: github.event_name == 'workflow_dispatch'
+        run: docker save week7-serverless:ci -o serverless-image.tar
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: week7-serverless-image
+          path: serverless-image.tar
+          retention-days: 1
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/week7'
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: week7-staging
+    timeout-minutes: 25
+    concurrency:
+      group: week7-serverless-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WEEK7_LAMBDA_CONFIG: ${{ vars.WEEK7_LAMBDA_CONFIG }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: week7-serverless-image
+      - id: settings
+        run: |
+          echo "region=$(jq -er '.region' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
+          echo "role=$(jq -er '.role' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
+          echo "repository=$(jq -er '.repository' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ steps.settings.outputs.region }}
+          role-to-assume: ${{ steps.settings.outputs.role }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - id: publish
+        env:
+          REPO: ${{ steps.settings.outputs.repository }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          TAG="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker load -i serverless-image.tar
+          docker tag week7-serverless:ci "$REGISTRY/$REPO:$TAG"
+          docker push "$REGISTRY/$REPO:$TAG"
+          DIGEST=$(aws ecr describe-images --repository-name "$REPO" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text)
+          IMAGE="$REGISTRY/$REPO@$DIGEST"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          printf 'Image: `%s`\n\nCommit: `%s`\n' "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - if: ${{ !inputs.publish_only }}
+        env:
+          IMAGE: ${{ steps.publish.outputs.image }}
+          AWS_REGION: ${{ steps.settings.outputs.region }}
+        run: |
+          docker run --rm --entrypoint python \
+            -e WEEK7_LAMBDA_CONFIG -e AWS_REGION -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
+            week7-serverless:ci -m week7.serverless.cloud deploy --image "$IMAGE" --commit "$GITHUB_SHA"

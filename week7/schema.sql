@@ -4,6 +4,21 @@ CREATE TABLE IF NOT EXISTS users (actor text PRIMARY KEY, active boolean NOT NUL
 CREATE TABLE IF NOT EXISTS account_passwords (
  actor text PRIMARY KEY REFERENCES users ON DELETE CASCADE, salt bytea NOT NULL, digest bytea NOT NULL
 );
+CREATE TABLE IF NOT EXISTS auth_sessions (
+ id uuid PRIMARY KEY, actor text NOT NULL REFERENCES users ON DELETE CASCADE,
+ expires_at timestamptz NOT NULL, revoked_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS auth_sessions_actor ON auth_sessions(actor);
+CREATE INDEX IF NOT EXISTS auth_sessions_expiration ON auth_sessions(expires_at);
+CREATE TABLE IF NOT EXISTS auth_tokens (
+ digest bytea PRIMARY KEY, session_id uuid NOT NULL REFERENCES auth_sessions ON DELETE CASCADE,
+ kind text NOT NULL CHECK (kind IN ('access','refresh')), expires_at timestamptz NOT NULL, used_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS auth_tokens_session ON auth_tokens(session_id);
+CREATE TABLE IF NOT EXISTS auth_attempts (
+ subject bytea PRIMARY KEY, attempts int NOT NULL, until_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_attempts_expiration ON auth_attempts(until_at);
 CREATE TABLE IF NOT EXISTS projects (project_id text PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS memberships (
  actor text REFERENCES users, project_id text REFERENCES projects, role text NOT NULL CHECK(role IN ('member','pm')), PRIMARY KEY(actor,project_id)

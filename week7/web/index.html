@@ -6,17 +6,19 @@
 </head>
 <body>
 <header><strong><span class="mark">W</span>Project reports</strong>
-<nav class="page-nav" aria-label="Workspace">
+<nav id="workspace-nav" class="page-nav" aria-label="Workspace" hidden>
 <a id="reports-link" href="#reports">Reports</a><a id="queue-link" href="#queue">Queue</a>
 </nav>
 <span id="signed-in" hidden></span>
-<div class="access" id="demo-access">
-<label>Demo user<select id="actor">
-<option value="alpha-member">ALPHA member</option><option value="alpha-pm">ALPHA PM</option>
-<option value="beta-pm">BETA PM</option><option value="gamma-pm">GAMMA PM</option>
-</select></label>
-<label class="authorize"><input type="checkbox" id="authorize" role="switch" autocomplete="off">Authorize</label>
-</div></header>
+<button id="sign-out" type="button" hidden>Sign out</button></header>
+<section class="sign-in-card" id="sign-in-panel" aria-labelledby="sign-in-title">
+<h1 id="sign-in-title">Sign in</h1>
+<form id="sign-in" method="post" action="/api/auth/login">
+<label>Username <input id="username" name="username" autocomplete="username" maxlength="128" required></label>
+<label>Password <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+<button class="primary" type="submit">Sign in</button>
+</form>
+</section>
 <p id="message" role="status" aria-live="polite"></p>
 <main id="queue-page" hidden>
 <section class="activity-card" id="activity-panel" aria-labelledby="activity-heading" hidden>
@@ -73,15 +75,6 @@
 <button class="primary">Generate draft</button>
 </form>
 <p id="date-note" class="muted">New reports use today's date.</p>
-<details id="demo-cases" class="demo-cases">
-<summary>Demo cases</summary>
-<p class="muted">Run a simulated failure using the selected project and sprint.</p>
-<div class="demo-options">
-<button type="button" data-scenario="jira-retry"><strong>Jira recovers after retry</strong><small>First read times out. The next attempt succeeds.</small></button>
-<button type="button" data-scenario="jira-unavailable"><strong>Jira stays unavailable</strong><small>All sprint reads time out. The job fails before drafting.</small></button>
-<button type="button" data-scenario="retrieval-partial"><strong>Document search partially fails</strong><small>Batch 2 times out. Draft keeps evidence from batch 1.</small></button>
-</div>
-</details>
 </section>
 <article id="report-panel" hidden>
 <div id="summary"></div><p id="report-meta" class="muted"></p>

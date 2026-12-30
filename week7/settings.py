@@ -31,6 +31,7 @@ class Settings:
     spend_category: str = "reviewer"
     model_job: UUID | None = None
     budget_dsn: str = field(default="", repr=False)
+    secure_cookies: bool = True
 
 
 def settings(test=False) -> Settings:
@@ -54,7 +55,7 @@ def settings(test=False) -> Settings:
     mode = read("MODE", "live")
     if mode != "live":
         raise ValueError("Week 7 requires WEEK7_MODE=live")
-    auth_mode = read("AUTH_MODE", "demo")
+    auth_mode = read("AUTH_MODE", "accounts")
     if auth_mode not in {"demo", "accounts"}:
         raise ValueError("WEEK7_AUTH_MODE must be demo or accounts")
     return Settings(
@@ -78,4 +79,5 @@ def settings(test=False) -> Settings:
         int(read("EMBEDDING_MICROUSD_PER_MILLION", "0")),
         read("SPEND_CATEGORY", "reviewer"),
         budget_dsn=read("BUDGET_DATABASE_URL"),
+        secure_cookies=read("COOKIE_SECURE", "1") != "0",
     )

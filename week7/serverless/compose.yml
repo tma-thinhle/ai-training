@@ -1,0 +1,33 @@
+name: week7-serverless
+x-app: &app
+  image: ${WEEK7_SERVERLESS_IMAGE:-week7-serverless:local}
+  build:
+    context: ../..
+    dockerfile: week7/serverless/Dockerfile
+  environment: &environment
+    AWS_REGION: us-east-1
+    AWS_ACCESS_KEY_ID: local
+    AWS_SECRET_ACCESS_KEY: local
+    WEEK7_DDB_TABLE: week7-local
+    WEEK7_DDB_ENDPOINT: http://db:8000
+    WEEK7_JIRA_URL: http://jira:8001
+    WEEK7_COOKIE_SECURE: "0"
+    WEEK7_MAX_QUEUED: "25"
+services:
+  db:
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+  api:
+    <<: *app
+    entrypoint: [python, -m, uvicorn, "week7.serverless.api:local_app", --factory, --host, "0.0.0.0", --port, "8007"]
+    ports: ["127.0.0.1:8007:8007"]
+    depends_on: [db]
+  jira:
+    <<: *app
+    environment:
+      <<: *environment
+      WEEK7_RELEASE_FIXTURES: "1"
+    entrypoint: [python, -m, uvicorn, "week7.mock_jira:app", --host, "0.0.0.0", --port, "8001"]
+  setup:
+    <<: *app
+    entrypoint: [python, -m, week7.serverless.setup, local-init]

@@ -29,11 +29,15 @@ def generate_report(
     before_save=None,
     on_saved=None,
     activity=None,
+    persistence=None,
 ):
     start = clock()
     deadline = start + 100
-    with connect(cfg) as db:
-        authorize(db, actor, request.project_id)
+    if persistence is None:
+        with connect(cfg) as db:
+            authorize(db, actor, request.project_id)
+    else:
+        persistence.authorize(actor, request.project_id)
     steps = []
     warnings = []
     run = dict(
@@ -179,6 +183,8 @@ def generate_report(
             duration_ms=round((clock() - start) * 1000),
         )
         warnings.extend(gaps)
+        if persistence is not None:
+            return persistence.complete(run, sections, evidence)
         with connect(cfg) as db:
             authorize(db, actor, request.project_id)
             if before_save is not None:
@@ -202,8 +208,12 @@ def generate_report(
         run.update(
             outcome="denied" if denied else "failed", duration_ms=round((clock() - start) * 1000)
         )
-        with connect(cfg) as db:
-            store.save_run(db, run)
+        if persistence is None:
+            with connect(cfg) as db:
+                store.save_run(db, run)
+        else:
+            run["failure_type"] = type(exc).__name__
+            persistence.failed_run = run
         raise HTTPException(
             403 if denied else 503,
             {

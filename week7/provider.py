@@ -12,18 +12,18 @@ class ProviderCredentialsRejected(ConnectionError):
     pass
 
 
-def validate_live_config(cfg):
+def validate_live_config(cfg, budget_factory=ModelBudget):
     if (
         cfg.mode != "live" or not cfg.enabled or not cfg.key or not cfg.model
         or min(cfg.requests, cfg.inputs, cfg.outputs) < 1
     ):
         raise ValueError("Live model settings and limits required.")
-    return ModelBudget(cfg) if cfg.accounts or cfg.daily_microusd else None
+    return budget_factory(cfg) if cfg.accounts or cfg.daily_microusd else None
 
 
 class Provider:
-    def __init__(self, cfg, deadline, client=None, counter=None):
-        self.budget = validate_live_config(cfg)
+    def __init__(self, cfg, deadline, client=None, counter=None, *, budget_factory=ModelBudget):
+        self.budget = validate_live_config(cfg, budget_factory)
         self.cfg = cfg
         self.deadline = deadline
         self.usage = {"requests": 0, "estimated_input": 0, "actual_input": 0, "actual_output": 0}

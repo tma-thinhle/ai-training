@@ -1,5 +1,6 @@
 import logging
 import os
+from dataclasses import replace
 from datetime import date
 from typing import Annotated
 from uuid import UUID, uuid4
@@ -7,10 +8,12 @@ from uuid import UUID, uuid4
 import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
+from . import sessions
 from .auth import DEMO_USERS, authenticate, authorize, identity
 from .db import connect
 from .reporting import activity, jobs, store
@@ -19,11 +22,22 @@ from .settings import ROOT, settings
 from week7.release_fixture import PROJECT, REQUESTER
 
 
+class Login(BaseModel):
+    username: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=256)
+
+
+def sign_in_required():
+    return HTTPException(401, "Sign in to use Weekly reports.", headers={"WWW-Authenticate": "Bearer"})
+
+
 def create_app(config=None):
-    cfg = config or settings()
+    cfg = config or replace(settings(), accounts=True)
     accounts = getattr(cfg, "accounts", False)
     app = FastAPI(title="Weekly reports", openapi_url=None if accounts else "/openapi.json")
-    basic = HTTPBasic(auto_error=False, realm="Reports")
+    bearer = HTTPBearer(auto_error=False)
+    secure = getattr(cfg, "secure_cookies", True)
+    refresh_cookie = "__Host-week7-refresh" if secure else "week7-local-refresh"
 
     @app.middleware("http")
     async def fresh_interface(request: Request, call_next):
@@ -46,14 +60,17 @@ def create_app(config=None):
         return JSONResponse({"detail": "Database unavailable.", "run_id": ref}, 503)
 
     def current_user(
-        credentials: Annotated[HTTPBasicCredentials | None, Depends(basic)],
+        credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
         actor: Annotated[str | None, Header(alias="X-Demo-User")] = None,
     ) -> str:
         if accounts:
             if credentials is None:
-                raise HTTPException(401, "Sign in to use Weekly reports.", headers={"WWW-Authenticate": 'Basic realm="Reports"'})
+                raise sign_in_required()
             with connect(cfg) as db:
-                return authenticate(db, credentials.username, credentials.password)
+                user = sessions.current_actor(db, credentials.credentials)
+            if user is None:
+                raise sign_in_required()
+            return user
         if actor not in DEMO_USERS:
             raise HTTPException(403, "Turn on Authorize to use Weekly reports.")
         with connect(cfg) as db:
@@ -63,10 +80,54 @@ def create_app(config=None):
     QueueResponse = jobs.AccountQueuePage if accounts else jobs.QueuePage
 
     if accounts:
-        @app.get("/", include_in_schema=False)
-        @app.get("/index.html", include_in_schema=False)
-        def signed_in_home(_actor: DemoUser):
-            return FileResponse(ROOT / "web" / "index.html")
+        def browser_request(request):
+            if request.headers.get("sec-fetch-site") in {"cross-site", "same-site"}:
+                raise HTTPException(403, "Use the report workspace to sign in.")
+
+        def token_response(response, tokens):
+            access, refresh = tokens
+            response.set_cookie(refresh_cookie, refresh, max_age=sessions.REFRESH_SECONDS,
+                                secure=secure, httponly=True, samesite="strict")
+            return {"access_token": access, "token_type": "Bearer", "expires_in": sessions.ACCESS_SECONDS}
+
+        @app.post("/api/auth/login")
+        def login(request: Request, response: Response, payload: Login):
+            browser_request(request)
+            with connect(cfg) as db:
+                allowed = sessions.allow_login(db, payload.username)
+                actor = None
+                if allowed:
+                    try:
+                        actor = authenticate(db, payload.username, payload.password)
+                    except HTTPException as exc:
+                        if exc.status_code != 401:
+                            raise
+                if actor:
+                    sessions.clear_attempts(db, payload.username)
+                    tokens = sessions.start(db, actor)
+            if not allowed:
+                raise HTTPException(429, "Too many sign-in attempts. Try again later.",
+                                    headers={"Retry-After": str(sessions.LOGIN_SECONDS)})
+            if actor is None:
+                raise HTTPException(401, "Invalid username or password.")
+            return token_response(response, tokens)
+
+        @app.post("/api/auth/refresh")
+        def refresh(request: Request, response: Response):
+            browser_request(request)
+            with connect(cfg) as db:
+                tokens = sessions.rotate(db, request.cookies.get(refresh_cookie))
+            if tokens is None:
+                raise sign_in_required()
+            return token_response(response, tokens)
+
+        @app.post("/api/auth/logout", status_code=204)
+        def logout(request: Request, response: Response,
+                   credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
+            browser_request(request)
+            with connect(cfg) as db:
+                sessions.logout(db, request.cookies.get(refresh_cookie), credentials.credentials if credentials else None)
+            response.delete_cookie(refresh_cookie, secure=secure, httponly=True, samesite="strict")
 
     @app.get("/api/access-mode")
     def access_mode():
@@ -80,6 +141,7 @@ def create_app(config=None):
                 db.execute("SELECT attempt, error_code, telemetry_gap FROM report_jobs LIMIT 0")
                 if accounts:
                     db.execute("SELECT actor FROM account_passwords LIMIT 0")
+                    db.execute("SELECT id FROM auth_sessions LIMIT 0")
         except psycopg.Error:
             return JSONResponse({"status": "unavailable"}, 503)
         return {"status": "ready", "release": os.environ.get("WEEK7_RELEASE", "local")}

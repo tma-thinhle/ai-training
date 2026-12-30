@@ -16,7 +16,7 @@ from week7.settings import settings
 from week7.tests.support import fake_provider, fixture_search, prepare, relay, session
 from week7.worker import run_next
 from week7.model_budget import BudgetBlocked, ModelBudget
-from week7.release_check import check
+from week7.release_check import check, login_headers
 from week7.release_fixture import ISSUE, PROJECT, REQUESTER, REVIEWER, seed_release_project
 
 
@@ -110,45 +110,43 @@ def test_accounts_scope_queue_and_require_peer_approval_for_each_revision(databa
             db.execute("INSERT INTO memberships VALUES(%s,%s,'pm')", (actor, project))
             set_password(db, actor, TEST_PASSWORD)
 
-    def login(actor):
-        return (actor, TEST_PASSWORD)
-
     with TestClient(create_app(cfg)) as client:
         assert client.get("/readyz").json() == {"status": "ready", "release": "local-test-build"}
-        assert client.get("/").status_code == 401
-        assert client.get("/", auth=login(author)).status_code == 200
+        assert client.get("/").status_code == 200
+        assert "Authorize" not in client.get("/").text
+        credentials = {actor: login_headers(client, actor, TEST_PASSWORD) for actor in (author, reviewer, outsider)}
         assert client.get("/api/me", headers={"X-Demo-User": "alpha-pm"}).status_code == 401
-        me = client.get("/api/me", auth=login(author)).json()
+        me = client.get("/api/me", headers=credentials[author]).json()
         assert me == {"actor": author, "projects": [{"project_id": "ALPHA", "role": "pm"}]}
-        assert client.post("/api/reports", auth=login(author), data=REPORT_REQUEST).status_code == 415
+        assert client.post("/api/reports", headers=credentials[author], data=REPORT_REQUEST).status_code == 415
         assert client.post(
-            "/api/reports", auth=login(author), json={**REPORT_REQUEST, "demo_scenario": "jira-retry"},
+            "/api/reports", headers=credentials[author], json={**REPORT_REQUEST, "demo_scenario": "jira-retry"},
         ).status_code == 422
-        submitted = client.post("/api/reports", auth=login(author), json=REPORT_REQUEST)
+        submitted = client.post("/api/reports", headers=credentials[author], json=REPORT_REQUEST)
         assert submitted.status_code == 202, submitted.text
         job_id = submitted.json()["job_id"]
-        assert client.get(f"/api/jobs/{job_id}", auth=login(outsider)).status_code == 404
-        queue = client.get("/api/jobs", auth=login(outsider)).json()
+        assert client.get(f"/api/jobs/{job_id}", headers=credentials[outsider]).status_code == 404
+        queue = client.get("/api/jobs", headers=credentials[outsider]).json()
         assert all(row["project_id"] == "BETA" for row in queue["jobs"])
         assert run_next(cfg, job_id=job_id, **WORKFLOW)
         path = f"/api/reports/{job_id}"
         revision = {"expected_revision": 1}
-        assert client.post(path + "/submit", auth=login(author), json=revision).status_code == 200
-        assert client.post(path + "/approve", auth=login(author), json=revision).status_code == 403
-        assert client.post(path + "/approve", auth=login(outsider), json=revision).status_code == 404
-        approved = client.post(path + "/approve", auth=login(reviewer), json=revision)
+        assert client.post(path + "/submit", headers=credentials[author], json=revision).status_code == 200
+        assert client.post(path + "/approve", headers=credentials[author], json=revision).status_code == 403
+        assert client.post(path + "/approve", headers=credentials[outsider], json=revision).status_code == 404
+        approved = client.post(path + "/approve", headers=credentials[reviewer], json=revision)
         assert approved.status_code == 200
         approved = approved.json()
-        edited = client.patch(path, auth=login(author), json={
+        edited = client.patch(path, headers=credentials[author], json={
             **revision, "expected_state": "approved", "title": "Revised report", "sections": approved["sections"],
         })
         assert edited.status_code == 200, edited.text
         assert edited.json()["revision"] == 2 and edited.json()["state"] == "draft"
         revision = {"expected_revision": 2}
-        assert client.post(path + "/send", auth=login(reviewer), json=revision).status_code == 409
-        assert client.post(path + "/submit", auth=login(author), json=revision).status_code == 200
-        assert client.post(path + "/approve", auth=login(reviewer), json=revision).status_code == 200
-        sent = client.post(path + "/send", auth=login(reviewer), json=revision)
+        assert client.post(path + "/send", headers=credentials[reviewer], json=revision).status_code == 409
+        assert client.post(path + "/submit", headers=credentials[author], json=revision).status_code == 200
+        assert client.post(path + "/approve", headers=credentials[reviewer], json=revision).status_code == 200
+        sent = client.post(path + "/send", headers=credentials[reviewer], json=revision)
         assert sent.status_code == 200 and sent.json()["receipt"]["revision"] == 2
 
 
@@ -174,19 +172,20 @@ def test_retry_preserves_report_id_and_requires_the_requester(database):
             db.execute("INSERT INTO memberships VALUES(%s,'ALPHA','member')", (actor,))
             set_password(db, actor, TEST_PASSWORD)
     with TestClient(create_app(cfg)) as client:
-        auth = (author, TEST_PASSWORD)
-        job_id = client.post("/api/reports", auth=auth, json=REPORT_REQUEST).json()["job_id"]
+        auth = login_headers(client, author, TEST_PASSWORD)
+        other_headers = login_headers(client, other, TEST_PASSWORD)
+        job_id = client.post("/api/reports", headers=auth, json=REPORT_REQUEST).json()["job_id"]
         with connect(cfg) as db:
             jobs.claim(db, job_id)
             jobs.finish(db, job_id, 1, error="Jira timed out.", error_code="jira_timeout")
         path = f"/api/jobs/{job_id}"
-        assert client.get(path, auth=auth).json()["retryable"]
-        assert client.post(path + "/retry", auth=(other, TEST_PASSWORD), json={}).status_code == 409
+        assert client.get(path, headers=auth).json()["retryable"]
+        assert client.post(path + "/retry", headers=other_headers, json={}).status_code == 409
         for _ in range(2):
-            restarted = client.post(path + "/retry", auth=auth, json={})
+            restarted = client.post(path + "/retry", headers=auth, json={})
             assert restarted.status_code == 202 and restarted.json()["job_id"] == job_id
         assert run_next(cfg, job_id=job_id, **WORKFLOW)
-        assert client.get(path, auth=auth).json()["report_id"] == job_id
+        assert client.get(path, headers=auth).json()["report_id"] == job_id
 
 
 def test_model_budget_reserves_capacity_before_concurrent_requests(database):
@@ -260,6 +259,57 @@ def test_release_check_admits_only_its_accounts_and_uses_pgvector(database, monk
 
         monkeypatch.setattr(client, "request", request)
         job_id = check(client, passwords[REQUESTER], passwords[REVIEWER], wait_seconds=8)
-        run = client.get(f"/api/jobs/{job_id}", auth=(REQUESTER, passwords[REQUESTER])).json()["run_id"]
-        trace = client.get(f"/api/runs/{run}", auth=(REQUESTER, passwords[REQUESTER])).json()
+        headers = login_headers(client, REQUESTER, passwords[REQUESTER])
+        run = client.get(f"/api/jobs/{job_id}", headers=headers).json()["run_id"]
+        trace = client.get(f"/api/runs/{run}", headers=headers).json()
         assert any(step["name"] == "documents" and step["method"] == "multi-query" for step in trace["steps"])
+
+
+def test_bearer_refresh_rotation_replay_and_logout(database):
+    cfg = replace(database, accounts=True)
+    actor = f"week7-auth-{uuid4()}"
+    with connect(cfg) as db:
+        db.execute("INSERT INTO users(actor) VALUES(%s)", (actor,))
+        set_password(db, actor, TEST_PASSWORD)
+
+    with TestClient(create_app(cfg), base_url="https://reports.example.test") as client:
+        assert client.get("/api/me", auth=(actor, TEST_PASSWORD)).status_code == 401
+        login = client.post("/api/auth/login", json={"username": actor, "password": TEST_PASSWORD})
+        assert login.status_code == 200
+        original = client.cookies.get("__Host-week7-refresh")
+        cookie = login.headers["set-cookie"].lower()
+        assert "httponly" in cookie and "secure" in cookie and "samesite=strict" in cookie
+        assert "refresh_token" not in login.json()
+        access = {"Authorization": "Bearer " + login.json()["access_token"]}
+        assert client.get("/api/me", headers=access).status_code == 200
+        assert client.post("/api/auth/refresh", json={}, headers={"Sec-Fetch-Site": "cross-site"}).status_code == 403
+        with connect(cfg) as db:
+            db.execute("UPDATE auth_tokens SET expires_at=now()-interval '1 second' WHERE kind='access' AND session_id IN (SELECT id FROM auth_sessions WHERE actor=%s)", (actor,))
+        assert client.get("/api/me", headers=access).status_code == 401
+        renewed = client.post("/api/auth/refresh", json={})
+        assert renewed.status_code == 200 and client.cookies.get("__Host-week7-refresh") != original
+        active = {"Authorization": "Bearer " + renewed.json()["access_token"]}
+        assert client.get("/api/me", headers=active).status_code == 200
+        replay = client.post("/api/auth/refresh", json={}, headers={"Cookie": "__Host-week7-refresh=" + original})
+        assert replay.status_code == 401
+        assert client.get("/api/me", headers=active).status_code == 401
+        assert client.post("/api/auth/refresh", json={}).status_code == 401
+
+        new_access = login_headers(client, actor, TEST_PASSWORD)
+        assert client.post("/api/auth/logout", headers=new_access, json={}).status_code == 204
+        assert client.get("/api/me", headers=new_access).status_code == 401
+        new_access = login_headers(client, actor, TEST_PASSWORD)
+        with connect(cfg) as db:
+            set_password(db, actor, TEST_PASSWORD + "-changed")
+        assert client.get("/api/me", headers=new_access).status_code == 401
+
+
+def test_login_attempts_are_bounded(database):
+    config = replace(database, accounts=True)
+    username = f"absent-{uuid4()}"
+    with TestClient(create_app(config)) as client:
+        payload = {"username": username, "password": "wrong-password"}
+        for _ in range(8):
+            assert client.post("/api/auth/login", json=payload).status_code == 401
+        throttled = client.post("/api/auth/login", json=payload)
+        assert throttled.status_code == 429 and throttled.headers["Retry-After"] == "600"

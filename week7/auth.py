@@ -35,6 +35,7 @@ def set_password(db, actor, password):
         ON CONFLICT(actor) DO UPDATE SET salt=EXCLUDED.salt,digest=EXCLUDED.digest""",
         (actor, salt, _password_digest(password, salt)),
     )
+    db.execute("UPDATE auth_sessions SET revoked_at=now() WHERE actor=%s AND revoked_at IS NULL", (actor,))
 
 
 def authenticate(db, actor, password):
@@ -46,7 +47,7 @@ def authenticate(db, actor, password):
         digest = _password_digest(password, row["salt"] if row else bytes(16))
         if hmac.compare_digest(digest, row["digest"] if row else bytes(64)) and row:
             return actor
-    raise HTTPException(401, "Valid account credentials required.", headers={"WWW-Authenticate": 'Basic realm="Reports"'})
+    raise HTTPException(401, "Valid account credentials required.")
 
 
 def authorize(db, actor: str, project: str, hidden=False):
