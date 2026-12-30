@@ -10,9 +10,19 @@
       "Type": "String",
       "AllowedPattern": "[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
     },
+    "GitHubOidcSubject": {
+      "Type": "String",
+      "Default": "",
+      "AllowedPattern": "^(?:|repo:[A-Za-z0-9_.-]+@[0-9]+/[A-Za-z0-9_.-]+@[0-9]+:environment:week7-staging)$"
+    },
     "OidcProviderArn": {
       "Type": "String",
       "AllowedPattern": "arn:[a-z0-9-]+:iam::[0-9]{12}:oidc-provider/token.actions.githubusercontent.com"
+    }
+  },
+  "Conditions": {
+    "UseExplicitOidcSubject": {
+      "Fn::Not": [{"Fn::Equals": [{"Ref": "GitHubOidcSubject"}, ""]}]
     }
   },
   "Resources": {
@@ -44,7 +54,11 @@
                 "StringEquals": {
                   "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
                   "token.actions.githubusercontent.com:sub": {
-                    "Fn::Sub": "repo:${GitHubRepository}:environment:week7-staging"
+                    "Fn::If": [
+                      "UseExplicitOidcSubject",
+                      {"Ref": "GitHubOidcSubject"},
+                      {"Fn::Sub": "repo:${GitHubRepository}:environment:week7-staging"}
+                    ]
                   }
                 }
               }

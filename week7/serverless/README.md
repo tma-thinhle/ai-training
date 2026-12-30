@@ -38,6 +38,7 @@ Prepare an approved AWS sandbox account, a region, a GitHub repository, and that
 Install the operator-side dependencies in the active Python environment with `python -m pip install -r week7/requirements.txt -r week7/serverless/requirements.txt`. The PowerShell lifecycle script uses AWS CLI for provisioning and this Python environment for the release check.
 
 1. Run the registry step. Use the resulting reference-only JSON as the GitHub environment variable `WEEK7_LAMBDA_CONFIG`.
+   In **Settings → Environments → week7-staging**, choose **Environment variables** and paste the complete JSON file contents. The release job reads the variable from `vars` and validates its `region`, `role`, and `repository` fields before assuming the AWS role.
 2. Dispatch **Week 7 serverless** with **publish_only** checked on the **week7** branch. The workflow builds a Linux x86-64 image, tests it with DynamoDB Local, and publishes that exact image to ECR. Copy the image digest and commit from the workflow summary.
 3. Run the `up` step with the published digest. It creates the Lambda functions, HTTP API, DynamoDB table and vector index, schedules, alerts, and generated release credentials. It seeds the release accounts and documents, waits until an actual `SearchVectors` query returns the approved release document, then runs the HTTPS workflow.
 4. Confirm the SNS email invitation. Replace `WEEK7_LAMBDA_CONFIG` with the updated JSON that includes the URL and references to the release credentials.
@@ -58,6 +59,8 @@ $stage = @{
 ```
 
 If the registry stack already exists and you need to recreate the initial JSON for the publish-only workflow, run `./week7/serverless/Stage.ps1 registry-config @stage`. It reads the existing stack outputs and writes the initial configuration locally. Use it before the first `up`, which writes the full configuration with the staging URL.
+
+If AWS denies `sts:AssumeRoleWithWebIdentity`, compare the `sub` and `aud` printed by **Show GitHub OIDC subject** with the registry deploy role's IAM trust policy. The workflow prints the two claims and keeps the token out of the log. For an immutable subject of the form `repo:owner@OWNER_ID/repo@REPO_ID:environment:week7-staging`, run the `registry` command again with the observed exact `-OidcSubject`. If the workflow emits the previous format, pass the GitHub repository name with the exact casing shown in the claim. See [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
 
 Use the runtime configuration to change the worker schedule without touching the API or queue:
 

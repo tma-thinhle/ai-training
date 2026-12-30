@@ -53,11 +53,49 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: week7-serverless-image
-      - id: settings
+      - name: Validate staging configuration
+        id: settings
         run: |
-          echo "region=$(jq -er '.region' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
-          echo "role=$(jq -er '.role' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
-          echo "repository=$(jq -er '.repository' <<< "$WEEK7_LAMBDA_CONFIG")" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          raw = os.environ.get("WEEK7_LAMBDA_CONFIG", "").strip()
+          if not raw:
+              raise SystemExit("::error::WEEK7_LAMBDA_CONFIG is missing from the week7-staging environment variables.")
+          try:
+              config = json.loads(raw)
+          except ValueError:
+              raise SystemExit("::error::WEEK7_LAMBDA_CONFIG is not valid JSON. Paste the complete file from Stage.ps1.") from None
+          keys = ("region", "role", "repository")
+          for key in keys:
+              value = config.get(key) if isinstance(config, dict) else None
+              if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9:/._-]+", value):
+                  raise SystemExit(f"::error::WEEK7_LAMBDA_CONFIG has a missing or invalid '{key}' field.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8", newline="\n") as output:
+              output.writelines(f"{key}={config[key]}\n" for key in keys)
+          PY
+      - name: Show GitHub OIDC subject
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          separator = "&" if "?" in url else "?"
+          query = urllib.parse.urlencode({"audience": "sts.amazonaws.com"})
+          request = urllib.request.Request(url + separator + query, headers={
+              "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"],
+          })
+          with urllib.request.urlopen(request, timeout=10) as response:
+              encoded_claims = json.load(response)["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(encoded_claims + "=" * (-len(encoded_claims) % 4)))
+          print("GitHub OIDC claims:", json.dumps({key: claims[key] for key in ("sub", "aud")}))
+          PY
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ steps.settings.outputs.region }}

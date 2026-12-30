@@ -7,6 +7,7 @@ param(
     [string]$Profile,
     [string]$Repository,
     [string]$OidcProviderArn,
+    [string]$OidcSubject,
     [string]$AlertEmail,
     [string]$ImageUri,
     [string]$Commit,
@@ -78,10 +79,19 @@ function Check-Stage($operation) {
 switch ($Action) {
     'registry' {
         if (!$Repository -or !$OidcProviderArn) { throw 'Supply the GitHub repository and existing OIDC provider ARN.' }
+        $parameters = @("StageName=$Stage", "GitHubRepository=$Repository", "OidcProviderArn=$OidcProviderArn")
+        if ($OidcSubject) {
+            $owner, $repo = $Repository -split '/', 2
+            $pattern = '^repo:' + [regex]::Escape($owner) + '@[0-9]+/' + [regex]::Escape($repo) + '@[0-9]+:environment:week7-staging$'
+            if ($OidcSubject -cnotmatch $pattern) {
+                throw 'The OIDC subject must match this exact repository and the week7-staging environment, including both GitHub IDs.'
+            }
+            $parameters += "GitHubOidcSubject=$OidcSubject"
+        }
         if ($PSCmdlet.ShouldProcess("$Account/$Region/$registry", 'Create ECR and deployment role')) {
             Invoke-Aws cloudformation deploy --template-file (Join-Path $PSScriptRoot 'registry.json') --stack-name $registry `
               --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset `
-              --parameter-overrides "StageName=$Stage" "GitHubRepository=$Repository" "OidcProviderArn=$OidcProviderArn"
+              --parameter-overrides @parameters
             Save-Config $null
         }
     }
