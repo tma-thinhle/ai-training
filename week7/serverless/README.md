@@ -57,6 +57,8 @@ $stage = @{
 ./week7/serverless/Stage.ps1 verify @stage -Commit '<sha>'
 ```
 
+If the registry stack already exists and you need to recreate the initial JSON for the publish-only workflow, run `./week7/serverless/Stage.ps1 registry-config @stage`. It reads the existing stack outputs and writes the initial configuration locally. Use it before the first `up`, which writes the full configuration with the staging URL.
+
 Use the runtime configuration to change the worker schedule without touching the API or queue:
 
 ```powershell

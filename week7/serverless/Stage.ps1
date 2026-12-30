@@ -1,6 +1,6 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [Parameter(Mandatory)][ValidateSet('registry','restore-table','up','verify','down')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('registry','registry-config','restore-table','up','verify','down')][string]$Action,
     [Parameter(Mandatory)][ValidatePattern('^week7-demo-[a-z0-9-]{1,30}$')][string]$Stage,
     [Parameter(Mandatory)][ValidatePattern('^[0-9]{12}$')][string]$Account,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$Region,
@@ -54,7 +54,8 @@ function Save-Config($runtime) {
         $config.requester_secret = $runtime.RequesterSecret; $config.reviewer_secret = $runtime.ReviewerSecret
     }
     New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    $config | ConvertTo-Json -Compress | Set-Content -Encoding utf8NoBOM -LiteralPath $path
+    $json = $config | ConvertTo-Json -Compress
+    [System.IO.File]::WriteAllText($path, $json, [System.Text.UTF8Encoding]::new($false))
     Write-Output "GitHub environment variable WEEK7_LAMBDA_CONFIG: $path"
 }
 
@@ -81,6 +82,11 @@ switch ($Action) {
             Invoke-Aws cloudformation deploy --template-file (Join-Path $PSScriptRoot 'registry.json') --stack-name $registry `
               --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset `
               --parameter-overrides "StageName=$Stage" "GitHubRepository=$Repository" "OidcProviderArn=$OidcProviderArn"
+            Save-Config $null
+        }
+    }
+    'registry-config' {
+        if ($PSCmdlet.ShouldProcess($path, 'Export configuration from the existing registry stack')) {
             Save-Config $null
         }
     }
