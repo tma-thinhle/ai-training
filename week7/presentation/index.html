@@ -59,11 +59,22 @@
 .report-story li::marker{color:var(--violet);font-weight:700}
 .report-links{display:flex;flex-wrap:wrap;gap:12px 24px}
 @media(max-width:740px){.checklist{grid-template-columns:1fr}}
+
+.auth-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.auth-step{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.auth-step h3{font-size:1.05rem;margin:0 0 14px}
+.auth-actors{display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--sub)}
+.auth-message{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:6px;margin:11px 0}
+.auth-message>span:first-child{color:var(--violet);font-size:1.1rem;font-weight:700;line-height:1.3}
+.auth-caption{margin:10px 0 0;color:var(--sub);font-size:.9rem}
+.auth-outcomes{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;color:var(--sub)}
+.auth-outcomes strong{color:var(--ink)}
+@media(max-width:850px){.auth-flow{grid-template-columns:1fr}.auth-step{padding:14px}}
 </style>
 </head>
 <body id="home">
 <a class="skip" href="#submission">Đến tiêu chí đã đạt</a>
-<header class="top"><div class="wrap bar"><a class="wordmark" href="#home"><span class="mark" aria-hidden="true"></span>AI Engineering · Tuần 7</a><nav aria-label="Mục trình bày"><a href="#submission">Tiêu chí đạt</a><a href="#report-demo">Demo một báo cáo</a><a href="#architecture">Kiến trúc</a><a href="#release">CI/CD</a><a href="#recovery">Khôi phục</a></nav></div></header>
+<header class="top"><div class="wrap bar"><a class="wordmark" href="#home"><span class="mark" aria-hidden="true"></span>AI Engineering · Tuần 7</a><nav aria-label="Mục trình bày"><a href="#submission">Tiêu chí đạt</a><a href="#report-demo">Demo một báo cáo</a><a href="#authentication">Xác thực</a><a href="#architecture">Kiến trúc</a><a href="#release">CI/CD</a><a href="#recovery">Khôi phục</a></nav></div></header>
 <main>
 <div class="wrap">
 <section class="chapter chapter-shell" id="submission">
@@ -89,6 +100,36 @@
 <li><strong>Duyệt độc lập và nhận biên nhận</strong><p>API chặn gửi trước duyệt (409) và chặn PM tự duyệt (403). Đổi sang PM độc lập để duyệt, gửi mô phỏng và mở biên nhận của chính báo cáo này.</p></li>
 </ol>
 <p class="report-links"><a href="https://f8282m6cmj.execute-api.ap-southeast-1.amazonaws.com/#demo">Mở demo staging</a><a href="../reports/submission-for-week7/artifacts/staging-live-evidence.json">Xem kết quả lượt chạy</a></p>
+</section>
+<section class="chapter chapter-shell" id="authentication" aria-labelledby="auth-heading">
+<header class="chapter-header">
+<h2 id="auth-heading">Xác thực bằng access token và refresh token</h2>
+<p>Access token dùng để gọi API. Refresh token dùng để lấy access token mới.</p>
+</header>
+<ol class="auth-flow" aria-label="Luồng xác thực giữa trình duyệt và API">
+<li class="auth-step">
+<h3>1. Đăng nhập</h3>
+<div class="auth-actors"><strong>Trình duyệt</strong><strong>API</strong></div>
+<p class="auth-message"><span aria-hidden="true">→</span><span>Gửi thông tin đăng nhập.</span></p>
+<p class="auth-message"><span aria-hidden="true">←</span><span>API trả access token và đặt cookie chứa refresh token.</span></p>
+<p class="auth-caption">Access token nằm trong bộ nhớ. JavaScript không đọc được cookie <code>HttpOnly</code>.</p>
+</li>
+<li class="auth-step">
+<h3>2. Gọi API báo cáo</h3>
+<div class="auth-actors"><strong>Trình duyệt</strong><strong>API</strong></div>
+<p class="auth-message"><span aria-hidden="true">→</span><span>Gửi <code>Authorization: Bearer …</code> kèm access token.</span></p>
+<p class="auth-message"><span aria-hidden="true">←</span><span>API kiểm tra token và quyền dự án trước khi trả báo cáo.</span></p>
+<p class="auth-caption">Access token hết hạn sau 10 phút.</p>
+</li>
+<li class="auth-step">
+<h3>3. Làm mới khi API trả 401</h3>
+<div class="auth-actors"><strong>Trình duyệt</strong><strong>API</strong></div>
+<p class="auth-message"><span aria-hidden="true">→</span><span>Gọi <code>/api/auth/refresh</code>. Trình duyệt tự gửi cookie.</span></p>
+<p class="auth-message"><span aria-hidden="true">←</span><span>Nếu hợp lệ, API cấp access token và refresh token mới.</span></p>
+<p class="auth-caption">API đánh dấu refresh token cũ đã dùng. Trình duyệt thử lại yêu cầu ban đầu một lần.</p>
+</li>
+</ol>
+<p class="auth-outcomes"><span><strong>Refresh trả 401:</strong> yêu cầu đăng nhập lại.</span><span><strong>Dùng lại refresh token cũ:</strong> API thu hồi phiên.</span></p>
 </section>
 <section class="chapter chapter-shell" id="submission-files">
 <header class="chapter-header"><h2>Hồ sơ kỹ thuật</h2></header>

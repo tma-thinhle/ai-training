@@ -19,18 +19,25 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out source code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node --test week7/tests/demo.test.cjs
-      - uses: actions/setup-python@v5
+      - name: Run demo UI tests
+        run: node --test week7/tests/demo.test.cjs
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install cfn-lint
-      - run: cfn-lint --non-zero-exit-code error -t week7/serverless/registry.json week7/serverless/stack.json
-      - run: docker build --platform linux/amd64 --provenance=false --build-arg RELEASE_SHA="$GITHUB_SHA" -f week7/serverless/Dockerfile -t week7-serverless:ci .
-      - name: Run serverless tests and starter-kit security cases
+      - name: Install CloudFormation linter
+        run: python -m pip install cfn-lint
+      - name: Validate CloudFormation templates
+        run: cfn-lint --non-zero-exit-code error -t week7/serverless/registry.json week7/serverless/stack.json
+      - name: Build Lambda container image
+        run: docker build --platform linux/amd64 --provenance=false --build-arg RELEASE_SHA="$GITHUB_SHA" -f week7/serverless/Dockerfile -t week7-serverless:ci .
+      - name: Run serverless integration and security tests
         env:
           WEEK7_TEST_RESULTS_DIR: ${{ runner.temp }}/week7-test-results
         run: bash week7/serverless/test-local.sh week7-serverless:ci
@@ -75,9 +82,11 @@ jobs:
           name: week7-serverless-test-results
           path: ${{ runner.temp }}/week7-test-results/serverless-tests.xml
           if-no-files-found: warn
-      - if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
+      - name: Export tested image
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
         run: docker save week7-serverless:ci -o serverless-image.tar
-      - if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
+      - name: Upload tested image for release
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
         uses: actions/upload-artifact@v4
         with:
           name: week7-serverless-image
@@ -99,8 +108,10 @@ jobs:
     env:
       WEEK7_LAMBDA_CONFIG: ${{ vars.WEEK7_LAMBDA_CONFIG }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: Check out source code
+        uses: actions/checkout@v4
+      - name: Download tested image
+        uses: actions/download-artifact@v4
         with:
           name: week7-serverless-image
       - name: Validate staging configuration
@@ -146,13 +157,16 @@ jobs:
           claims = json.loads(base64.urlsafe_b64decode(encoded_claims + "=" * (-len(encoded_claims) % 4)))
           print("GitHub OIDC claims:", json.dumps({key: claims[key] for key in ("sub", "aud")}))
           PY
-      - uses: aws-actions/configure-aws-credentials@v4
+      - name: Authenticate to AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ steps.settings.outputs.region }}
           role-to-assume: ${{ steps.settings.outputs.role }}
-      - id: ecr
+      - name: Sign in to Amazon ECR
+        id: ecr
         uses: aws-actions/amazon-ecr-login@v2
-      - id: publish
+      - name: Push tested image to ECR and record digest
+        id: publish
         env:
           REPO: ${{ steps.settings.outputs.repository }}
           REGISTRY: ${{ steps.ecr.outputs.registry }}
@@ -165,7 +179,8 @@ jobs:
           IMAGE="$REGISTRY/$REPO@$DIGEST"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           printf 'Image: `%s`\n\nCommit: `%s`\n' "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - if: ${{ github.event_name == 'push' || !inputs.publish_only }}
+      - name: Deploy to Lambda and run HTTPS release check
+        if: ${{ github.event_name == 'push' || !inputs.publish_only }}
         env:
           IMAGE: ${{ steps.publish.outputs.image }}
           AWS_REGION: ${{ steps.settings.outputs.region }}

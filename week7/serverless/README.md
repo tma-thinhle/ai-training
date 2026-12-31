@@ -70,6 +70,35 @@ For a cutover rollback, stop submissions and disable the SQS worker trigger. Wai
 
 ### Queue recovery drill
 
+#### One-minute alarm and SNS demo (no deployment)
+
+To test the alert path without waiting for a queue failure, run this local operator panel with the active Python environment and staging AWS credentials:
+
+```powershell
+python -m week7.serverless.alarm_demo
+# Optional: --config week7/.runtime/<stage>.lambda.json --port 8008 --profile <aws-profile>
+```
+
+Open **http://127.0.0.1:8008**. The panel reads the stack's `QueueAlarm` and `Alerts` resources, shows confirmed/pending SNS subscription counts, and provides **ALARM → SNS**, **OK → SNS**, and refresh buttons. Confirm the SNS email subscription first. Click ALARM, inspect CloudWatch history and the subscribed inbox, then click OK. If already ALARM, click OK first. This uses real AWS alarm state changes and the existing SNS actions; it does not publish directly to SNS, pause workers, or simulate a queue failure. It runs locally so the hosted API does not need new permissions or deployment.
+
+The operator credentials need `sts:GetCallerIdentity`, `cloudformation:DescribeStackResource`, `cloudwatch:DescribeAlarms`, `cloudwatch:DescribeAlarmHistory`, `cloudwatch:SetAlarmState`, and `sns:ListSubscriptionsByTopic`. State changes are limited to the demo stack's queue alarm. The panel does not modify IAM, subscriptions, or alarm configuration. It reports accepted state changes and AWS history, not confirmed email delivery.
+
+AWS documents that [SetAlarmState](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_SetAlarmState.html) invokes configured actions when state changes; a metric alarm can return to its measured state within seconds. Use history and the inbox as evidence. This demonstrates the **manual alarm → SNS path**, not queue detection or worker recovery. Stop the local panel with Ctrl+C.
+
+For an interactive menu, activate the Python environment with the serverless dependencies and use your staging AWS credentials. From the repository root run:
+
+```powershell
+./week7/serverless/Recovery-Drill.ps1
+# For a different demo stack or Python executable:
+./week7/serverless/Recovery-Drill.ps1 -ConfigPath week7/.runtime/week7-demo-example.lambda.json -Python .venv/Scripts/python.exe
+# Preview the menu and commands without calling AWS:
+./week7/serverless/Recovery-Drill.ps1 -DryRun
+```
+
+The menu uses the same deployment config as the commands below. Choose **1** to pause and wait 25 seconds, create a **RELEASECHECK sprint 1** report in the workspace, then choose **2** and paste its queued job ID. For the queue-stall case, leave the source paused until CloudWatch records **ALARM**. Choose **3** to resume and follow the same job in activity and worker logs. Verify **Ready** and alarm **OK** separately; for interruption, allow about **12m30s** for redelivery. Choose **4** to show the checklist. The pause affects all jobs on this stack. The script does not automatically resume on exit, so an alarm drill can remain paused; it warns if this session paused without resuming. Reopen the menu and choose **3** to recover.
+
+For a 2–3 minute presentation, run the drill ahead of time and keep job activity, worker error logs, and CloudWatch alarm history open. Explain that the evidence comes from the earlier rehearsal. The menu does not read or certify those signals automatically; opening the report confirms it is readable, while uniqueness requires checking persisted records or the existing recovery test.
+
 Use a synthetic RELEASECHECK sprint 1 job. Pause the worker source and wait 25 seconds for any outstanding SQS long polls to finish. Create the job through the workspace and confirm it is still queued before arming the interruption. The interruption applies once to that fixture job and occurs after Jira retrieval.
 
 ```powershell
