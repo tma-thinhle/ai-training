@@ -16,7 +16,7 @@ apply to your start date. Scores and gate decisions are recorded by the mentor.
 | W4 | Cited knowledge Q&A; Gate 2 | Not started | Pending | Pending | Pending | Pending |
 | W5 | Read-only Jira analysis agent | In progress | Pending | [Submission packet](../week5/reports/submission-for-week5/README.md) | Pending | Ready for instructor and AI Lead review |
 | W6 | Report draft and review workflow; Gate 3 | Not started | Pending | Pending | Pending | Pending |
-| W7 | Staging deployment and security evidence | Not started | Pending | Pending | Pending | Pending |
+| W7 | Staging deployment and security evidence | In progress | Pending | [Submission packet](../week7/reports/submission-for-week7/README.md) | Pending | Publish updated demo UI and request AI Lead review |
 | W8 | Final demos and individual assessment | Not started | Pending | Pending | Pending | Pending |
 
 Statuses: Not started / In progress / Submitted / Pass / Rework / Blocked.

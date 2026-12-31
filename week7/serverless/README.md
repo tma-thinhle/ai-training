@@ -1,8 +1,8 @@
 # Week 7 serverless staging
 
-The HTTPS endpoint serves the existing workspace and API from the same origin. An API Gateway HTTP API invokes FastAPI through Mangum. An independent scheduled Lambda processes the DynamoDB queue. It invokes a private, read-only Jira mock through AWS IAM. A second schedule monitors queue age and expired worker claims. The stage uses DynamoDB for application state and the native cosine vector index for document search.
+The HTTPS endpoint serves the workspace and API from the same origin. API Gateway invokes FastAPI through Mangum. The API saves the job and its dispatch marker in one DynamoDB transaction. DynamoDB Streams invokes the dispatcher, which forwards the job ID and marker to SQS. SQS invokes the worker, which uses IAM to invoke the private, read-only Jira mock. DynamoDB also stores application state and the native cosine vector index.
 
-The worker queries keyed queue partitions, takes a conditional lease, and publishes the report and terminal job status in one DynamoDB transaction. Report revisions, approval and send are conditional on the current report and project membership. Access and rotating refresh tokens are stored as hashes, and expiration is checked during authentication. The DynamoDB TTL is for cleanup.
+The worker claims only the delivered job. A conditional lease fences concurrent workers, and one transaction publishes the report and terminal job status. Repeated delivery after publication exits without regenerating the report. A failed invocation leaves its message available again after the 750-second visibility timeout. Three deliveries can run the report from the beginning before SQS routes the message to the DLQ. The dispatcher finalizes exhausted jobs and emits a CloudWatch alert. A repeated model call may incur charges if the previous invocation stopped before publishing. Report revisions, approval and send remain conditional on the current report and project membership.
 
 ## Local tests
 
@@ -29,7 +29,7 @@ docker compose -f week7/serverless/compose.yml up -d db api jira
 docker compose -f week7/serverless/compose.yml run --rm setup
 ```
 
-Open `http://127.0.0.1:8007/`. The local seeded requester is `release-check-requester` with password `local-release-requester-password`. The local reviewer is `release-check-reviewer` with password `local-release-reviewer-password`. Use separate browser profiles. Local startup provides no vector-search emulator and does not start a report worker. Use the integration suite to exercise the worker locally or the HTTPS release check to exercise the real AWS search and scheduler. The cloud deployment generates its own distinct passwords.
+Open `http://127.0.0.1:8007/`. The local seeded requester is `release-check-requester` with password `local-release-requester-password`. The local reviewer is `release-check-reviewer` with password `local-release-reviewer-password`. Use separate browser profiles. Local startup provides no vector-search emulator and does not start a report worker. The integration suite exercises stream and queue deliveries in Python. The HTTPS release check exercises the AWS queue and native vector index. The cloud deployment generates its own distinct passwords.
 
 ## Hosted staging lifecycle
 
@@ -40,7 +40,7 @@ Install the operator-side dependencies in the active Python environment with `py
 1. Run the registry step. Use the resulting reference-only JSON as the GitHub environment variable `WEEK7_LAMBDA_CONFIG`.
    In **Settings → Environments → week7-staging**, choose **Environment variables** and paste the complete JSON file contents. The release job reads the variable from `vars` and validates its `region`, `role`, and `repository` fields before assuming the AWS role.
 2. Dispatch **Week 7 serverless** with **publish_only** checked on the **week7** branch. The workflow builds a Linux x86-64 image, tests it with DynamoDB Local, and publishes that exact image to ECR. Copy the image digest and commit from the workflow summary.
-3. Run the `up` step with the published digest. It creates the Lambda functions, HTTP API, DynamoDB table and vector index, schedules, alerts, and generated release credentials. It seeds the release accounts and documents, waits until an actual `SearchVectors` query returns the approved release document, then runs the HTTPS workflow.
+3. Run the `up` step with the published digest. It creates the Lambda functions, HTTP API, DynamoDB table and vector index, SQS queues and triggers, alerts, and release credentials. It seeds the release accounts and documents, waits until an actual `SearchVectors` query returns the approved release document, then runs the HTTPS workflow.
 4. Confirm the SNS email invitation. Replace `WEEK7_LAMBDA_CONFIG` with the updated JSON that includes the URL and references to the release credentials.
 5. For a subsequent release, dispatch the same workflow with **publish_only** unchecked. It updates the existing function images, verifies their digests, waits for native vector search, and runs the HTTPS release check. Infrastructure changes still go through CloudFormation. If the previous deployment reports the same data format and all functions used the same artifact, the workflow restores and verifies the previous digest on failure. If compatibility is unknown, inspect the running artifacts and persisted records before rolling forward. Bump the persisted format version when a release changes it incompatibly.
 
@@ -62,17 +62,35 @@ If the registry stack already exists and you need to recreate the initial JSON f
 
 If AWS denies `sts:AssumeRoleWithWebIdentity`, compare the `sub` and `aud` printed by **Show GitHub OIDC subject** with the registry deploy role's IAM trust policy. The workflow prints the two claims and keeps the token out of the log. For an immutable subject of the form `repo:owner@OWNER_ID/repo@REPO_ID:environment:week7-staging`, run the `registry` command again with the observed exact `-OidcSubject`. If the workflow emits the previous format, pass the GitHub repository name with the exact casing shown in the claim. See [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
 
-Use the runtime configuration to change the worker schedule without touching the API or queue:
+### Migration from the scheduled worker
+
+Pause new report submissions during the change and verify the old worker has drained existing jobs. Save the previous CloudFormation template, image digest, and commit. Deploy the new image in **publish only** mode and run `Stage.ps1 up` with that digest. The stack update replaces both schedules with event source mappings and queue alarms. Refresh the GitHub variable with the new JSON, including `worker_source`, before resuming image-only releases. If a job was queued before Streams was enabled, use `python -m week7.serverless.cloud replay-queued` to send the still-waiting jobs again. This command is also useful after a dispatch incident.
+
+For a cutover rollback, stop submissions and disable the SQS worker trigger. Wait for in-flight workers to exit. Restore the previous template and image together, then verify the old worker can process jobs before reopening submissions. Check job state and DLQ status before replacing queue resources. The regular image-only rollback applies to later releases on the same infrastructure.
+
+### Queue recovery drill
+
+Use a synthetic RELEASECHECK sprint 1 job. Pause the worker source and wait 25 seconds for any outstanding SQS long polls to finish. Create the job through the workspace and confirm it is still queued before arming the interruption. The interruption applies once to that fixture job and occurs after Jira retrieval.
 
 ```powershell
 $env:WEEK7_LAMBDA_CONFIG = Get-Content -Raw week7/.runtime/week7-demo-serverless.lambda.json
 python -m week7.serverless.cloud pause-worker
-# Generate a report, wait for the alarm, and note the job ID.
+# Generate the RELEASECHECK report and set $jobId to the queued job ID.
+python -m week7.serverless.cloud interrupt-report --job-id $jobId
 python -m week7.serverless.cloud resume-worker
-# Confirm that the original job reached Ready and SNS delivered the OK notification.
 ```
 
+Keep the job ID, the first failed invocation log, and the later Ready event for the same job. Allow approximately 12 minutes 30 seconds for the first redelivery. To demonstrate the queue age alarm separately, keep the worker paused until CloudWatch records ALARM, then resume and check both Ready and OK.
+
+### Paid report smoke test
+
 Model calls on ordinary projects require an explicit OpenAI secret ARN, model, budget, and pricing parameters on `up`, plus an authorized indexing run. The release project uses the existing synthetic provider fixture. To index ordinary projects, install the Week 7 and serverless requirements, set `WEEK7_DDB_TABLE` and explicitly configure the live model and its limits for the operator process, and run `python -m week7.serverless.setup index-ordinary-projects`. An authorized operator with access to the table can use `setup invite <actor> <project> <member|pm>` or `setup disable <actor>`. The password prompt runs locally.
+
+After indexing, use two distinct staging accounts with access to all three projects. The reviewer needs the PM role in each project. This check creates and sends one simulated report for each project, verifies Jira and document evidence and measured model output, and prompts for both passwords locally.
+
+```powershell
+python -m week7.serverless.cloud verify-live --commit $commit --requester demo-author --reviewer demo-reviewer
+```
 
 Review actual AWS state before a roll-forward or rollback. The local test exercises a version-one approval with the version-two reader and verifies that the existing queued job remains claimable.
 
@@ -84,3 +102,5 @@ For a cloud recovery drill, keep the source staging active. Choose a different d
 ```
 
 Teardown requires the exact stack name and deletes staging before the ECR registry. Remove any separately restored tables or manual backups after verification. The supplied GitHub OIDC provider is shared account infrastructure and is outside both stacks.
+
+On the `week7` branch, include `[deploy week7 staging]` in the head commit message to request the same gated staging deployment on push. Ordinary pushes do not deploy. Manual runs keep the publish-only option.

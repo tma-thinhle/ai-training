@@ -46,6 +46,11 @@
       "Type": "String",
       "Default": "",
       "AllowedPattern": "(?:week7-demo-[a-z0-9-]+-restored)?"
+    },
+    "ExistingStreamLabel": {
+      "Type": "String",
+      "Default": "",
+      "AllowedPattern": "(?:[0-9T:.-]+)?"
     }
   },
   "Conditions": {
@@ -141,7 +146,10 @@
               }
             ]
           }
-        ]
+        ],
+        "StreamSpecification": {
+          "StreamViewType": "NEW_IMAGE"
+        }
       },
       "Condition": "NewTable"
     },
@@ -431,6 +439,20 @@
                       "Ref": "AWS::NoValue"
                     }
                   ]
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ReportQueue",
+                      "Arn"
+                    ]
+                  }
                 }
               ]
             }
@@ -836,12 +858,75 @@
                 },
                 {
                   "Effect": "Allow",
-                  "Action": "cloudwatch:PutMetricData",
-                  "Resource": "*",
-                  "Condition": {
-                    "StringEquals": {
-                      "cloudwatch:namespace": "Week7/Serverless"
-                    }
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:DeleteItem",
+                    "dynamodb:ConditionCheckItem"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "Arn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetRecords",
+                    "dynamodb:GetShardIterator",
+                    "dynamodb:DescribeStream"
+                  ],
+                  "Resource": {
+                    "Fn::If": [
+                      "NewTable",
+                      {
+                        "Fn::GetAtt": [
+                          "Data",
+                          "StreamArn"
+                        ]
+                      },
+                      {
+                        "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}/stream/${ExistingStreamLabel}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "dynamodb:ListStreams",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "sqs:SendMessage",
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ReportQueue",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ReportDeadLetters",
+                      "Arn"
+                    ]
                   }
                 }
               ]
@@ -867,7 +952,7 @@
         ],
         "ImageConfig": {
           "Command": [
-            "week7.serverless.monitor.handler"
+            "week7.serverless.dispatch.handler"
           ]
         },
         "Role": {
@@ -891,8 +976,8 @@
                 }
               ]
             },
-            "WEEK7_STACK": {
-              "Ref": "AWS::StackName"
+            "WEEK7_REPORT_QUEUE": {
+              "Ref": "ReportQueue"
             }
           }
         }
@@ -962,113 +1047,6 @@
         }
       }
     },
-    "ScheduleRole": {
-      "Type": "AWS::IAM::Role",
-      "Properties": {
-        "AssumeRolePolicyDocument": {
-          "Version": "2012-10-17",
-          "Statement": [
-            {
-              "Effect": "Allow",
-              "Principal": {
-                "Service": "scheduler.amazonaws.com"
-              },
-              "Action": "sts:AssumeRole"
-            }
-          ]
-        },
-        "Policies": [
-          {
-            "PolicyName": "Invoke",
-            "PolicyDocument": {
-              "Version": "2012-10-17",
-              "Statement": [
-                {
-                  "Effect": "Allow",
-                  "Action": "lambda:InvokeFunction",
-                  "Resource": [
-                    {
-                      "Fn::GetAtt": [
-                        "Worker",
-                        "Arn"
-                      ]
-                    },
-                    {
-                      "Fn::GetAtt": [
-                        "Monitor",
-                        "Arn"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
-      }
-    },
-    "WorkerSchedule": {
-      "Type": "AWS::Scheduler::Schedule",
-      "Properties": {
-        "Name": {
-          "Fn::Sub": "${AWS::StackName}-worker"
-        },
-        "ScheduleExpression": "rate(1 minute)",
-        "FlexibleTimeWindow": {
-          "Mode": "OFF"
-        },
-        "Target": {
-          "Arn": {
-            "Fn::GetAtt": [
-              "Worker",
-              "Arn"
-            ]
-          },
-          "RoleArn": {
-            "Fn::GetAtt": [
-              "ScheduleRole",
-              "Arn"
-            ]
-          },
-          "RetryPolicy": {
-            "MaximumEventAgeInSeconds": 60,
-            "MaximumRetryAttempts": 0
-          },
-          "Input": "{}"
-        }
-      }
-    },
-    "MonitorSchedule": {
-      "Type": "AWS::Scheduler::Schedule",
-      "Properties": {
-        "Name": {
-          "Fn::Sub": "${AWS::StackName}-monitor"
-        },
-        "ScheduleExpression": "rate(1 minute)",
-        "FlexibleTimeWindow": {
-          "Mode": "OFF"
-        },
-        "Target": {
-          "Arn": {
-            "Fn::GetAtt": [
-              "Monitor",
-              "Arn"
-            ]
-          },
-          "RoleArn": {
-            "Fn::GetAtt": [
-              "ScheduleRole",
-              "Arn"
-            ]
-          },
-          "RetryPolicy": {
-            "MaximumEventAgeInSeconds": 60,
-            "MaximumRetryAttempts": 0
-          },
-          "Input": "{}"
-        }
-      }
-    },
     "Alerts": {
       "Type": "AWS::SNS::Topic",
       "Properties": {
@@ -1085,14 +1063,17 @@
     "QueueAlarm": {
       "Type": "AWS::CloudWatch::Alarm",
       "Properties": {
-        "AlarmDescription": "Week 7 report generation is not making progress.",
-        "Namespace": "Week7/Serverless",
-        "MetricName": "OldestQueuedSeconds",
+        "AlarmDescription": "Week 7 is taking too long to start a report.",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateAgeOfOldestMessage",
         "Dimensions": [
           {
-            "Name": "Stack",
+            "Name": "QueueName",
             "Value": {
-              "Ref": "AWS::StackName"
+              "Fn::GetAtt": [
+                "ReportQueue",
+                "QueueName"
+              ]
             }
           }
         ],
@@ -1103,7 +1084,7 @@
         "Threshold": {
           "Ref": "QueueThreshold"
         },
-        "TreatMissingData": "missing",
+        "TreatMissingData": "notBreaching",
         "AlarmActions": [
           {
             "Ref": "Alerts"
@@ -1116,17 +1097,137 @@
         ]
       }
     },
-    "LeaseAlarm": {
+    "ReportDeadLetters": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "VisibilityTimeout": 120,
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "ReportQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "SqsManagedSseEnabled": true,
+        "VisibilityTimeout": 750,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": [
+              "ReportDeadLetters",
+              "Arn"
+            ]
+          },
+          "maxReceiveCount": 3
+        }
+      }
+    },
+    "ReportDispatch": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::If": [
+            "NewTable",
+            {
+              "Fn::GetAtt": [
+                "Data",
+                "StreamArn"
+              ]
+            },
+            {
+              "Fn::Sub": "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ExistingTable}/stream/${ExistingStreamLabel}"
+            }
+          ]
+        },
+        "FunctionName": {
+          "Ref": "Monitor"
+        },
+        "StartingPosition": "TRIM_HORIZON",
+        "BatchSize": 1,
+        "FilterCriteria": {
+          "Filters": [
+            {
+              "Pattern": "{\"dynamodb\":{\"Keys\":{\"pk\":{\"S\":[\"QUEUE\"]},\"sk\":{\"S\":[{\"prefix\":\"WAIT#\"}]}}}}"
+            }
+          ]
+        }
+      }
+    },
+    "WorkerSource": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "ReportQueue",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "Worker"
+        },
+        "BatchSize": 1,
+        "ScalingConfig": {
+          "MaximumConcurrency": 2
+        }
+      }
+    },
+    "DeadLetterSource": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "ReportDeadLetters",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "Monitor"
+        },
+        "BatchSize": 1
+      }
+    },
+    "DispatchAlarm": {
       "Type": "AWS::CloudWatch::Alarm",
       "Properties": {
-        "AlarmDescription": "Week 7 report generation is not making progress.",
-        "Namespace": "Week7/Serverless",
-        "MetricName": "ExpiredClaim",
+        "AlarmDescription": "Week 7 has not forwarded a DynamoDB stream record to the report queue.",
+        "Namespace": "AWS/Lambda",
+        "MetricName": "IteratorAge",
         "Dimensions": [
           {
-            "Name": "Stack",
+            "Name": "FunctionName",
             "Value": {
-              "Ref": "AWS::StackName"
+              "Ref": "Monitor"
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Threshold": 120000,
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ],
+        "OKActions": [
+          {
+            "Ref": "Alerts"
+          }
+        ]
+      }
+    },
+    "DispatchErrors": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmDescription": "Week 7 could not forward a report or finalize a dead-letter delivery.",
+        "Namespace": "AWS/Lambda",
+        "MetricName": "Errors",
+        "Dimensions": [
+          {
+            "Name": "FunctionName",
+            "Value": {
+              "Ref": "Monitor"
             }
           }
         ],
@@ -1135,7 +1236,7 @@
         "EvaluationPeriods": 1,
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
         "Threshold": 1,
-        "TreatMissingData": "missing",
+        "TreatMissingData": "notBreaching",
         "AlarmActions": [
           {
             "Ref": "Alerts"
@@ -1148,32 +1249,39 @@
         ]
       }
     },
-    "MonitorAlarm": {
+    "DeadLetterMetric": {
+      "Type": "AWS::Logs::MetricFilter",
+      "Properties": {
+        "LogGroupName": {
+          "Ref": "MonitorLogs"
+        },
+        "FilterPattern": "\"ReportDeadLetter\"",
+        "MetricTransformations": [
+          {
+            "MetricName": {
+              "Fn::Sub": "${AWS::StackName}-ReportDeadLetter"
+            },
+            "MetricNamespace": "Week7/Serverless",
+            "MetricValue": "1"
+          }
+        ]
+      }
+    },
+    "DeadLetterAlarm": {
       "Type": "AWS::CloudWatch::Alarm",
       "Properties": {
-        "AlarmDescription": "Week 7 queue telemetry is missing.",
+        "AlarmDescription": "A report exhausted delivery retries.",
         "Namespace": "Week7/Serverless",
-        "MetricName": "OldestQueuedSeconds",
-        "Dimensions": [
-          {
-            "Name": "Stack",
-            "Value": {
-              "Ref": "AWS::StackName"
-            }
-          }
-        ],
-        "Statistic": "SampleCount",
+        "MetricName": {
+          "Fn::Sub": "${AWS::StackName}-ReportDeadLetter"
+        },
+        "Statistic": "Sum",
         "Period": 60,
-        "EvaluationPeriods": 3,
-        "ComparisonOperator": "LessThanThreshold",
+        "EvaluationPeriods": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
         "Threshold": 1,
-        "TreatMissingData": "breaching",
+        "TreatMissingData": "notBreaching",
         "AlarmActions": [
-          {
-            "Ref": "Alerts"
-          }
-        ],
-        "OKActions": [
           {
             "Ref": "Alerts"
           }
@@ -1238,9 +1346,9 @@
         "Ref": "ReviewerSecret"
       }
     },
-    "WorkerSchedule": {
+    "WorkerSource": {
       "Value": {
-        "Ref": "WorkerSchedule"
+        "Ref": "WorkerSource"
       }
     }
   }

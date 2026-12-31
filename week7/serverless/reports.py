@@ -19,6 +19,14 @@ logger = logging.getLogger(__name__)
 DATA_FORMAT = 2
 
 
+class ClaimBusy(RuntimeError):
+    """A delivery still belongs to an active worker."""
+
+
+def delivery(job):
+    return job["marker"] if job["status"] == "queued" else job.get("delivery")
+
+
 def when():
     return datetime.now(UTC).isoformat()
 
@@ -136,25 +144,37 @@ class Reports:
             return self.job_view(job, actor)
         raise Conflict("Queue changed concurrently")
 
-    def claim(self):
+    def claim(self, job_id=None, dispatched=None):
         for _ in range(8):
-            expired = self.db.query("QUEUE", "LEASE#", limit=1)
-            marker = expired[0] if expired and expired[0]["expires"] <= int(time.time()) else None
-            if not marker:
-                queued = self.db.query("QUEUE", "WAIT#", limit=1)
-                if not queued:
+            if job_id is not None:
+                job = self.db.get("JOB#" + job_id)
+                if not job or job["status"] not in {"queued", "running"} or delivery(job) != dispatched:
                     return None
-                marker = queued[0]
-            job = self.db.get("JOB#" + marker["job_id"])
-            if not job or job["marker"] != marker["sk"]:
-                continue
+                if job["status"] == "running" and job["expires"] > int(time.time()):
+                    raise ClaimBusy(job_id)
+                marker = self.db.get("QUEUE", job["marker"])
+                if not marker:
+                    raise Conflict("Job marker unavailable")
+            else:
+                expired = self.db.query("QUEUE", "LEASE#", limit=1)
+                marker = expired[0] if expired and expired[0]["expires"] <= int(time.time()) else None
+                if not marker:
+                    queued = self.db.query("QUEUE", "WAIT#", limit=1)
+                    if not queued:
+                        return None
+                    marker = queued[0]
+                job = self.db.get("JOB#" + marker["job_id"])
+                if not job or job["marker"] != marker["sk"]:
+                    continue
             if job["attempt"] >= self.attempts:
+                if job_id is not None:
+                    raise ClaimBusy(job_id)
                 self.finish(job, error="Worker retry limit reached.", code="worker_retry_limit")
                 continue
             expires = int(time.time()) + self.lease
             lease = f"LEASE#{expires:020d}#{job['job_id']}#{uuid4().hex}"
             updated = {**job, "marker": lease, "status": "running", "attempt": job["attempt"] + 1,
-                       "started": when(), "expires": expires}
+                       "started": when(), "expires": expires, "delivery": delivery(job)}
             try:
                 self.db.transact(self.db.put(job["pk"], "META", updated, job), self.db.delete(marker),
                                  self.db.put("QUEUE", lease, {"job_id": job["job_id"], "expires": expires}),
@@ -166,7 +186,29 @@ class Reports:
             current = self.db.get(job["pk"])
             if current and current["marker"] == lease and current["attempt"] == updated["attempt"]:
                 return current
+        if job_id is not None:
+            raise Conflict("Unable to claim the delivered job")
         return None
+
+    def deadletter(self, job_id, dispatched):
+        job = self.db.get("JOB#" + job_id)
+        if not job or job["status"] not in {"queued", "running"} or delivery(job) != dispatched:
+            return False
+        if job["status"] == "running":
+            if job["expires"] > int(time.time()):
+                raise ClaimBusy(job_id)
+            if not self.finish(job, error="Worker retry limit reached.", code="worker_retry_limit"):
+                raise Conflict("Job changed while finalizing")
+            return True
+        marker = self.db.get("QUEUE", job["marker"])
+        if not marker:
+            raise Conflict("Job marker unavailable")
+        self.db.transact(self.counter(-1), self.db.delete(marker), self.db.put(job["pk"], "META", {
+            **job, "marker": None, "status": "failed", "error": "Worker retry limit reached.",
+            "error_code": "worker_retry_limit",
+        }, job))
+        self.activity(job_id, "job", "failed", error_code="worker_retry_limit")
+        return True
 
     def finish(self, lease, *, run=None, sections=None, evidence=None, error=None, code=None):
         job_id = lease["job_id"]

@@ -1,0 +1,26 @@
+{
+  "ci_run": "https://github.com/tma-thinhle/ai-training/actions/runs/52894391474",
+  "release": "3ef94d53096e15a041642e83a029eb48d52d9e07",
+  "image_digest": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c",
+  "lambda_image_digests": {
+    "app": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c",
+    "worker": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c",
+    "jira": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c",
+    "seed": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c",
+    "monitor": "sha256:3e0431fd58a9620b3eac0cd8b23d73c51b98b572a72543eb30da1d4e5798b74c"
+  },
+  "ready_status": "ready",
+  "https_verified": true,
+  "updated_demo_assets_verified": true,
+  "invalid_bearer_http": 401,
+  "ci_jobs": {
+    "checks": {
+      "url": "https://github.com/tma-thinhle/ai-training/actions/runs/52894391474/job/163753930059",
+      "status": "success"
+    },
+    "release": {
+      "url": "https://github.com/tma-thinhle/ai-training/actions/runs/52894391474/job/163754430777",
+      "status": "success"
+    }
+  }
+}

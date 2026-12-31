@@ -53,6 +53,7 @@ function Save-Config($runtime) {
     if ($runtime) {
         $config.url = $runtime.Url; $config.table = $runtime.Table
         $config.requester_secret = $runtime.RequesterSecret; $config.reviewer_secret = $runtime.ReviewerSecret
+        $config.worker_source = $runtime.WorkerSource
     }
     New-Item -ItemType Directory -Force -Path $directory | Out-Null
     $json = $config | ConvertTo-Json -Compress
@@ -118,6 +119,18 @@ switch ($Action) {
                 "InputRate=$InputRate", "OutputRate=$OutputRate", "EmbeddingRate=$EmbeddingRate")
         }
         if ($PSCmdlet.ShouldProcess("$Account/$Region/$Stage", 'Provision Lambda and DynamoDB staging')) {
+            if ($UseRestoredTable) {
+                $stream = Invoke-Aws dynamodb describe-table --table-name "$Stage-restored" --query Table --output json | ConvertFrom-Json
+                if (!$stream.StreamSpecification.StreamEnabled) {
+                    Invoke-Aws dynamodb update-table --table-name "$Stage-restored" --stream-specification StreamEnabled=true,StreamViewType=NEW_IMAGE --output text | Out-Null
+                    Invoke-Aws dynamodb wait table-exists --table-name "$Stage-restored"
+                    $stream = Invoke-Aws dynamodb describe-table --table-name "$Stage-restored" --query Table --output json | ConvertFrom-Json
+                }
+                if (!$stream.LatestStreamLabel -or $stream.StreamSpecification.StreamViewType -notin @('NEW_IMAGE','NEW_AND_OLD_IMAGES')) {
+                    throw 'The restored table requires an active stream that includes new images.'
+                }
+                $parameters += "ExistingStreamLabel=$($stream.LatestStreamLabel)"
+            }
             Invoke-Aws cloudformation deploy --template-file (Join-Path $PSScriptRoot 'stack.json') --stack-name $Stage `
               --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset --parameter-overrides @parameters
             $runtime = Outputs $Stage

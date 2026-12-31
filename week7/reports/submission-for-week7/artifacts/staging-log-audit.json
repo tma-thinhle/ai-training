@@ -1,0 +1,29 @@
+{
+  "scope": "Original live demo report and nearby invocations, five staging Lambda log groups",
+  "job_id": "a432f4fd-3591-454e-8749-dd3e72f0596c",
+  "start_utc_ms": 1798685605216,
+  "end_utc_ms": 1798685874668,
+  "groups": {
+    "app": {
+      "events_reviewed": 197,
+      "findings": {}
+    },
+    "worker": {
+      "events_reviewed": 30,
+      "findings": {}
+    },
+    "jira": {
+      "events_reviewed": 3,
+      "findings": {}
+    },
+    "monitor": {
+      "events_reviewed": 16,
+      "findings": {}
+    },
+    "seed": {
+      "events_reviewed": 0,
+      "findings": {}
+    }
+  },
+  "matched_events_by_category": {}
+}

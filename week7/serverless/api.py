@@ -93,7 +93,7 @@ def create_app(db, cfg):
     def ready():
         db.get("QUEUE", "COUNT")
         return {"status": "ready", "release": os.environ.get("WEEK7_IMAGE_REVISION", os.environ.get("WEEK7_RELEASE", "local")),
-                "data_format": DATA_FORMAT}
+                "data_format": DATA_FORMAT, "queue_transport": "sqs"}
 
     @app.get("/api/today")
     def today():

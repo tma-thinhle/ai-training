@@ -1,4 +1,4 @@
-"""Run one queued report per scheduled invocation."""
+"""Process report deliveries from SQS or the local test queue."""
 
 import json
 import logging
@@ -28,15 +28,19 @@ logger = logging.getLogger(__name__)
 
 
 class Run:
-    def __init__(self, reports, job):
+    def __init__(self, reports, job, *, interrupt=False):
         self.reports, self.job = reports, job
         self.run_id = self.failed_run = None
+        self.interrupt = interrupt
 
     def authorize(self, actor, project):
         authorize(self.reports.db, actor, project)
 
     def emit(self, stage, outcome, **details):
         self.reports.activity(self.job["job_id"], stage, outcome, str(self.run_id) if self.run_id else None, **details)
+        if self.interrupt and (stage, outcome) == ("documents", "running"):
+            logger.error("Drill interrupted job=%s attempt=1", self.job["job_id"])
+            raise RuntimeError("Simulated worker interruption after Jira retrieval")
 
     def complete(self, run, sections, evidence):
         if not self.reports.finish(self.job, run=run, sections=sections, evidence=evidence):
@@ -67,12 +71,14 @@ def jira_transport(function):
     return httpx.MockTransport(invoke)
 
 
-def run_one(db, cfg, *, vectors=None, transport=None):
+def run_one(db, cfg, *, vectors=None, transport=None, message=None):
     reports = Reports(db, limit=cfg.max_queued or 25, attempts=cfg.job_max_attempts, lease=cfg.job_lease_seconds)
-    job = reports.claim()
+    job = reports.claim(message["job_id"], message["delivery"]) if message else reports.claim()
     if not job:
         return None
-    run = Run(reports, job)
+    fixture = job["project_id"] == PROJECT and job["requested_by"] == REQUESTER
+    interrupt = bool(message and fixture and job["attempt"] == 1 and db.get("DRILL#" + job["job_id"]))
+    run = Run(reports, job, interrupt=interrupt)
     index = vectors or NativeVectors(db)
 
     def provider(config, deadline):
@@ -83,7 +89,6 @@ def run_one(db, cfg, *, vectors=None, transport=None):
         return search_batch(db, index, actor, request, queries, model)
 
     try:
-        fixture = job["project_id"] == PROJECT and job["requested_by"] == REQUESTER
         request = Generate(project_id=job["project_id"], sprint_id=job["sprint_id"], as_of=job["as_of"])
         generate_report(
             replace(cfg, accounts=True, model_job=job["job_id"]), job["requested_by"], request, transport=transport,
@@ -93,15 +98,25 @@ def run_one(db, cfg, *, vectors=None, transport=None):
     except HTTPException as error:
         details = error.detail if isinstance(error.detail, dict) else {}
         code = details.get("code", "access_denied" if error.status_code in (403, 404) else "generation_failed")
-        if code != "claim_lost":
-            reports.finish(job, run=run.failed_run, error=details.get("message", "Report generation failed."), code=code)
+        if code == "claim_lost":
+            if message:
+                raise
+        elif message and error.status_code >= 500 and code not in {"model_budget_blocked", "model_credentials_rejected"}:
+            logger.warning("Retrying job=%s attempt=%s code=%s", job["job_id"], job["attempt"], code)
+            raise RuntimeError("Report generation interrupted") from None
+        elif not reports.finish(job, run=run.failed_run, error=details.get("message", "Report generation failed."), code=code) and message:
+            raise RuntimeError("Unable to publish terminal job state")
     except Exception as error:
         logger.error("Job %s failed (%s)", job["job_id"], type(error).__name__)
+        if message:
+            raise RuntimeError("Report generation interrupted") from None
         reports.finish(job, error="Report generation failed.", code="generation_failed")
     return job["job_id"]
 
 
 def handler(event, context):
+    from .dispatch import read_message
+
     logging.getLogger().setLevel(logging.INFO)
     name = os.environ.get("WEEK7_JIRA_FUNCTION")
     cfg = settings()
@@ -109,7 +124,10 @@ def handler(event, context):
         from .setup import secret
 
         cfg = replace(cfg, key=secret(secret_arn))
-    return {"job_id": run_one(database(), cfg, transport=jira_transport(name) if name else None)}
+    db = database()
+    transport = jira_transport(name) if name else None
+    for record in event["Records"]:
+        run_one(db, cfg, transport=transport, message=read_message(record))
 
 
 def main():

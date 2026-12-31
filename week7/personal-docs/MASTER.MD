@@ -116,3 +116,13 @@ Use the [learning master](../learning-docs/MASTER.MD) when resuming lessons. It 
 3. Walk through the working implementation together. The learner asks questions and requests changes as needed. Use the actual code, pipeline, and runtime evidence to explain how it works.
 
 The `learning/` folder here contains the original release overview. Use `implementation/` for decisions and verification. Use the repository's run instructions and evidence when documenting what actually shipped.
+
+## SQS cutover
+
+- The serverless queue uses DynamoDB Streams, a dispatcher, SQS and a dead-letter queue. Both EventBridge schedules are removed. DynamoDB retains report and job state, transactional publication and worker leases.
+- The recovery drill interrupts one synthetic report after Jira retrieval. Verify a second delivery reaches Ready with the original job ID and one report. Use the DLQ test to verify failed status after the delivery limit and protect a job from stale messages.
+- Local verification passed 20 serverless tests with DynamoDB Local, 67 PostgreSQL and starter regression tests, and 7 demo UI tests. CloudFormation lint and the rendered architecture and recovery slides also passed. The test exercises an interrupted worker, redelivery, repeated delivery after a saved report, a failed SQS dispatch, and DLQ finalization.
+- The AWS cutover passed the synthetic HTTPS release check with zero EventBridge schedules in the stage. Native DynamoDB vector search returned results for all three projects after indexing 15 documents. Sprint 12 reports for ALPHA, BETA and GAMMA passed generation with real model usage, approval, and simulated send. The application estimated 5,071 microUSD for those three reports, excluding indexing.
+- The staging DLQ drill used three unacknowledged SQS receives for a synthetic job. SQS moved it to the DLQ, the app marked it failed, and CloudWatch entered ALARM.
+- In the AWS recovery drill, the first worker invocation stopped after Jira retrieval. SQS delivered the same job again after its visibility timeout. Attempt two published one report, and a duplicate delivery preserved that report and its revision. The pre-cutover report stayed readable, and staging denied cross-project access to the report, job, and trace.
+- The cutover, replay and rollback procedure and paid smoke command are in the [serverless runbook](../serverless/README.md). The [demo deck](../presentation/index.html#recovery) and [speaker notes](../presentation/SPEAKER_NOTES.md) use the new queue flow. The earlier release evidence covers the scheduled worker.

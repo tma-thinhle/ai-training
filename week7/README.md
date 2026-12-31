@@ -1,5 +1,7 @@
 # Week 7 reporting runtime
 
+[Submission packet](reports/submission-for-week7/README.md) · [Demo runbook](DEMO.md) · [Demo slides](presentation/index.html)
+
 [Week 7 presentation (VI)](presentation/index.html) opens directly in a browser. The [speaker notes](presentation/SPEAKER_NOTES.md) contain the narration for the AWS architecture, release and recovery diagrams.
 
 [Week 7 demo](DEMO.md) describes the UI walkthrough, real API probes, injection fixture and resource-machine verification checklist.

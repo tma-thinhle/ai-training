@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import re
+import ssl
 import time
+from getpass import getpass
 
 import boto3
 import httpx
@@ -36,9 +38,18 @@ def verify(config, commit):
     def password(name):
         return manager.get_secret_value(SecretId=config[name + "_secret"])["SecretString"]
 
-    with httpx.Client(base_url=config["url"], timeout=12, trust_env=False) as client:
+    with httpx.Client(base_url=config["url"], timeout=12, verify=ssl.create_default_context(), trust_env=False) as client:
         result = check(client, password("requester"), password("reviewer"), wait_seconds=240, expected_release=commit)
     print(f"Staging release workflow passed for job {result}.", flush=True)
+
+
+def verify_live(config, commit, requester, reviewer):
+    author, approver = getpass("Live requester password: "), getpass("Live PM password: ")
+    with httpx.Client(base_url=config["url"], timeout=12, verify=ssl.create_default_context(), trust_env=False) as client:
+        for project in ("ALPHA", "BETA", "GAMMA"):
+            result = check(client, author, approver, wait_seconds=240, expected_release=commit, project=project,
+                           sprint=12, requester_actor=requester, reviewer_actor=reviewer)
+            print(f"{project} live workflow passed for job {result}.", flush=True)
 
 
 def update(lambdas, name, image):
@@ -85,34 +96,64 @@ def deploy(lambdas, config, image, commit):
         raise ValueError("Deployment failed. The previous compatible release was restored and verified.") from None
 
 
-def worker_schedule(config, enabled):
-    scheduler = boto3.client("scheduler", region_name=config["region"])
-    name = config["stage"] + "-worker"
-    before = scheduler.get_schedule(Name=name)
-    fields = {key: value for key, value in before.items() if key in {
-        "Name", "GroupName", "ScheduleExpression", "ScheduleExpressionTimezone",
-        "FlexibleTimeWindow", "Target", "ActionAfterCompletion", "Description", "KmsKeyArn", "StartDate", "EndDate",
-    }}
-    scheduler.update_schedule(**fields, State="ENABLED" if enabled else "DISABLED")
-    print(f"Worker schedule state: {scheduler.get_schedule(Name=name)['State']}")
+def worker_source(lambdas, config, enabled):
+    source = config["worker_source"]
+    expected = "Enabled" if enabled else "Disabled"
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
+        state = lambdas.get_event_source_mapping(UUID=source)["State"]
+        if state == expected:
+            print(f"Worker source state: {state}")
+            return
+        if state in {"Enabled", "Disabled"}:
+            lambdas.update_event_source_mapping(UUID=source, Enabled=enabled)
+        time.sleep(2)
+    raise ValueError(f"Worker source did not become {expected}.")
+
+
+def dispatch(lambdas, config, action, job_id=None):
+    payload = {"action": action}
+    if job_id:
+        payload["job_id"] = job_id
+    reply = lambdas.invoke(FunctionName=config["stage"] + "-monitor", Payload=json.dumps(payload).encode())
+    body = json.load(reply["Payload"])
+    if "FunctionError" in reply:
+        raise ValueError("Dispatcher action failed. Check its CloudWatch log.")
+    print(json.dumps(body))
 
 
 def main():
     cli = argparse.ArgumentParser()
-    cli.add_argument("action", choices=("seed", "verify", "deploy", "pause-worker", "resume-worker"))
+    cli.add_argument("action", choices=("seed", "verify", "verify-live", "deploy", "pause-worker", "resume-worker",
+                                        "replay-queued", "interrupt-report"))
     cli.add_argument("--image")
     cli.add_argument("--commit")
+    cli.add_argument("--job-id")
+    cli.add_argument("--requester")
+    cli.add_argument("--reviewer")
     args = cli.parse_args()
     config = json.loads(os.environ["WEEK7_LAMBDA_CONFIG"])
     lambdas = boto3.client("lambda", region_name=config["region"], config=Config(read_timeout=125, connect_timeout=5))
     if args.action == "deploy":
+        if not config.get("worker_source"):
+            raise ValueError("Provision the SQS stack and refresh WEEK7_LAMBDA_CONFIG before an image-only deploy.")
         deploy(lambdas, config, args.image, args.commit)
     elif args.action == "seed":
         seed(lambdas, config["stage"])
     elif args.action == "verify":
         verify(config, args.commit)
+    elif args.action == "verify-live":
+        if not args.requester or not args.reviewer or args.requester == args.reviewer:
+            cli.error("verify-live requires distinct --requester and --reviewer accounts")
+        verify_live(config, args.commit, args.requester, args.reviewer)
+    elif args.action in {"pause-worker", "resume-worker"}:
+        worker_source(lambdas, config, args.action == "resume-worker")
+    elif args.action == "replay-queued":
+        dispatch(lambdas, config, "replay")
+    elif not args.job_id:
+        cli.error("interrupt-report requires --job-id")
     else:
-        worker_schedule(config, args.action == "resume-worker")
+        dispatch(lambdas, config, "interrupt", args.job_id)
 
 
 if __name__ == "__main__":

@@ -1,26 +1,39 @@
-# Week 7 · Speaker notes
+# Ghi chú trình bày tuần 7
 
-## Submission
+## Tiêu chí đã đạt
 
-Mở bằng staging URL, CI run, trace đã lọc và security report nếu đã có. Các mục đang chờ chỉ là chỗ dành cho bằng chứng.
+- Mở bằng các dấu tick xanh. Chuyển sang demo một báo cáo ngay sau khi tóm tắt kết quả.
+- Hồ sơ ghi lại lượt CI/CD của bản trước khi chuyển sang SQS. Khi trình bày kết quả SQS, dùng job ID và log của lượt diễn tập SQS. [Bằng chứng triển khai đã ghi nhận](../reports/submission-for-week7/artifacts/staging-release-verification.json)
+- Ca retry dùng báo cáo tổng hợp riêng. Jira thất bại sau ba lần gọi, sau đó cùng tác vụ hoàn tất khi Jira được khôi phục và thử lại.
+- Ca prompt injection dùng một báo cáo BETA riêng. Trace xác nhận đã truy xuất đoạn thử nghiệm. Dấu hiệu xuất hiện trong trích dẫn nguyên văn, không xuất hiện trong phần mô hình tạo. API chặn gửi trước khi duyệt.
+- Đã rà 246 sự kiện log gốc quanh lượt demo theo các mẫu trong [báo cáo bảo mật](../reports/submission-for-week7/security.md). Phát biểu kết quả trong phạm vi các ca đã kiểm tra.
+
+## Một báo cáo từ tạo đến gửi mô phỏng
+
+1. Với PM tác giả ALPHA, tạo báo cáo sprint 12, mở hàng đợi và theo dõi đến lúc sẵn sàng. Mở một nguồn Jira và một trích đoạn tài liệu để minh họa nguồn báo cáo.
+2. Nhấn **Dùng báo cáo này trong demo** rồi **Xem báo cáo và trace**. Nêu số đo của lượt ghi nhận. Chi phí ước tính cho báo cáo chưa tính lập chỉ mục.
+3. Dùng mã của cùng báo cáo và tác vụ trong hồ sơ trình duyệt BETA. Đối chiếu với lần mở thành công ở ALPHA.
+4. Với PM độc lập, thử gửi trước duyệt. Với PM tác giả, gửi xét duyệt rồi thử tự duyệt. Trở về PM độc lập để duyệt, gửi mô phỏng và mở biên nhận. Khi trình bày lại kết quả đã ghi nhận, dùng [bằng chứng lượt chạy](../reports/submission-for-week7/artifacts/staging-live-evidence.json). Khi chạy trực tiếp, tạo một bản nháp mới và giữ cùng bản ghi đến hết.
 
 ## Kiến trúc AWS
 
 - App Lambda ghi yêu cầu vào DynamoDB, trả job ID và để browser theo dõi tiến độ. API vẫn phản hồi khi worker tạm dừng.
-- Scheduler gọi worker mỗi phút. Mỗi lần chạy, worker thử nhận tối đa một job và dùng lease để giữ quyền xử lý. Worker đọc Jira, tìm tài liệu rồi lưu report và trạng thái cuối của job trong một transaction.
-- Monitor có lịch riêng. Nó đọc job chờ lâu nhất và lease hết hạn trong DynamoDB, rồi gửi `OldestQueuedSeconds` và `ExpiredClaim` lên CloudWatch với dimension `Stack`.
+- DynamoDB Streams báo cho dispatch Lambda khi có job mới. Dispatch chuyển job ID vào SQS. SQS kích hoạt worker, mỗi lần giao một message. Worker giữ lease trong lúc xử lý và lưu report cùng trạng thái cuối trong một transaction.
+- CloudWatch theo dõi tuổi message SQS, độ trễ stream và lỗi dispatch. Job hết lượt thử đi vào DLQ, UI báo thất bại và SNS gửi cảnh báo.
 
-## Từ commit đến staging
+## Workflow trên GitHub gồm những bước gì?
 
-Dùng cùng một commit và digest qua bốn sơ đồ. Giá trị trên slide là ví dụ. Khi có CI run thật, mở workflow summary để đối chiếu.
+Dùng [lời thoại demo](CI_CD_SCRIPT_VI.md) theo hai slide:
 
-1. Build image từ commit, chạy suite serverless trên image với DynamoDB Local, rồi lưu chính image đó để job release dùng lại.
-2. GitHub nhận quyền ngắn hạn qua OIDC, nạp image đã kiểm tra, đẩy lên ECR và lấy digest.
-3. So digest trong ECR với `ResolvedImageUri` của năm Lambda. Khi dựng staging lần đầu, dùng `publish_only` rồi `Stage.ps1 up` để CloudFormation tạo hạ tầng.
-4. Seed chuẩn bị fixture, kiểm tra vector search. Mở `/readyz` để đối chiếu commit. Luồng RELEASECHECK tạo report sprint 1, kiểm citation, duyệt bằng reviewer độc lập rồi kiểm receipt gửi mô phỏng.
+- [Checks](index.html#release): lấy mã nguồn, kiểm tra lỗi, đóng gói và chạy thử. Có lỗi thì dừng.
+- [Release](index.html#release-publish): nhận bản đã kiểm tra, cập nhật AWS rồi thử tạo báo cáo đến gửi mô phỏng. Chỉ quay về bản trước khi dữ liệu còn tương thích.
 
-## Alerting & Recovery
+Trên GitHub, mở lần lượt hai phần **checks** và **release** để đối chiếu. Lượt CI/CD đã ghi nhận thuộc bản trước khi chuyển sang SQS.
 
-**Hàng đợi bị kẹt.** Tạm dừng lịch worker và tạo một report. App vẫn nhận yêu cầu, còn monitor vẫn chạy mỗi phút. Khi tuổi job đạt ngưỡng cấu hình, CloudWatch chuyển ALARM và SNS gửi email. Bật lại worker và theo dõi chính job ban đầu đến Ready. Alarm trở về OK khi tuổi hàng đợi xuống dưới ngưỡng. Hai tín hiệu Ready và OK được kiểm tra riêng. Khi diễn tập, giữ job ID, report ID và lịch sử ALARM → OK.
+## Cảnh báo và khôi phục
+
+**Worker chết giữa chừng.** Diễn tập bằng job RELEASECHECK. Tạm dừng trigger để tạo job và đặt lỗi chỉ cho job đó, rồi bật trigger. So sánh log lỗi sau bước Jira với lần SQS giao lại cùng job ID. Mở report để xác nhận một kết quả được lưu. Diễn tập trước buổi trình bày vì cấu hình mặc định chờ khoảng 12 phút 30 giây giữa hai lần giao. [Lệnh diễn tập](../serverless/README.md#queue-recovery-drill)
+
+**Hàng đợi bị kẹt.** Tạm dừng trigger SQS, tạo job rồi xem CloudWatch báo tuổi message. Bật trigger lại và xác nhận riêng hai tín hiệu là job gốc đến Ready và alarm trở về OK.
 
 **Release lỗi sau đổi dữ liệu.** Controller tự rollback khi data format khớp, commit cũ hợp lệ và năm Lambda trước đó cùng digest. Sau khi khôi phục, controller chạy lại HTTPS release check. Nếu điều kiện không rõ, controller dừng để operator kiểm tra DynamoDB. Khi app cũ không đọc được định dạng mới, phát hành bản sửa tương thích. Mở lại approval cũ và theo dõi chính job đã chờ để xác nhận dữ liệu vẫn dùng được.

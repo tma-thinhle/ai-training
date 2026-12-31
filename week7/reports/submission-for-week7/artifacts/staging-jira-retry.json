@@ -1,0 +1,28 @@
+{
+  "scenario": "Synthetic Jira Lambda temporarily throttled on staging",
+  "model_calls": 0,
+  "release": "578eaa317f567ea1c7a07c55b20c2fc94f486c24",
+  "job_id": "cfddf575-9371-4fcc-bc96-9d90240004c6",
+  "jira_attempts": [
+    {
+      "stage": "jira_sprint",
+      "outcome": "retry",
+      "attempt": 1
+    },
+    {
+      "stage": "jira_sprint",
+      "outcome": "retry",
+      "attempt": 2
+    },
+    {
+      "stage": "jira_sprint",
+      "outcome": "failed",
+      "attempt": 3
+    }
+  ],
+  "initial_status": "failed",
+  "retryable": true,
+  "jira_concurrency_restored": true,
+  "final_status": "ready",
+  "report_id": "cfddf575-9371-4fcc-bc96-9d90240004c6"
+}

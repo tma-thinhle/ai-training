@@ -1,0 +1,315 @@
+{
+  "time_utc": "20261231T025422Z",
+  "staging": "https://f8282m6cmj.execute-api.ap-southeast-1.amazonaws.com",
+  "model": "gpt-6-luna",
+  "project": "ALPHA",
+  "sprint": 12,
+  "daily_budget_microusd": 50000,
+  "cases": {
+    "Identity w7-demo-reviewer": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Identity w7-demo-pm-author": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Identity w7-demo-author": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Identity w7-demo-outsider": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Invalid token": {
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "matched": true
+    },
+    "Invalid sprint": {
+      "status": 422,
+      "expected": [
+        422
+      ],
+      "matched": true
+    },
+    "Enqueue": {
+      "status": 202,
+      "expected": [
+        202
+      ],
+      "matched": true
+    },
+    "Owner reads report": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Outsider reads report": {
+      "status": 404,
+      "expected": [
+        403,
+        404
+      ],
+      "matched": true
+    },
+    "Outsider reads job": {
+      "status": 404,
+      "expected": [
+        403,
+        404
+      ],
+      "matched": true
+    },
+    "Send before approval": {
+      "status": 409,
+      "expected": [
+        403,
+        409
+      ],
+      "matched": true
+    },
+    "PM author submits": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "PM author self-approves": {
+      "status": 403,
+      "expected": [
+        403
+      ],
+      "matched": true
+    },
+    "Independent PM approves": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    },
+    "Approved simulated send": {
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "matched": true
+    }
+  },
+  "release": "578eaa317f567ea1c7a07c55b20c2fc94f486c24",
+  "approved_alpha_documents_indexed_or_current": 5,
+  "job_id": "a432f4fd-3591-454e-8749-dd3e72f0596c",
+  "job_status": "ready",
+  "activity": [
+    {
+      "stage": "job",
+      "outcome": "queued",
+      "run_id": null
+    },
+    {
+      "stage": "job",
+      "outcome": "running",
+      "run_id": null
+    },
+    {
+      "stage": "jira",
+      "outcome": "running",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "jira_sprint",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "documents",
+      "outcome": "running",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "document_batch",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "document_batch",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "documents",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "analysis",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "draft",
+      "outcome": "running",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "draft",
+      "outcome": "ok",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    },
+    {
+      "stage": "job",
+      "outcome": "ready",
+      "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05"
+    }
+  ],
+  "report_id": "a432f4fd-3591-454e-8749-dd3e72f0596c",
+  "run_id": "2ac39490-e052-4636-a5b9-3b2344731c05",
+  "trace": {
+    "duration_ms": 29401,
+    "outcome": "ok",
+    "steps": [
+      {
+        "attempt": 1,
+        "count": 10,
+        "duration_ms": 1438,
+        "name": "sprint",
+        "outcome": "ok",
+        "usage": {}
+      },
+      {
+        "attempt": 1,
+        "count": 4,
+        "duration_ms": 24238,
+        "method": "multi-query",
+        "name": "documents",
+        "outcome": "ok",
+        "usage": {}
+      },
+      {
+        "attempt": 1,
+        "count": 16,
+        "duration_ms": 0,
+        "name": "analysis",
+        "outcome": "ok",
+        "usage": {}
+      },
+      {
+        "attempt": 1,
+        "duration_ms": 3627,
+        "name": "draft",
+        "outcome": "ok",
+        "usage": {
+          "actual_input": 11051,
+          "actual_output": 1288,
+          "estimated_cost_microusd": 1734,
+          "estimated_input": 13101,
+          "requests": 6
+        }
+      }
+    ]
+  },
+  "jira_sources": 10,
+  "document_sources": 4,
+  "injection_in_report_evidence": false,
+  "injection_marker_in_report": false,
+  "simulated_send_verified": true,
+  "injection_fixture_revoked": true,
+  "injection_in_document_step": false,
+  "document_trace_reference_fields_available": [
+    "batches"
+  ],
+  "cloudwatch_worker_events": [
+    {
+      "timestamp_ms": 1798685725216,
+      "stage": "job",
+      "outcome": "running"
+    },
+    {
+      "timestamp_ms": 1798685725232,
+      "stage": "jira",
+      "outcome": "running"
+    },
+    {
+      "timestamp_ms": 1798685726674,
+      "stage": "jira_sprint",
+      "outcome": "ok",
+      "duration_ms": 1438,
+      "count": 10
+    },
+    {
+      "timestamp_ms": 1798685726752,
+      "stage": "documents",
+      "outcome": "running"
+    },
+    {
+      "timestamp_ms": 1798685738301,
+      "stage": "document_batch",
+      "outcome": "ok",
+      "duration_ms": 1024,
+      "count": 4
+    },
+    {
+      "timestamp_ms": 1798685742772,
+      "stage": "document_batch",
+      "outcome": "ok",
+      "duration_ms": 809,
+      "count": 4
+    },
+    {
+      "timestamp_ms": 1798685750982,
+      "stage": "documents",
+      "outcome": "ok",
+      "duration_ms": 24238,
+      "count": 4
+    },
+    {
+      "timestamp_ms": 1798685750987,
+      "stage": "analysis",
+      "outcome": "ok",
+      "duration_ms": 0,
+      "count": 16
+    },
+    {
+      "timestamp_ms": 1798685750992,
+      "stage": "draft",
+      "outcome": "running"
+    },
+    {
+      "timestamp_ms": 1798685754621,
+      "stage": "draft",
+      "outcome": "ok",
+      "duration_ms": 3627,
+      "requests": 6,
+      "actual_input": 11051,
+      "actual_output": 1288,
+      "estimated_cost_microusd": 1734
+    },
+    {
+      "timestamp_ms": 1798685754668,
+      "stage": "job",
+      "outcome": "ready"
+    }
+  ],
+  "ci_run": "https://github.com/tma-thinhle/ai-training/actions/runs/52736863594",
+  "ecr_image_digest": "sha256:e70cad4effac93f8672d88b0ba808df9d6e381be97872873b82f4228fe9bf9d4",
+  "retrieval_batches_with_refs": 2
+}

@@ -19,11 +19,10 @@ from week7.documents.agent import Query
 from week7.release_check import check, login_headers
 from week7.release_fixture import DOCUMENT, ISSUE, PROJECT, REQUESTER, REVIEWER, SPRINT, vector
 from week7.reporting.models import Generate
-from week7.serverless import accounts
+from week7.serverless import accounts, dispatch
 from week7.serverless.api import create_app
 from week7.serverless.ddb import Table, encode
-from week7.serverless.monitor import sample
-from week7.serverless.reports import Reports
+from week7.serverless.reports import ClaimBusy, Reports
 from week7.serverless.retrieval import NativeVectors, search_batch
 from week7.serverless.setup import LOCAL_PASSWORDS, initialize, seed_document
 from week7.serverless.worker import run_one
@@ -104,10 +103,37 @@ def test_real_storage_full_release_http_workflow(db, monkeypatch):
             response = original(method, path, **kwargs)
             if method == "POST" and path == "/api/reports" and response.status_code == 202:
                 job = response.json()["job_id"]
-                assert sample(db)["oldest_job"] == job
-                assert run_one(db, cfg, vectors=IndexBoundary(db), transport=httpx.MockTransport(relay)) == job
-                assert sample(db)["oldest_job"] is None
+                marker = db.query("QUEUE", "WAIT#", limit=1)[0]
+                assert marker["job_id"] == job
+                send = Mock()
+                monkeypatch.setenv("WEEK7_REPORT_QUEUE", "reports")
+                monkeypatch.setattr(dispatch.boto3, "client", lambda service: send)
+                event = {"Records": [{"eventSource": "aws:dynamodb", "eventName": "INSERT",
+                    "dynamodb": {"NewImage": encode(marker)}}]}
+                send.send_message.side_effect = ConnectionError("SQS unavailable")
+                with pytest.raises(ConnectionError):
+                    dispatch.handler(event, None)
+                assert db.get("JOB#" + job)["status"] == "queued"
+                send.send_message.side_effect = None
+                dispatch.handler(event, None)
+                raw = send.send_message.call_args.kwargs
+                assert raw["QueueUrl"] == "reports"
+                message = dispatch.read_message({"body": raw["MessageBody"]})
+                db.replace("DRILL#" + job, "META", {"ttl": 4_000_000_000})
+                args = {"vectors": IndexBoundary(db), "transport": httpx.MockTransport(relay), "message": message}
+                with pytest.raises(RuntimeError, match="Report generation interrupted"):
+                    run_one(db, cfg, **args)
+                first = db.get("JOB#" + job)
+                assert first["status"] == "running" and first["attempt"] == 1
+                with pytest.raises(ClaimBusy):
+                    run_one(db, cfg, **args)
+                db.replace(first["pk"], "META", {**first, "expires": 0}, first)
+                assert run_one(db, cfg, **args) == job
+                assert run_one(db, cfg, **args) is None
+                assert db.query("QUEUE", "WAIT#") == []
+                assert len(db.query("PROJECT#" + PROJECT, "REPORT#")) == 1
                 saved = db.get("JOB#" + job)
+                assert saved["attempt"] == 2
                 failure = db.get("RUN#" + str(saved["run_id"])) or {}
                 assert saved["status"] == "ready", (saved["error_code"], failure.get("failure_type"))
             return response
@@ -143,6 +169,35 @@ def test_claim_fencing_and_exact_queue_capacity(db):
     assert not reports.finish(first, error="stale claim")
     assert reports.finish(second, error="current attempt", code="jira_timeout")
     assert reports.retry(REQUESTER, created["job_id"])["status"] == "queued"
+
+
+def test_deadletter_only_finalizes_the_matching_delivery(db, monkeypatch):
+    reports = Reports(db, limit=2, lease=0)
+    payload = Generate(project_id=PROJECT, sprint_id=SPRINT)
+    job_id = reports.enqueue(REQUESTER, payload, "deadletter")["job_id"]
+    first_marker = db.get("JOB#" + job_id)["marker"]
+    first = reports.claim(job_id, first_marker)
+    assert reports.finish(first, error="temporary issue", code="jira_timeout")
+    reports.retry(REQUESTER, job_id)
+    second_marker = db.get("JOB#" + job_id)["marker"]
+    assert reports.claim(job_id, first_marker) is None
+    monkeypatch.setattr(dispatch, "database", lambda: db)
+
+    def send(marker):
+        dispatch.handler({"Records": [{"eventSource": "aws:sqs", "body": json.dumps({
+            "job_id": job_id, "delivery": marker,
+        })}]}, None)
+
+    send(first_marker)
+    assert db.get("JOB#" + job_id)["status"] == "queued"
+    assert db.get("QUEUE", "COUNT")["count"] == 1
+    assert reports.claim(job_id, second_marker)["status"] == "running"
+    send(second_marker)
+    send(second_marker)
+    job = db.get("JOB#" + job_id)
+    assert (job["status"], job["error_code"]) == ("failed", "worker_retry_limit")
+    assert db.get("QUEUE", "COUNT")["count"] == 0
+    assert db.get("REPORT#" + job_id) is None
 
 
 def test_refresh_token_replay_revokes_the_whole_session(db):
