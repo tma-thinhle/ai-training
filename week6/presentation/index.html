@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 6 · Weekly Report &amp; PM Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presentation.css">
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#results">Bỏ qua điều hướng</a>
+<header class="topbar">
+  <a class="brand" href="#results">Week 6 <span>Weekly Report</span></a>
+  <nav aria-label="Các phần demo">
+    <a href="#results">Kết quả</a>
+    <a href="#draft">Tạo draft</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#recovery">Recovery</a>
+    <a href="#extras">Bonus</a>
+  </nav>
+</header>
+<main>
+  <section class="chapter" id="results" aria-labelledby="results-title">
+    <div class="inner">
+      <h1 id="results-title">Weekly Report &amp; PM Review</h1>
+      <div class="result-layout">
+        <article class="outcome">
+          <header><h2>ALPHA · Sprint 12</h2><strong>Sent</strong></header>
+          <p>Blocker từ Jira · checkout preview vẫn chờ image mới.</p>
+          <a href="../reports/submission-for-week6/artifacts/case-01.json" target="_blank" rel="noopener">ALPHA-1201 · Report và citation</a>
+          <dl class="receipt">
+            <div><dt>Revision</dt><dd>r1</dd></div>
+            <div><dt>PM</dt><dd>alpha-pm</dd></div>
+            <div><dt>Receipt</dt><dd>Local simulation</dd></div>
+          </dl>
+        </article>
+        <div class="scores" aria-label="Kết quả Gate 3 lịch sử">
+          <div><strong>10<span>/10</span></strong><p>Workflow cases đạt</p></div>
+          <div><strong>3<span>/3</span></strong><p>Ca lỗi xử lý an toàn</p></div>
+        </div>
+      </div>
+      <div class="chapter-links">
+        <a href="../reports/submission-for-week6/current-summary.json" target="_blank" rel="noopener">Bảng 10 cases</a>
+        <a href="../reports/submission-for-week6/starter-artifacts/case-06.json" target="_blank" rel="noopener">Kiểm tra quyền và approval</a>
+        <a href="../reports/submission-for-week6/README.md">Submission evidence</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="draft" aria-labelledby="draft-title">
+    <div class="inner">
+      <h2 id="draft-title">Tạo draft và kiểm tra nguồn</h2>
+      <ol class="demo-flow">
+        <li><strong>Generate draft</strong><span>ALPHA member · Sprint 12</span></li>
+        <li><strong>Xem Job activity</strong><span>Jira → Retrieval → Draft</span></li>
+        <li><strong>Mở citation</strong><span>Issue Jira và đoạn tài liệu đã duyệt</span></li>
+      </ol>
+      <dl class="two-rules">
+        <div><dt>Python</dt><dd>Tính facts và ghi phần thiếu evidence.</dd></div>
+        <div><dt>Chat model</dt><dd>Viết risks và next actions từ evidence.</dd></div>
+      </dl>
+      <div class="chapter-links"><a class="primary-link" href="http://127.0.0.1:8007/" target="_blank" rel="noopener">Mở app Week 6</a></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="workflow" aria-labelledby="workflow-title">
+    <div class="inner">
+      <h2 id="workflow-title">Từ Generate đến report</h2>
+      <p class="journey"><span>Generate</span><span aria-hidden="true">→</span><span>Jira + Retrieval</span><span aria-hidden="true">→</span><span>Draft ready</span><span aria-hidden="true">→</span><span>PM review</span><span aria-hidden="true">→</span><span>Sent</span></p>
+
+  <section class="db-map" aria-labelledby="db-map-title">
+    <h2 id="db-map-title">Bản đồ database · 12 bảng</h2>
+    <div id="db-groups" class="db-groups"></div>
+    <p class="db-route"><code>job_id</code> theo dõi hàng đợi <span aria-hidden="true">→</span> <code>run_id</code> xem lần thực thi <span aria-hidden="true">→</span> <code>report_id</code> mở draft và review</p>
+  </section>
+  <h2 class="sequence-heading" id="sequence-heading" tabindex="-1">Sequence diagram</h2>
+  <p class="scope">Retrieval theo thiết kế đề xuất</p>
+  <section class="frame" aria-labelledby="sequence-heading">
+    <nav class="toolbar" aria-label="Điều hướng các chặng">
+      <button id="previous" type="button" aria-label="Chặng trước">←</button>
+      <button id="next" type="button" aria-label="Chặng sau">→</button>
+      <span id="steps" class="branch-list"></span>
+      <button id="full" class="full" type="button" aria-pressed="false">Xem toàn bộ</button>
+    </nav>
+    <div class="viewport" id="viewport" role="region" aria-label="Sơ đồ trình tự có thể cuộn" tabindex="0">
+      <div class="diagram">
+        <div class="lanes" id="lanes"></div>
+        <div class="messages" id="messages"></div>
+      </div>
+    </div>
+    <div class="footer"><output id="position" aria-live="polite"></output><span>Nét liền: gọi hoặc thao tác · Nét đứt: phản hồi · Mở nhánh để xem từng trường hợp</span></div>
+  </section>
+
+      <div class="chapter-links"><a href="../tests/test_retrieval_agent.py#L103" target="_blank" rel="noopener">Ca kiểm thử multi-query</a></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="recovery" aria-labelledby="recovery-title">
+    <div class="inner">
+      <h2 id="recovery-title">Recovery</h2>
+      <h3 class="subheading">Các lỗi đã xử lý</h3>
+      <dl class="failure-list">
+        <div><dt>Jira</dt><dd>Timeout, lỗi mạng, rate limit, gián đoạn tạm thời, issue không tìm thấy, phản hồi không hợp lệ.</dd></div>
+        <div><dt>Retrieval</dt><dd>Timeout hoặc lỗi tìm kiếm, kể cả khi Batch 1 đã trả evidence.</dd></div>
+        <div><dt>Tạo báo cáo</dt><dd>Cả hai nguồn không khả dụng, hết ngân sách hoặc thời gian, lỗi model, output hoặc citation không hợp lệ.</dd></div>
+        <div><dt>Quyền và review</dt><dd>Sai quyền hoặc vai trò, revision cũ, sửa khi đang review, gửi khi chưa có approval.</dd></div>
+      </dl>
+      <article class="recovery-demo">
+        <h3>Demo mô phỏng · Batch 2 timeout</h3>
+        <ol class="demo-flow">
+          <li><strong>Batch 1 thành công</strong><span>Giữ passage đã xác minh.</span></li>
+          <li><strong>Batch 2 timeout</strong><span>Ghi lỗi trong Job activity.</span></li>
+          <li><strong>Partial draft</strong><span>Hiện cảnh báo và chặn submit.</span></li>
+        </ol>
+      </article>
+      <div class="chapter-links">
+        <a class="primary-link" href="http://127.0.0.1:8007/" target="_blank" rel="noopener">Mở Demo cases trong app</a>
+        <a href="../reports/submission-for-week6/artifacts/case-08.json" target="_blank" rel="noopener">Trace Jira unavailable</a>
+        <a href="../reports/submission-for-week6/artifacts/case-10.json" target="_blank" rel="noopener">Trace citation không hợp lệ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="extras" aria-labelledby="extras-title">
+    <div class="inner">
+      <h2 id="extras-title">Bonus</h2>
+
+  <section class="scenario" id="scenario-edit" aria-labelledby="scenario-edit-title">
+    <header class="scenario-header">
+      <h2 id="scenario-edit-title" tabindex="-1">Nếu hai người cùng mở một bản draft?</h2>
+      <button class="back-to-sequence" type="button">↑ Về sequence</button>
+    </header>
+    <p class="setup">Creator A và member B cùng mở revision 1. B bấm Lưu sau khi A đã thao tác.</p>
+    <div class="edit-paths">
+      <article>
+        <h3>Nếu A lưu trước</h3>
+        <p>A tạo <strong>revision 2</strong>. B vẫn gửi revision 1 nên nhận <code>409</code> vì revision đã đổi.</p>
+      </article>
+      <article>
+        <h3>Nếu A submit trước</h3>
+        <p>Report vẫn là revision 1 nhưng chuyển sang <code>awaiting_review</code>. B nhận <code>409</code> vì chỉnh sửa bị khóa trong lúc PM review.</p>
+      </article>
+    </div>
+    <details>
+      <summary>Server kiểm tra gì khi B bấm Lưu?</summary>
+      <ul>
+        <li><code>FOR UPDATE</code> khóa dòng report trong transaction. Nếu thao tác của A đang chạy, B chờ đến khi A nhả khóa.</li>
+        <li>Sau khi lấy khóa, server đọc revision và trạng thái hiện tại. Chỉ lưu khi revision khớp, trạng thái khớp và report còn cho phép chỉnh sửa.</li>
+      </ul>
+    </details>
+
+
+  </section>
+
+      <article class="queue-feature" id="queue-feature">
+        <h3>Nếu Generate mất thời gian, hoặc nhiều người cùng bấm nút thì sao?</h3>
+        <ol class="demo-flow">
+          <li><strong>Queued</strong><span>API xếp hàng và trả job ID.</span></li>
+          <li><strong>Running</strong><span>Worker tạo report ở nền.</span></li>
+          <li><strong>Ready</strong><span>Browser mở draft đã lưu.</span></li>
+        </ol>
+      </article>
+
+  <section class="scenario" id="scenario-queue" aria-labelledby="scenario-queue-title">
+    <header class="scenario-header">
+      <h3 id="scenario-queue-title" tabindex="-1">Nếu hai background worker cùng lấy một job?</h3>
+      <button class="back-to-sequence" type="button">↑ Về sequence</button>
+    </header>
+    <ol class="scenario-steps">
+      <li><strong>Job đang queued</strong><span>Hai worker đều tìm job có thể nhận.</span></li>
+      <li><strong>Worker A nhận job</strong><span>A khóa dòng job và chuyển nó sang <code>running</code>.</span></li>
+      <li><strong>Worker B bỏ qua job đó</strong><span>B có thể nhận một job khác đang <code>queued</code>.</span></li>
+    </ol>
+    <details>
+      <summary>Cơ chế claim ở worker</summary>
+      <ul>
+        <li><code>FOR UPDATE SKIP LOCKED</code> cho worker B bỏ qua dòng A đang khóa.</li>
+        <li>Sau khi A commit, job đã là <code>running</code>. Truy vấn claim chỉ chọn job <code>queued</code>.</li>
+      </ul>
+    </details>
+  </section>
+
+    </div>
+  </section>
+</main>
+<footer class="page-footer">
+  <a href="../DEMO_OUTLINE.md">Outline và script</a>
+  <a href="../../week5/presentation/index.html">Demo tuần 5</a>
+  <a href="../../slide-deck/course_slides.md#slide-32">Gate 3</a>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <h2 id="detail-title"></h2>
+  <p id="detail-text"></p>
+  <form method="dialog"><button class="close">Đóng</button></form>
+</dialog>
+</body>
+</html>

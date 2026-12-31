@@ -1,0 +1,67 @@
+{
+  "checked_at_utc": "2026-12-08T09:16:05.869916+00:00",
+  "postgres_version": "16.16",
+  "pgvector_version": "0.8.7",
+  "live_table_counts": {
+    "documents": 15,
+    "document_chunks": 15,
+    "embeddings": 15,
+    "app_users": 3,
+    "project_memberships": 3,
+    "access_tokens": 0
+  },
+  "ingestion": [
+    {
+      "project_id": "ALPHA",
+      "outcomes": {
+        "created": 5
+      },
+      "file_reused_vectors": 5,
+      "provider_requests": 0,
+      "new_provider_vectors": 0
+    },
+    {
+      "project_id": "BETA",
+      "outcomes": {
+        "created": 5
+      },
+      "file_reused_vectors": 5,
+      "provider_requests": 0,
+      "new_provider_vectors": 0
+    },
+    {
+      "project_id": "GAMMA",
+      "outcomes": {
+        "created": 5
+      },
+      "file_reused_vectors": 5,
+      "provider_requests": 0,
+      "new_provider_vectors": 0
+    }
+  ],
+  "canonical_preflight": "passed for all 15 documents",
+  "scoped_retrieval": {
+    "linh_ALPHA": 5,
+    "minh_BETA": 5,
+    "hoa_GAMMA": 5,
+    "all_results_scoped": true,
+    "linh_BETA": "denied",
+    "minh_ALPHA": "denied"
+  },
+  "pilot_scope": {
+    "case_id": "RAG-01",
+    "approved_requests": 2,
+    "used_requests": 2,
+    "max_estimated_input_tokens": 6000,
+    "max_output_tokens": 1024,
+    "further_paid_calls_authorized": false
+  },
+  "pilot_report": "evaluation-20261208T091128Z-49d4c11a8ff9",
+  "remaining_verification": [
+    "29 canonical cases not run",
+    "Human review not completed",
+    "Disposable database integration suite not run",
+    "Supplemental provider/security suite not run",
+    "Bearer HTTP live verification not run"
+  ]
+}

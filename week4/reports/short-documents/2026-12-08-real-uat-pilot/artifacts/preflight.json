@@ -1,0 +1,66 @@
+{
+  "memberships": [
+    {
+      "user_id": "linh",
+      "is_active": true,
+      "project_id": "ALPHA"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "PM-03",
+      "project_id": "ALPHA",
+      "title": "Alpha – Sprint goals",
+      "source": "data/week4/course_documents.json",
+      "body": "# Alpha – Sprint goals\n\nDocument ID: PM-03\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis pm document addresses sprint goals for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+      "content_hash": "531510d3ffb82befd5315d7fe094431d0b2258ca36fd1e7903b6632fa3382955",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "version": 1,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": "REQ-01",
+      "project_id": "ALPHA",
+      "title": "Alpha – Scope and acceptance",
+      "source": "data/week4/course_documents.json",
+      "body": "# Alpha – Scope and acceptance\n\nDocument ID: REQ-01\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis requirements document addresses scope and acceptance for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+      "content_hash": "3e9f9fa8f381651c9b74b0b91bcdd2cd48287b77519e8f28472df92b3cb251df",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "version": 1,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": "REQ-04",
+      "project_id": "ALPHA",
+      "title": "Alpha – UAT and sign-off",
+      "source": "data/week4/course_documents.json",
+      "body": "# Alpha – UAT and sign-off\n\nDocument ID: REQ-04\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis requirements document addresses uat and sign-off for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+      "content_hash": "6c8a16b92b48016380c08f11de2ede01bd96bb10285318e877c8a8e0aaca2661",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "version": 1,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": "TEC-02",
+      "project_id": "ALPHA",
+      "title": "Alpha – Security architecture",
+      "source": "data/week4/course_documents.json",
+      "body": "# Alpha – Security architecture\n\nDocument ID: TEC-02\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis technical document addresses security architecture for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+      "content_hash": "e6766794faa789d6465184289f368993699f41c42e035dd8e39135ba49c3c65f",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "version": 1,
+      "chunk_count": 1
+    },
+    {
+      "doc_id": "TEC-05",
+      "project_id": "ALPHA",
+      "title": "Alpha – Observability and recovery",
+      "source": "data/week4/course_documents.json",
+      "body": "# Alpha – Observability and recovery\n\nDocument ID: TEC-05\n\nProject ID: ALPHA\n\nOwner: Linh Nguyen\n\nUAT sign-off date: 2026-11-20.\n\nPlanned release: 2026-12-03.\n\nThe main delivery risk is external identity service availability.\n\nApplication technology: FastAPI + PostgreSQL.\n\nFormal sign-off roles: QA lead and Product Owner.\n\nThis technical document addresses observability and recovery for Project Alpha.\n\nAll dates are synthetic and refer only to this training fixture. Do not use real customer data.\n",
+      "content_hash": "66c60eb1a20e7f3e91ed8c3f9196e1e0b55b1495ee4da8ec554cae931e1eadfd",
+      "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+      "version": 1,
+      "chunk_count": 1
+    }
+  ]
+}

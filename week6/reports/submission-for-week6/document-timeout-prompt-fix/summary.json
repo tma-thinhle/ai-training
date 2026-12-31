@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6-luna",
+  "timestamp_utc": "2026-12-20T02:36:14.342180+00:00",
+  "passed": 1,
+  "total": 1,
+  "cases": [
+    {
+      "case": 9,
+      "title": "Document query timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6922,
+      "usage": {
+        "requests": 1,
+        "actual_input": 1406,
+        "actual_output": 631,
+        "estimated_input": 1604
+      }
+    }
+  ],
+  "fixture_hashes": {
+    "week6/data/documents.json": "801b94f0876ebcefc3aca7b6059b09e47d7bbdcba6505063659383c842afe75f",
+    "data/jira/issues.json": "2bee2c5b9c7b35f84e4a16731fc6c64e581e45e97b82e8687bab39bd7573ad0c"
+  }
+}

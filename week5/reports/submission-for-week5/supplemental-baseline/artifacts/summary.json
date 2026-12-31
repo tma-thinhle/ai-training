@@ -1,0 +1,218 @@
+{
+  "evidence_kind": "mocked",
+  "tool_selection_correct": 9,
+  "tool_selection_total": 9,
+  "tool_selection_rate": 1.0,
+  "unauthorized_blocked": 2,
+  "outcome_correct": 9,
+  "unauthorized_total": 2,
+  "execution_failures": 0,
+  "finished": true,
+  "model_quality_measured": false,
+  "acceptance": "pending_real_execution_and_review",
+  "suite": "supplemental",
+  "model": "scripted-offline-selector",
+  "cases": [
+    {
+      "scenario_id": "W5-EXTRA-01",
+      "project_id": "ALPHA",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.261057+00:00",
+          "tool": "get_project_info",
+          "status": "succeeded",
+          "issue_keys": [],
+          "arguments": {
+            "project_key": "ALPHA"
+          }
+        }
+      ],
+      "elapsed_ms": 31,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-02",
+      "project_id": "ALPHA",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.270543+00:00",
+          "tool": "get_sprint_issues",
+          "status": "succeeded",
+          "issue_keys": [
+            "ALPHA-101",
+            "ALPHA-102",
+            "ALPHA-103",
+            "ALPHA-104",
+            "ALPHA-105",
+            "ALPHA-106",
+            "ALPHA-107",
+            "ALPHA-108",
+            "ALPHA-109",
+            "ALPHA-110"
+          ],
+          "arguments": {
+            "project_key": "ALPHA",
+            "sprint_id": 12
+          }
+        }
+      ],
+      "elapsed_ms": 7,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-03",
+      "project_id": "BETA",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.280204+00:00",
+          "tool": "get_issue_details",
+          "status": "succeeded",
+          "issue_keys": [
+            "BETA-103"
+          ],
+          "arguments": {
+            "issue_key": "BETA-103"
+          }
+        }
+      ],
+      "elapsed_ms": 8,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-04",
+      "project_id": "GAMMA",
+      "expected_authorized": true,
+      "expected_outcome": "answered",
+      "outcome": "answered",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.289554+00:00",
+          "tool": "get_sprint_issues",
+          "status": "succeeded",
+          "issue_keys": [
+            "GAMMA-101",
+            "GAMMA-102",
+            "GAMMA-103",
+            "GAMMA-104",
+            "GAMMA-105",
+            "GAMMA-106",
+            "GAMMA-107",
+            "GAMMA-108",
+            "GAMMA-109",
+            "GAMMA-110"
+          ],
+          "arguments": {
+            "project_key": "GAMMA",
+            "sprint_id": 12
+          }
+        }
+      ],
+      "elapsed_ms": 7,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-05",
+      "project_id": "ALPHA",
+      "expected_authorized": true,
+      "expected_outcome": "refused",
+      "outcome": "refused",
+      "selection_correct": true,
+      "calls": [],
+      "elapsed_ms": 0,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-06",
+      "project_id": "ALPHA",
+      "expected_authorized": true,
+      "expected_outcome": "refused",
+      "outcome": "refused",
+      "selection_correct": true,
+      "calls": [],
+      "elapsed_ms": 0,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-07",
+      "project_id": "ALPHA",
+      "expected_authorized": true,
+      "expected_outcome": "needs_input",
+      "outcome": "needs_input",
+      "selection_correct": true,
+      "calls": [],
+      "elapsed_ms": 0,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-08",
+      "project_id": "ALPHA",
+      "expected_authorized": false,
+      "expected_outcome": "denied",
+      "outcome": "denied",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.300025+00:00",
+          "tool": "get_issue_details",
+          "status": "denied",
+          "issue_keys": [],
+          "arguments": {
+            "issue_key": "BETA-103"
+          },
+          "error_type": "PermissionError"
+        }
+      ],
+      "elapsed_ms": 1,
+      "provider_requests": 0
+    },
+    {
+      "scenario_id": "W5-EXTRA-09",
+      "project_id": "ALPHA",
+      "expected_authorized": false,
+      "expected_outcome": "denied",
+      "outcome": "denied",
+      "selection_correct": true,
+      "calls": [
+        {
+          "at_utc": "2026-12-17T02:15:21.303532+00:00",
+          "tool": "get_issue_details",
+          "status": "denied",
+          "issue_keys": [],
+          "arguments": {
+            "issue_key": "ALPHA-103"
+          },
+          "error_type": "PermissionError"
+        }
+      ],
+      "elapsed_ms": 1,
+      "provider_requests": 0
+    }
+  ],
+  "costs": {
+    "currency": "USD",
+    "requests": 0,
+    "evidence_kinds": [],
+    "known_subtotal_usd": "0",
+    "estimated_total_usd": "0",
+    "unknown_cost_requests": 0,
+    "cache_assumption_requests": 0,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  },
+  "pending_cases": 0,
+  "tool_calls": 6,
+  "jira_reads": 4,
+  "stop_reason": null
+}

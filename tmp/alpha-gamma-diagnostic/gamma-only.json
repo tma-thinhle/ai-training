@@ -1,0 +1,8 @@
+{
+  "case": "gamma-only",
+  "project_id": "GAMMA",
+  "question": "When is GAMMA release?",
+  "model": "gpt-6-luna",
+  "configuration": "dense top-5, no rewrite, no rerank; real DB/provider; existing authorized reader",
+  "error_type": "EmbeddingRequestError"
+}

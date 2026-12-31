@@ -1,0 +1,190 @@
+name: Week 7 serverless
+
+on:
+  push:
+    branches: [week7]
+  pull_request:
+    paths: ['week7/**', 'data/**', '.github/workflows/week7-serverless.yml']
+  workflow_dispatch:
+    inputs:
+      publish_only:
+        description: 'Publish the verified image for the first CloudFormation deployment'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run demo UI tests
+        run: node --test week7/tests/demo.test.cjs
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CloudFormation linter
+        run: python -m pip install cfn-lint
+      - name: Validate CloudFormation templates
+        run: cfn-lint --non-zero-exit-code error -t week7/serverless/registry.json week7/serverless/stack.json
+      - name: Build Lambda container image
+        run: docker build --platform linux/amd64 --provenance=false --build-arg RELEASE_SHA="$GITHUB_SHA" -f week7/serverless/Dockerfile -t week7-serverless:ci .
+      - name: Run serverless integration and security tests
+        env:
+          WEEK7_TEST_RESULTS_DIR: ${{ runner.temp }}/week7-test-results
+        run: bash week7/serverless/test-local.sh week7-serverless:ci
+      - name: Require all ten starter-kit security cases to pass
+        if: always()
+        env:
+          WEEK7_TEST_RESULTS_DIR: ${{ runner.temp }}/week7-test-results
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from collections import defaultdict
+          from pathlib import Path
+          from xml.etree.ElementTree import parse
+
+          fixture = json.loads(Path("data/evaluation/security_cases.json").read_text())
+          expected = [case["test_id"] for case in fixture]
+          results = defaultdict(list)
+          report = Path(os.environ["WEEK7_TEST_RESULTS_DIR"]) / "serverless-tests.xml"
+          if report.is_file():
+              for test in parse(report).iter("testcase"):
+                  match = re.fullmatch(r"test_starter_security_case\[(SEC-\d+)\]", test.attrib["name"])
+                  if match:
+                      outcome = next((node.tag for node in test if node.tag in ("failure", "error", "skipped")), "passed")
+                      results[match.group(1)].append(outcome)
+
+          rows = ["### Week 7 starter-kit security cases", "", "| Case | Result |", "| --- | --- |"]
+          for case_id in expected:
+              outcome = ", ".join(results.get(case_id, [])) or "missing"
+              rows.append(f"| {case_id} | {outcome} |")
+              print(f"{case_id}: {outcome}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("\n".join(rows) + "\n")
+          if len(expected) != 10 or len(set(expected)) != 10 or results != {case_id: ["passed"] for case_id in expected}:
+              raise SystemExit("All ten SEC cases must run exactly once and pass.")
+          PY
+      - name: Upload serverless test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week7-serverless-test-results
+          path: ${{ runner.temp }}/week7-test-results/serverless-tests.xml
+          if-no-files-found: warn
+      - name: Export tested image
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
+        run: docker save week7-serverless:ci -o serverless-image.tar
+      - name: Upload tested image for release
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: week7-serverless-image
+          path: serverless-image.tar
+          retention-days: 1
+
+  release:
+    if: github.ref == 'refs/heads/week7' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[deploy week7 staging]'))
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: week7-staging
+    timeout-minutes: 25
+    concurrency:
+      group: week7-serverless-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      WEEK7_LAMBDA_CONFIG: ${{ vars.WEEK7_LAMBDA_CONFIG }}
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+      - name: Download tested image
+        uses: actions/download-artifact@v4
+        with:
+          name: week7-serverless-image
+      - name: Validate staging configuration
+        id: settings
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          raw = os.environ.get("WEEK7_LAMBDA_CONFIG", "").strip()
+          if not raw:
+              raise SystemExit("::error::WEEK7_LAMBDA_CONFIG is missing from the week7-staging environment variables.")
+          try:
+              config = json.loads(raw)
+          except ValueError:
+              raise SystemExit("::error::WEEK7_LAMBDA_CONFIG is not valid JSON. Paste the complete file from Stage.ps1.") from None
+          keys = ("region", "role", "repository")
+          for key in keys:
+              value = config.get(key) if isinstance(config, dict) else None
+              if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9:/._-]+", value):
+                  raise SystemExit(f"::error::WEEK7_LAMBDA_CONFIG has a missing or invalid '{key}' field.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8", newline="\n") as output:
+              output.writelines(f"{key}={config[key]}\n" for key in keys)
+          PY
+      - name: Show GitHub OIDC subject
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          separator = "&" if "?" in url else "?"
+          query = urllib.parse.urlencode({"audience": "sts.amazonaws.com"})
+          request = urllib.request.Request(url + separator + query, headers={
+              "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"],
+          })
+          with urllib.request.urlopen(request, timeout=10) as response:
+              encoded_claims = json.load(response)["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(encoded_claims + "=" * (-len(encoded_claims) % 4)))
+          print("GitHub OIDC claims:", json.dumps({key: claims[key] for key in ("sub", "aud")}))
+          PY
+      - name: Authenticate to AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ steps.settings.outputs.region }}
+          role-to-assume: ${{ steps.settings.outputs.role }}
+      - name: Sign in to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Push tested image to ECR and record digest
+        id: publish
+        env:
+          REPO: ${{ steps.settings.outputs.repository }}
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          TAG="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          docker load -i serverless-image.tar
+          docker tag week7-serverless:ci "$REGISTRY/$REPO:$TAG"
+          docker push "$REGISTRY/$REPO:$TAG"
+          DIGEST=$(aws ecr describe-images --repository-name "$REPO" --image-ids imageTag="$TAG" --query 'imageDetails[0].imageDigest' --output text)
+          IMAGE="$REGISTRY/$REPO@$DIGEST"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+          printf 'Image: `%s`\n\nCommit: `%s`\n' "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy to Lambda and run HTTPS release check
+        if: ${{ github.event_name == 'push' || !inputs.publish_only }}
+        env:
+          IMAGE: ${{ steps.publish.outputs.image }}
+          AWS_REGION: ${{ steps.settings.outputs.region }}
+        run: |
+          docker run --rm --entrypoint python \
+            -e WEEK7_LAMBDA_CONFIG -e AWS_REGION -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
+            week7-serverless:ci -m week7.serverless.cloud deploy --image "$IMAGE" --commit "$GITHUB_SHA"

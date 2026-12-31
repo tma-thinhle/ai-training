@@ -1,0 +1,17 @@
+{
+  "case": 9,
+  "title": "Document query timeout",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": false,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 503,
+      "expected": 200
+    }
+  ],
+  "error": "/api/reports returned 503, expected 200"
+}

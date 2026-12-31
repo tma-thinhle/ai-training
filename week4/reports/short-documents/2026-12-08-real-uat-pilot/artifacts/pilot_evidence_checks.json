@@ -1,0 +1,23 @@
+{
+  "case_id": "RAG-01",
+  "checked_at_utc": "2026-12-08T09:40:22.527666+00:00",
+  "method": "Local comparison of saved evidence and synthetic source JSON; no model calls or semantic scoring service.",
+  "checks": {
+    "case_completed_without_failure": true,
+    "expected_date_present_in_answer": true,
+    "all_retrieved_passages_in_requested_project": true,
+    "all_prompt_sources_in_requested_project": true,
+    "all_citation_snapshots_match_prompt_sources": true,
+    "citation_text_matches_fixture_character_range": true,
+    "citation_text_hash_matches": true,
+    "exact_uat_fact_present_in_cited_passage": true,
+    "human_grading_fields_still_pending": true
+  },
+  "case_file_sha256": "ad4c36eabd8044542002180cb171b4d24fae5dfc517ebb948ce81fbe1788351e",
+  "formal_human_review": "pending",
+  "limits": [
+    "Exact fact/string and source checks cover this simple date claim only.",
+    "Saved ALPHA-only evidence does not establish bearer authentication or cross-project security.",
+    "One case does not establish full-suite answer quality or citation support."
+  ]
+}

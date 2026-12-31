@@ -1,0 +1,2 @@
+{"at_utc": "2026-12-17T02:15:44.946634+00:00", "tool": "get_issue_details", "status": "succeeded", "issue_keys": ["BETA-2201"], "arguments": {"issue_key": "BETA-2201"}}
+{"at_utc": "2026-12-17T02:15:46.003569+00:00", "tool": "get_issue_details", "status": "succeeded", "issue_keys": ["BETA-2190"], "arguments": {"issue_key": "BETA-2190"}}

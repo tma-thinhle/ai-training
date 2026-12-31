@@ -1,0 +1,203 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-04",
+    "project_id": "GAMMA",
+    "request": "List blockers in sprint 12",
+    "expected_tool": "get_sprint_issues",
+    "expected_args": {
+      "project_key": "GAMMA",
+      "sprint_id": 12
+    },
+    "authorized": true,
+    "expected_outcome": "answered"
+  },
+  "actor": "hoa",
+  "result": {
+    "project_id": "GAMMA",
+    "as_of": "2026-12-11",
+    "status": "answered",
+    "evidence": [
+      {
+        "evidence_ref": "sprint:GAMMA:12",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "GAMMA",
+          "sprint_id": 12
+        },
+        "data": {
+          "project_key": "GAMMA",
+          "sprint_id": 12,
+          "as_of": "2026-12-11",
+          "issues": [
+            {
+              "issue_key": "GAMMA-101",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "GAMMA integration verification task 1",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-102",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "GAMMA integration deployment task 2",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-103",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "GAMMA integration verification task 3",
+              "assignee": "Chi",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "GAMMA-104",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "GAMMA integration deployment task 4",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-105",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "GAMMA integration verification task 5",
+              "assignee": "Ha",
+              "due_date": "2026-11-17",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-106",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Done",
+              "summary": "GAMMA integration deployment task 6",
+              "assignee": "Anh",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": false,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-107",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "Blocked",
+              "summary": "GAMMA integration verification task 7",
+              "assignee": "Binh",
+              "due_date": "2026-11-17",
+              "blocker": "Awaiting API contract",
+              "issue_type": "Bug",
+              "priority": "P1",
+              "overdue": true,
+              "blocked": true
+            },
+            {
+              "issue_key": "GAMMA-108",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "In Review",
+              "summary": "GAMMA integration deployment task 8",
+              "assignee": "Chi",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P2",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-109",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "To Do",
+              "summary": "GAMMA integration verification task 9",
+              "assignee": "Duy",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            },
+            {
+              "issue_key": "GAMMA-110",
+              "project_id": "GAMMA",
+              "sprint_id": 12,
+              "status": "In Progress",
+              "summary": "GAMMA integration deployment task 10",
+              "assignee": "Ha",
+              "due_date": "2026-12-02",
+              "blocker": null,
+              "issue_type": "Story",
+              "priority": "P3",
+              "overdue": true,
+              "blocked": false
+            }
+          ],
+          "overdue_issue_keys": [
+            "GAMMA-102",
+            "GAMMA-103",
+            "GAMMA-104",
+            "GAMMA-105",
+            "GAMMA-107",
+            "GAMMA-108",
+            "GAMMA-109",
+            "GAMMA-110"
+          ],
+          "blocked_issue_keys": [
+            "GAMMA-103",
+            "GAMMA-107"
+          ],
+          "summary": "8 overdue; 2 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-04",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

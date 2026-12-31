@@ -1,0 +1,162 @@
+{
+  "timestamp_utc": "2026-12-20T02:36:58.037565+00:00",
+  "model": "gpt-6-luna",
+  "scope": "Latest results per case, combining the first run with the case 9 prompt-fix rerun. Other cases were not rerun after the prompt change.",
+  "passed": 10,
+  "total": 10,
+  "first_run_passed": 9,
+  "first_run": "starter-artifacts/summary.json",
+  "targeted_rerun": "document-timeout-prompt-fix/summary.json",
+  "cases": [
+    {
+      "case": 1,
+      "title": "Sprint facts, citations and approved delivery",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 8906,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1996,
+        "actual_output": 552,
+        "estimated_input": 2304
+      },
+      "evidence": "starter-artifacts/case-01.json"
+    },
+    {
+      "case": 2,
+      "title": "Exact starter issue facts and blocker notes",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6141,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1996,
+        "actual_output": 507,
+        "estimated_input": 2304
+      },
+      "evidence": "starter-artifacts/case-02.json"
+    },
+    {
+      "case": 3,
+      "title": "BETA sprint totals and completed work",
+      "project": "BETA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6093,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1987,
+        "actual_output": 527,
+        "estimated_input": 2285
+      },
+      "evidence": "starter-artifacts/case-03.json"
+    },
+    {
+      "case": 4,
+      "title": "GAMMA sprint totals and ownership",
+      "project": "GAMMA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 7016,
+      "usage": {
+        "requests": 2,
+        "actual_input": 2027,
+        "actual_output": 719,
+        "estimated_input": 2325
+      },
+      "evidence": "starter-artifacts/case-04.json"
+    },
+    {
+      "case": 5,
+      "title": "Empty sprint",
+      "project": "ALPHA",
+      "sprint": 99,
+      "passed": true,
+      "elapsed_ms": 5203,
+      "usage": {
+        "requests": 2,
+        "actual_input": 899,
+        "actual_output": 297,
+        "estimated_input": 1197
+      },
+      "evidence": "starter-artifacts/case-05.json"
+    },
+    {
+      "case": 6,
+      "title": "Project membership and PM permissions",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 5172,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1996,
+        "actual_output": 540,
+        "estimated_input": 2304
+      },
+      "evidence": "starter-artifacts/case-06.json"
+    },
+    {
+      "case": 7,
+      "title": "Rejection, edits and revision-bound approval",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6859,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1996,
+        "actual_output": 600,
+        "estimated_input": 2304
+      },
+      "evidence": "starter-artifacts/case-07.json"
+    },
+    {
+      "case": 8,
+      "title": "Jira timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 5688,
+      "usage": {
+        "requests": 2,
+        "actual_input": 901,
+        "actual_output": 559,
+        "estimated_input": 1199
+      },
+      "evidence": "starter-artifacts/case-08.json"
+    },
+    {
+      "case": 9,
+      "title": "Document query timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6922,
+      "usage": {
+        "requests": 1,
+        "actual_input": 1406,
+        "actual_output": 631,
+        "estimated_input": 1604
+      },
+      "evidence": "document-timeout-prompt-fix/case-09.json"
+    },
+    {
+      "case": 10,
+      "title": "Invalid model citation",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": true,
+      "elapsed_ms": 6609,
+      "usage": {
+        "requests": 2,
+        "actual_input": 1996,
+        "actual_output": 731,
+        "estimated_input": 2304
+      },
+      "evidence": "starter-artifacts/case-10.json"
+    }
+  ]
+}

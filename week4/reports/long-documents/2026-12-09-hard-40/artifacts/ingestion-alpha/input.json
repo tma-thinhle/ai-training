@@ -1,0 +1,31 @@
+{
+  "source": "data/week4/long/documents.json",
+  "source_sha256": "4414b479bad0ba928a0ccf3f606f750bd20aa5645a5d38742d92e9cd344d9400",
+  "documents": [
+    {
+      "doc_id": "LONG-A01",
+      "content_hash": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+    },
+    {
+      "doc_id": "LONG-A02",
+      "content_hash": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+    },
+    {
+      "doc_id": "LONG-A03",
+      "content_hash": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+    },
+    {
+      "doc_id": "LONG-A04",
+      "content_hash": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+    }
+  ],
+  "project_id": "W4-LONG-ALPHA",
+  "model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+  "allow_provider": true,
+  "max_new_texts": 11,
+  "max_input_tokens": 5000,
+  "saved_cache_vectors": 9,
+  "cache_source_project": "ALPHA"
+}

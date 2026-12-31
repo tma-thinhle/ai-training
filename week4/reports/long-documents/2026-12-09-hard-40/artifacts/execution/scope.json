@@ -1,0 +1,39 @@
+{
+  "user_authorization": "Run it: scoped live long-document test approved in chat.",
+  "projects": [
+    "W4-LONG-ALPHA",
+    "W4-LONG-BETA",
+    "W4-LONG-GAMMA"
+  ],
+  "actors": [
+    "w4-long-alpha",
+    "w4-long-beta",
+    "w4-long-gamma"
+  ],
+  "maximum_new_chunk_vectors": 29,
+  "maximum_embedding_requests": 10,
+  "maximum_answer_requests": 40,
+  "maximum_new_query_embeddings": 0,
+  "maximum_input_tokens": 193000,
+  "maximum_output_tokens": 40960,
+  "embedding_input_allocations": {
+    "W4-LONG-ALPHA": 5000,
+    "W4-LONG-BETA": 4000,
+    "W4-LONG-GAMMA": 4000
+  },
+  "evaluation_input_limit": 180000,
+  "query_cache": "week4/runs/long-preparation-1f3785489455/query_embeddings.json",
+  "retries": 0,
+  "further_scopes_authorized": false,
+  "status": "execution_complete",
+  "embedding_requests_used": 10,
+  "short_data_preserved": true,
+  "embedding_input_tokens_used": 11798,
+  "evaluation_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\evaluation-20261209T120156Z-ac6187d7e248",
+  "approved_scope_consumed": true,
+  "requests_used": 50,
+  "input_tokens_used": 136002,
+  "output_tokens_used": 10621,
+  "estimated_cost_usd": "0.021068960",
+  "report_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\reports\\long-documents\\2026-12-09-hard-40"
+}

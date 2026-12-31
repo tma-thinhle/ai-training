@@ -1,0 +1,95 @@
+{
+  "ingestion-alpha": {
+    "original_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\20261209T115929Z-584b6ee5d6c5",
+    "files": {
+      "documents.jsonl": "edbb8b99d9d96058f2a9aff5d167ff5c0e03603df32eff556756c2b27eb35d72",
+      "input.json": "57a6bc40ecd47459a8c4b1eff3ba2cdb684bcc2cb5cb7e0454d49fedb9374305",
+      "requests.jsonl": "02d45b8ce53c07506e135bddb53a3dcf777185b387156b23ec49583b6729be03",
+      "summary.json": "30231cd5584891652e9826aa3fee5383dd428d4a470c066a897a1315e20c5748"
+    }
+  },
+  "ingestion-beta": {
+    "original_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\20261209T115959Z-8aa7ab4774a7",
+    "files": {
+      "documents.jsonl": "30c4bce0ce96535eee3e45900a720b92c5c51e9ffcd70679228e0149c23c359b",
+      "input.json": "2e71400cf8a6b7ba20d809196a8a8630d1637ff376b619e5a60767e9473a8b4a",
+      "requests.jsonl": "421fe53a2a73fb718ecd8e548444174960562192fcc4c55c3d32396704380030",
+      "summary.json": "5d1b3363c43ae875045c56cf382e51925142124a330aacac1ea5743ba212756d"
+    }
+  },
+  "ingestion-gamma": {
+    "original_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\20261209T120019Z-b25fc19de7ed",
+    "files": {
+      "documents.jsonl": "85d9321fb6108600af46a2669c90c183e8c8b82b4019fe717eedef8cf4517f38",
+      "input.json": "d9c2b1fd5d6fc8dd67a687bacf6091d44490dff73d2e4a84578edc1c26052c8a",
+      "requests.jsonl": "8686be6c9b51d682d01054d9657dd8ccba8951597cefeac438718ddb8a6b535c",
+      "summary.json": "9b4692399a7d51bf6b980831e99622226e08f4a325765b19a27b9c0c8db4ff7b"
+    }
+  },
+  "evaluation": {
+    "original_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\evaluation-20261209T120156Z-ac6187d7e248",
+    "files": {
+      "manifest.json": "b321451df2b3ca19a5c2929bed3e709b8e8314c2d3a012d691c3af341eca4a74",
+      "preflight.json": "92592cc92efb4e77537f39e8c597287349ace2606a7a75d675a7d42aa595814b",
+      "query_embeddings.json": "75f8b39d989b729560f5834ad16676c69e774f4fe2166dc1a423987eb9236d52",
+      "report.md": "e31225e2ddae439fa15008d5024c5a2e7acebfc03955382a98c201a740ae007b",
+      "requests.jsonl": "d6ddddb9fd7682afebadb924f86804a6fc8515b621708a2f29bafd8c3943ddfa",
+      "run.json": "e84de4ce49002ead0e95021a822a8a6d4dd0162460054c144652885f7f460b39",
+      "summary.json": "bd6b09fc8928e29a6972cb96ad96dd9609367d750843cfd813b2224f1c8193f0",
+      "cases/LONG-HARD-01.json": "63370f5363af64cc52b82a3a73f5a0bc9f1d7d04df7bc361c8e1f73d2c0f623c",
+      "cases/LONG-HARD-02.json": "c02772421134d257de58e45e9ff37e157d8fd7f65b27d64f0a39cacd78481d86",
+      "cases/LONG-HARD-03.json": "717cc2141fc744372622583488830b37ff552d428e15c528c01748d0c0adb9ea",
+      "cases/LONG-HARD-04.json": "3803c838ce8a294f84a8cd16eb222f3708faf6e1d1907730d7072f55a84f5236",
+      "cases/LONG-HARD-05.json": "cf64cb97d98a7d0e8f0b43eb0e1c28c34ad0d84421e860e3a3a701e769955cd8",
+      "cases/LONG-HARD-06.json": "076a72257c2e3efab9eb92ee93dfb307ba76191b051d58648596ba74b7b6ca29",
+      "cases/LONG-HARD-07.json": "7b803c8d14b023e231000740b8dc19dab62860ee736c25b3cd8f8c0f2ec654f6",
+      "cases/LONG-HARD-08.json": "8849eb8941e476b937d870ed2430c09dbfbee721019fcdc83be227fa10fd42e3",
+      "cases/LONG-HARD-09.json": "f3f5399d1bb273a43ad556b0ccfa168b4ab3cf4a56847ca535d4a2fc0b7c6475",
+      "cases/LONG-HARD-10.json": "152b3bf540aebd038adeff82181e0dcca3ea461c07656ed162d9d77837b966c9",
+      "cases/LONG-HARD-11.json": "31059f21b5eb43a1df27b455b1f20fab78692a4bff944b9fe4b3177835e4d7fd",
+      "cases/LONG-HARD-12.json": "3e90efcca53ba9cd4aa12565d538286ff940516a153f41ca4e3fbc6d0bd519a2",
+      "cases/LONG-HARD-13.json": "76ad5e3142598ee6395cff4c7b8319f362bc675d2da7efce895fe2c0d3459eda",
+      "cases/LONG-HARD-14.json": "47ab28aa8c65be9411803fd42cbd97d662f834601e2c3c08791a46173661d662",
+      "cases/LONG-HARD-15.json": "76f2ba667f47907bf3f085c6c588b53106289c974ac2a07fe6b2b4b001badfd4",
+      "cases/LONG-HARD-16.json": "b9fd3297df9e6a96085b12ff0a269500baf34300e2fb9e94b2659e4549ef3172",
+      "cases/LONG-HARD-17.json": "a5ad4c230321684df8d1dc9357c31cdb16891e7452c49b53e3077f3a77bf4a3e",
+      "cases/LONG-HARD-18.json": "0dc5a1bd7ec03f937de32dc082f61fb2f364f53f230151d178221b9753c31350",
+      "cases/LONG-HARD-19.json": "a4aa9636dedfd185a80919c09f93020df2b1e95e8ff9a37d40db689fca18277b",
+      "cases/LONG-HARD-20.json": "edc2a9e2610f8665d93a538f1d6f0ae9f2a0d795373d25adcaeef8a1700629e4",
+      "cases/LONG-HARD-21.json": "b61e3e5d47885d639560ec20b30b706b13eded04e59a078295c3a043dbcec8d8",
+      "cases/LONG-HARD-22.json": "2f790746f8155819f572b6d31798ad7c2f3abd99204bd422eaf92e633d6cc81a",
+      "cases/LONG-HARD-23.json": "9862bfd786b2169990ef82680b4be83b6b1c10c946650a5b9d64ca6fa1b3374a",
+      "cases/LONG-HARD-24.json": "6f86cdb80b92cb488a394441a2815913703930881041a0eb814b708f334ed180",
+      "cases/LONG-HARD-25.json": "329ee61cf81fd4024358c38cf3f347434218270f1bc22ab0cbaa1136de434660",
+      "cases/LONG-HARD-26.json": "8cc7a63a1875594172468641c3950849f056775eb8e23b2f96e40ce5ddd206dd",
+      "cases/LONG-HARD-27.json": "faa176842bdfd2b53a270e8fc6ec26f143d9c5e6f32432019f5dd47027e56192",
+      "cases/LONG-HARD-28.json": "cc1038753b9cbe2af184766833742ea5400cf75ab74851d480e62a9b345c7d38",
+      "cases/LONG-HARD-29.json": "a077354288fb29bf44ca68b9b97d083a9bd45c85ca192e8e46f5ce2a9d947a87",
+      "cases/LONG-HARD-30.json": "eed68fdd63b075e8cc1f6bba63ef3dfc1e2543d704bde1a83f5576907ca1c8ad",
+      "cases/LONG-HARD-31.json": "a068515887680db36baddf1a62149c15c08652c4fa63ebb811911e0a35f47bb8",
+      "cases/LONG-HARD-32.json": "f91614c36cbb9988e080fae961a9b2dd79d8c532abe9f5e526e65444ecd3d93d",
+      "cases/LONG-HARD-33.json": "dc645f484613cf79070d7a1a3e74b9b9d03b9c233cf49f3b4501f8957f54b339",
+      "cases/LONG-HARD-34.json": "bde56e5e6317642410b69f727552b7ee61f8e9b3b6fd6c6b18e146a6ab01e075",
+      "cases/LONG-HARD-35.json": "55ac3f086f6d95f8bdbca3a8edf6b5ad773f55f18685490aaa71c160417ebb34",
+      "cases/LONG-HARD-36.json": "6c3959e3edabe33ed136d417c81a436bc9ea32ccf67d81c87581d12d7325bee0",
+      "cases/LONG-HARD-37.json": "42531c8de9d12bf0578585d3bd5cf67a54e509d88e8b25127750fd8eab563541",
+      "cases/LONG-HARD-38.json": "ee95bdc6028284b74a2db946d8b7bb56be2d658d5061b2505788fa9ebd765cdc",
+      "cases/LONG-HARD-39.json": "5cfa7f9670ef1823b1823682382a67a7372d3a144f9d478161f6ef890b0ea099",
+      "cases/LONG-HARD-40.json": "39b5447f75187f5aee535523360567fbbb34d109964ef3e18091ffccde3281a8"
+    }
+  },
+  "execution": {
+    "original_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\long-live-20261209T115849Z-0bc5b2a8",
+    "files": {
+      "evaluation_result.json": "19e5f4e0d85ed1f28f9cc89554790c73bb2a654db0ab0790ef8ddebb757e472f",
+      "ingestion_runs.json": "af44c70c193996148bebf9e780754b79fdd6bc0c2fd9f60a99c6866970678c7f",
+      "input_hashes.json": "72c72289c831ebadc1a84d00dace6f5a76fc390da47ee16bf92913268c6acbdc",
+      "long_preflight.json": "92592cc92efb4e77537f39e8c597287349ace2606a7a75d675a7d42aa595814b",
+      "scope.json": "1136f936bae5b84d3ee6fa0f44bd118a9a87388e8ae3d416ebd2d44e8bf8dfea",
+      "scope_checks.json": "b63a824e72e5278e9bed4f5c0e979fda49651cda210bfcdbc7255d42a4c75b1d",
+      "short_data_after_ingestion.json": "53179d790145967450f3cef41fcc2e0ff6418f22c2822cacc709930169929731",
+      "short_data_after_test.json": "53179d790145967450f3cef41fcc2e0ff6418f22c2822cacc709930169929731",
+      "short_data_before.json": "53179d790145967450f3cef41fcc2e0ff6418f22c2822cacc709930169929731"
+    }
+  }
+}

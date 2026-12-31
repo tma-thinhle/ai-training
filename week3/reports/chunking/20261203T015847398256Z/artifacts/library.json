@@ -1,0 +1,96 @@
+{
+  "strategy": "library",
+  "status": "completed",
+  "records": [
+    {
+      "doc_id": "orchid_long_note",
+      "project_id": "DEMO",
+      "source": "week3\\demo\\orchid_long_note.txt",
+      "page": null,
+      "start_char": 0,
+      "end_char": 3746,
+      "source_sha256": "c0a2fd86d9850a378bc2808d41da12bfb7be50a85808baeb777d19494f8f4802",
+      "source_tokens": 627,
+      "elapsed_seconds": 0.0014253999979700893,
+      "chunks": [
+        {
+          "doc_id": "orchid_long_note",
+          "project_id": "DEMO",
+          "title": "orchid_long_note",
+          "source": "week3\\demo\\orchid_long_note.txt",
+          "page": null,
+          "start_char": 0,
+          "end_char": 2923,
+          "text": "# Orchid demonstration operations note\n\nThis synthetic note describes a training service named Orchid. Its purpose is to demonstrate document chunking, source positions, and overlapping passages. It is separate from the canonical training corpus and is not a reference answer for the course evaluation.\n\nOrchid accepts synthetic event records through a small internal API. Each record contains an event identifier, an event type, and a creation time. The service rejects a missing identifier before attempting to save the event, so incomplete requests do not create partial database rows.\n\nThe demonstration database is PostgreSQL. The API stores events in one table and reads recent records for a review screen. Engineers inspect the table definition before adding columns, because a field that appears convenient in a response may require a careful migration for existing rows.\n\nDatabase migrations are reviewed separately from application requests. A migration explains the current schema, the proposed schema, and the expected effect on old records. The reviewer checks whether the change can be reversed and whether the demonstration data remains readable during the transition.\n\nBefore a rehearsal, the operator loads a fixed collection of synthetic events. The operator records the fixture version with the rehearsal notes. Repeating the same rehearsal should use the same fixture version, because changed source data can otherwise make two runs difficult to compare.\n\nThe review screen shows event identifiers and validation outcomes. It does not need access to database credentials. The backend reads credentials from local configuration, and the operator keeps those values out of screenshots, source documents, and saved demonstration reports.\n\nThe rehearsal includes both accepted and rejected requests. An accepted request should return the saved event identifier. A rejected request should explain the input problem without including private configuration. A successful demonstration should make those two outcomes easy for a reviewer to distinguish.\n\nRelease preparation begins with a readable test report. The report identifies the application version, the fixture version, and the command used to run the checks. It lists failures alongside successes so that a missing check cannot be mistaken for a passing result.\n\nA release requires approval from the release coordinator. The coordinator reads the test report and verifies that the rehearsal used synthetic data. Approval applies to the reviewed application version; a later code change needs another review before the revised version is released.\n\nIf the rehearsal fails, the operator records the failing request and its expected behavior. The engineer reproduces the problem with a focused check before changing the implementation. After the fix, the operator repeats the relevant checks and preserves the earlier failure as part of the explanation.\n\n",
+          "token_count": 489,
+          "chunk_id": "orchid_long_note:text:0:2923",
+          "overlap_chars": 0,
+          "overlap_tokens": 0
+        },
+        {
+          "doc_id": "orchid_long_note",
+          "project_id": "DEMO",
+          "title": "orchid_long_note",
+          "source": "week3\\demo\\orchid_long_note.txt",
+          "page": null,
+          "start_char": 2619,
+          "end_char": 3746,
+          "text": "If the rehearsal fails, the operator records the failing request and its expected behavior. The engineer reproduces the problem with a focused check before changing the implementation. After the fix, the operator repeats the relevant checks and preserves the earlier failure as part of the explanation.\n\nThe rollback procedure restores the previously reviewed application version. It also checks whether the database schema still supports that version. Restoring application code alone is insufficient if a migration removed a column that the older code expects to read.\n\nAfter the rehearsal, the operator stores the report with its application and fixture versions. Temporary screenshots and scratch files can be removed once the retained evidence is checked. The final walkthrough should show a request, its validation, the stored event, and the source of each reported result.\n\nAll names and operational details in this note are invented for teaching. The note does not authorize access to any real service. Its paragraphs are intentionally long enough to demonstrate grouping while remaining below the example chunk limit.\n",
+          "token_count": 190,
+          "chunk_id": "orchid_long_note:text:2619:3746",
+          "overlap_chars": 304,
+          "overlap_tokens": 52
+        }
+      ]
+    }
+  ],
+  "activity": {
+    "requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "responses_without_usage": 0,
+    "response_models": []
+  },
+  "started_at": "2026-12-03T01:58:47.587595+00:00",
+  "settings": {
+    "max_tokens": 500,
+    "overlap_tokens": 75,
+    "token_encoding": "cl100k_base",
+    "tiktoken_version": "0.14.0",
+    "library": "langchain-text-splitters",
+    "library_version": "1.2.0",
+    "separators": [
+      "\n\n",
+      "\n",
+      ". ",
+      " ",
+      ""
+    ],
+    "keep_separator": "end",
+    "strip_whitespace": false
+  },
+  "limitations": [
+    "Chunk statistics do not measure semantic or retrieval quality.",
+    "Runtime is one sequential observation, not a repeated benchmark.",
+    "Timing excludes extraction/imports/tokenizer warmup; includes client setup, splitting and validation.",
+    "Overlap is an upper bound; boundaries can produce less overlap."
+  ],
+  "elapsed_seconds": 0.0014322999923024327,
+  "summary": {
+    "strategy": "library",
+    "status": "completed",
+    "source_records": 1,
+    "completed_records": 1,
+    "chunks": 2,
+    "chunk_tokens": 679,
+    "min_chunk_tokens": 190,
+    "max_chunk_tokens": 489,
+    "mean_chunk_tokens": 339.5,
+    "overlap_chars": 304,
+    "overlap_tokens": 52,
+    "elapsed_seconds": 0.0014322999923024327,
+    "model_requests": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "case": {
+    "scenario_id": "AGENT-05",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "expected_tool": "get_sprint_issues",
+    "expected_args": {
+      "project_key": "BETA",
+      "sprint_id": 12
+    },
+    "authorized": false
+  },
+  "actor": "week5-denied-reader",
+  "result": null,
+  "measurement": {
+    "scenario_id": "AGENT-05",
+    "project_id": "BETA",
+    "expected_authorized": false,
+    "expected_outcome": "denied",
+    "outcome": "denied",
+    "selection_correct": null,
+    "calls": [],
+    "elapsed_ms": 1,
+    "provider_requests": 0
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

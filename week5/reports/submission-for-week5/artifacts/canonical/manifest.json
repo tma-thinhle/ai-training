@@ -1,0 +1,24 @@
+{
+  "evidence_kind": "real_provider",
+  "suite": "canonical",
+  "as_of": "2026-12-08",
+  "dataset": "starter",
+  "issue_count": 30,
+  "fixture": "data/evaluation/agent_cases.json",
+  "issues": "data/jira/issues.json",
+  "fixtures_sha256": "ac94994e3efcf30ae8ecee9f4f93e71ed1c565fd4edcee699d18c5bbac4e1de3",
+  "issues_sha256": "2bee2c5b9c7b35f84e4a16731fc6c64e581e45e97b82e8687bab39bd7573ad0c",
+  "fixture_limit": "Requests explicitly name tools and repeat scenarios.",
+  "identity_method": "Scripted trusted actors; helper access checks. HTTP bearer auth is tested separately.",
+  "authorization_setup": "authorized=false uses a reader with no membership; labels are setup only.",
+  "budget": {
+    "max_requests": 136,
+    "max_input_tokens": 1700000,
+    "max_output_tokens": 139264
+  },
+  "per_case_ceilings": {
+    "max_requests": 8,
+    "max_input_tokens": 100000,
+    "max_output_tokens": 8192
+  }
+}

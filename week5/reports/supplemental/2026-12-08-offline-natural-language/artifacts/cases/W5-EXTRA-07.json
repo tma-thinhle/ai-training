@@ -1,0 +1,29 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-07",
+    "project_id": "ALPHA",
+    "request": "Find overdue work",
+    "expected_tool": null,
+    "expected_args": null,
+    "authorized": true,
+    "expected_outcome": "needs_input"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-08",
+    "status": "needs_input",
+    "evidence": []
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-07",
+    "expected_authorized": true,
+    "expected_outcome": "needs_input",
+    "outcome": "needs_input",
+    "selection_correct": true
+  },
+  "review": {
+    "grounded": null,
+    "notes": null
+  }
+}

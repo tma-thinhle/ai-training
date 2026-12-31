@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "requests": 43,
+  "evidence_kinds": [
+    "real_provider"
+  ],
+  "known_subtotal_usd": "0.007127000",
+  "estimated_total_usd": "0.007127000",
+  "unknown_cost_requests": 0,
+  "cache_assumption_requests": 43,
+  "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+}

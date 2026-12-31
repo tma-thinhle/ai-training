@@ -1,0 +1,2000 @@
+{
+  "natural": {
+    "total_cases": 40,
+    "total_spans": 103,
+    "primary_document_at_5": 40,
+    "at_5": {
+      "cases_with_all_spans": 32,
+      "covered_spans": 94
+    },
+    "at_20": {
+      "cases_with_all_spans": 40,
+      "covered_spans": 103
+    },
+    "cases": [
+      {
+        "case_id": "LONG-NAT-01",
+        "source_case_id": "LONG-HARD-01",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7148,
+            "end_char": 7257,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7258,
+            "end_char": 7352,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7465,
+            "end_char": 7557,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-02",
+        "source_case_id": "LONG-HARD-02",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2686,
+            "end_char": 2809,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2810,
+            "end_char": 2910,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2911,
+            "end_char": 3149,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-03",
+        "source_case_id": "LONG-HARD-03",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 4754,
+            "end_char": 4935,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 5394,
+            "end_char": 5502,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-04",
+        "source_case_id": "LONG-HARD-04",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 5643,
+            "end_char": 5773,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 6
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-05",
+        "source_case_id": "LONG-HARD-05",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 1504,
+            "end_char": 1703,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 1237,
+            "end_char": 1323,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 2257,
+            "end_char": 2536,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-06",
+        "source_case_id": "LONG-HARD-06",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6359,
+            "end_char": 6472,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6473,
+            "end_char": 6558,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 4825,
+            "end_char": 4890,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6134,
+            "end_char": 6202,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-07",
+        "source_case_id": "LONG-HARD-07",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 7881,
+            "end_char": 8247,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 8248,
+            "end_char": 8399,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-08",
+        "source_case_id": "LONG-HARD-08",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 5838,
+            "end_char": 6003,
+            "first_covered_at": 5
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-09",
+        "source_case_id": "LONG-HARD-09",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4643,
+            "end_char": 4717,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4909,
+            "end_char": 4996,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 7088,
+            "end_char": 7208,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 7483,
+            "end_char": 7681,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-10",
+        "source_case_id": "LONG-HARD-10",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 9436,
+            "end_char": 9673,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 9724,
+            "end_char": 9827,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-11",
+        "source_case_id": "LONG-HARD-11",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 3239,
+            "end_char": 3419,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 3420,
+            "end_char": 3494,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-12",
+        "source_case_id": "LONG-HARD-12",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2686,
+            "end_char": 2809,
+            "first_covered_at": 10
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4643,
+            "end_char": 4717,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 6565,
+            "end_char": 6645,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 6717,
+            "end_char": 6836,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-13",
+        "source_case_id": "LONG-HARD-13",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 6664,
+            "end_char": 6822,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 6823,
+            "end_char": 6959,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-14",
+        "source_case_id": "LONG-HARD-14",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 7875,
+            "end_char": 7938,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8225,
+            "end_char": 8453,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-15",
+        "source_case_id": "LONG-HARD-15",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 722,
+            "end_char": 911,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 3173,
+            "end_char": 3385,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-16",
+        "source_case_id": "LONG-HARD-16",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 2895,
+            "end_char": 3107,
+            "first_covered_at": 10
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 8459,
+            "end_char": 8650,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-17",
+        "source_case_id": "LONG-HARD-17",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6509,
+            "end_char": 6610,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6958,
+            "end_char": 7045,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 7414,
+            "end_char": 7500,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-18",
+        "source_case_id": "LONG-HARD-18",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 2635,
+            "end_char": 2841,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 4623,
+            "end_char": 4844,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 3376,
+            "end_char": 3446,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-19",
+        "source_case_id": "LONG-HARD-19",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 4177,
+            "end_char": 4357,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 5155,
+            "end_char": 5330,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-20",
+        "source_case_id": "LONG-HARD-20",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6509,
+            "end_char": 6610,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6958,
+            "end_char": 7045,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7976,
+            "end_char": 8148,
+            "first_covered_at": 6
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 9646,
+            "end_char": 9735,
+            "first_covered_at": 5
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-21",
+        "source_case_id": "LONG-HARD-21",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 3174,
+            "end_char": 3295,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 4640,
+            "end_char": 4747,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6528,
+            "end_char": 6769,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6770,
+            "end_char": 6885,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-22",
+        "source_case_id": "LONG-HARD-22",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6528,
+            "end_char": 6769,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 874,
+            "end_char": 951,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-23",
+        "source_case_id": "LONG-HARD-23",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 7188,
+            "end_char": 7525,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 8818,
+            "end_char": 9021,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-24",
+        "source_case_id": "LONG-HARD-24",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6653,
+            "end_char": 6769,
+            "first_covered_at": 8
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 3107,
+            "end_char": 3375,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-25",
+        "source_case_id": "LONG-HARD-25",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 4699,
+            "end_char": 4803,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 4926,
+            "end_char": 5037,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 5157,
+            "end_char": 5269,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-26",
+        "source_case_id": "LONG-HARD-26",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7040,
+            "end_char": 7129,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7335,
+            "end_char": 7417,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 8978,
+            "end_char": 9174,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-27",
+        "source_case_id": "LONG-HARD-27",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 8505,
+            "end_char": 8810,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-28",
+        "source_case_id": "LONG-HARD-28",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 1441,
+            "end_char": 1602,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 1207,
+            "end_char": 1441,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-29",
+        "source_case_id": "LONG-HARD-29",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 5024,
+            "end_char": 5180,
+            "first_covered_at": 5
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 6440,
+            "end_char": 6627,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7415,
+            "end_char": 7541,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-30",
+        "source_case_id": "LONG-HARD-30",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 3050,
+            "end_char": 3181,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 4143,
+            "end_char": 4241,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 2734,
+            "end_char": 2818,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-31",
+        "source_case_id": "LONG-HARD-31",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 5493,
+            "end_char": 5796,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7185,
+            "end_char": 7281,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-32",
+        "source_case_id": "LONG-HARD-32",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7415,
+            "end_char": 7541,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9263,
+            "end_char": 9388,
+            "first_covered_at": 8
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-33",
+        "source_case_id": "LONG-HARD-33",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9125,
+            "end_char": 9262,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 3193,
+            "end_char": 3291,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 3690,
+            "end_char": 3780,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9263,
+            "end_char": 9388,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-34",
+        "source_case_id": "LONG-HARD-34",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 7138,
+            "end_char": 7342,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 8088,
+            "end_char": 8302,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-35",
+        "source_case_id": "LONG-HARD-35",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 5225,
+            "end_char": 5470,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 5697,
+            "end_char": 5852,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-36",
+        "source_case_id": "LONG-HARD-36",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 6655,
+            "end_char": 6874,
+            "first_covered_at": 6
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 9106,
+            "end_char": 9348,
+            "first_covered_at": 11
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-37",
+        "source_case_id": "LONG-HARD-37",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 6655,
+            "end_char": 6779,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 7631,
+            "end_char": 7833,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8101,
+            "end_char": 8204,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-38",
+        "source_case_id": "LONG-HARD-38",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 3220,
+            "end_char": 3479,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 3719,
+            "end_char": 3851,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-39",
+        "source_case_id": "LONG-HARD-39",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 7330,
+            "end_char": 7470,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8409,
+            "end_char": 8567,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-NAT-40",
+        "source_case_id": "LONG-HARD-40",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 6974,
+            "end_char": 7134,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8409,
+            "end_char": 8567,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 3050,
+            "end_char": 3181,
+            "first_covered_at": 8
+          }
+        ]
+      }
+    ]
+  },
+  "costs": {
+    "currency": "USD",
+    "requests": 1,
+    "evidence_kinds": [
+      "real_provider"
+    ],
+    "known_subtotal_usd": "0.00003902",
+    "estimated_total_usd": "0.00003902",
+    "unknown_cost_requests": 0,
+    "cache_assumption_requests": 0,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  },
+  "control": {
+    "total_cases": 40,
+    "total_spans": 103,
+    "primary_document_at_5": 40,
+    "at_5": {
+      "cases_with_all_spans": 33,
+      "covered_spans": 95
+    },
+    "at_20": {
+      "cases_with_all_spans": 40,
+      "covered_spans": 103
+    },
+    "cases": [
+      {
+        "case_id": "LONG-HARD-01",
+        "source_case_id": "LONG-HARD-01",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7148,
+            "end_char": 7257,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7258,
+            "end_char": 7352,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 7465,
+            "end_char": 7557,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-02",
+        "source_case_id": "LONG-HARD-02",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2686,
+            "end_char": 2809,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2810,
+            "end_char": 2910,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2911,
+            "end_char": 3149,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-03",
+        "source_case_id": "LONG-HARD-03",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 4754,
+            "end_char": 4935,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 5394,
+            "end_char": 5502,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-04",
+        "source_case_id": "LONG-HARD-04",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 5643,
+            "end_char": 5773,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-05",
+        "source_case_id": "LONG-HARD-05",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 1504,
+            "end_char": 1703,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 1237,
+            "end_char": 1323,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 2257,
+            "end_char": 2536,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-06",
+        "source_case_id": "LONG-HARD-06",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6359,
+            "end_char": 6472,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6473,
+            "end_char": 6558,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 4825,
+            "end_char": 4890,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 6134,
+            "end_char": 6202,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-07",
+        "source_case_id": "LONG-HARD-07",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 7881,
+            "end_char": 8247,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 8248,
+            "end_char": 8399,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-08",
+        "source_case_id": "LONG-HARD-08",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A02",
+            "start_char": 5838,
+            "end_char": 6003,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-09",
+        "source_case_id": "LONG-HARD-09",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4643,
+            "end_char": 4717,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4909,
+            "end_char": 4996,
+            "first_covered_at": 3
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 7088,
+            "end_char": 7208,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 7483,
+            "end_char": 7681,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-10",
+        "source_case_id": "LONG-HARD-10",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 9436,
+            "end_char": 9673,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 9724,
+            "end_char": 9827,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-11",
+        "source_case_id": "LONG-HARD-11",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 3239,
+            "end_char": 3419,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 3420,
+            "end_char": 3494,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-12",
+        "source_case_id": "LONG-HARD-12",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 2686,
+            "end_char": 2809,
+            "first_covered_at": 8
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 4643,
+            "end_char": 4717,
+            "first_covered_at": 5
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 6565,
+            "end_char": 6645,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A03",
+            "start_char": 6717,
+            "end_char": 6836,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-13",
+        "source_case_id": "LONG-HARD-13",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 6664,
+            "end_char": 6822,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 6823,
+            "end_char": 6959,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-14",
+        "source_case_id": "LONG-HARD-14",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 7875,
+            "end_char": 7938,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8225,
+            "end_char": 8453,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 8639,
+            "end_char": 8779,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-15",
+        "source_case_id": "LONG-HARD-15",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 722,
+            "end_char": 911,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 3173,
+            "end_char": 3385,
+            "first_covered_at": 3
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-16",
+        "source_case_id": "LONG-HARD-16",
+        "project_id": "W4-LONG-ALPHA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-A04",
+            "start_char": 2895,
+            "end_char": 3107,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-A01",
+            "start_char": 8459,
+            "end_char": 8650,
+            "first_covered_at": 6
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-17",
+        "source_case_id": "LONG-HARD-17",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6509,
+            "end_char": 6610,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6958,
+            "end_char": 7045,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 7414,
+            "end_char": 7500,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-18",
+        "source_case_id": "LONG-HARD-18",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 2635,
+            "end_char": 2841,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 4623,
+            "end_char": 4844,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 3376,
+            "end_char": 3446,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-19",
+        "source_case_id": "LONG-HARD-19",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 4177,
+            "end_char": 4357,
+            "first_covered_at": 5
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 5155,
+            "end_char": 5330,
+            "first_covered_at": 5
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-20",
+        "source_case_id": "LONG-HARD-20",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6509,
+            "end_char": 6610,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 6958,
+            "end_char": 7045,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7976,
+            "end_char": 8148,
+            "first_covered_at": 5
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 9646,
+            "end_char": 9735,
+            "first_covered_at": 6
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-21",
+        "source_case_id": "LONG-HARD-21",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 3174,
+            "end_char": 3295,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 4640,
+            "end_char": 4747,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6528,
+            "end_char": 6769,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6770,
+            "end_char": 6885,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-22",
+        "source_case_id": "LONG-HARD-22",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6528,
+            "end_char": 6769,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 874,
+            "end_char": 951,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-23",
+        "source_case_id": "LONG-HARD-23",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 7188,
+            "end_char": 7525,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 8818,
+            "end_char": 9021,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-24",
+        "source_case_id": "LONG-HARD-24",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 6653,
+            "end_char": 6769,
+            "first_covered_at": 8
+          },
+          {
+            "doc_id": "LONG-B01",
+            "start_char": 3107,
+            "end_char": 3375,
+            "first_covered_at": 5
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-25",
+        "source_case_id": "LONG-HARD-25",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 4699,
+            "end_char": 4803,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 4926,
+            "end_char": 5037,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 5157,
+            "end_char": 5269,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-26",
+        "source_case_id": "LONG-HARD-26",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7040,
+            "end_char": 7129,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 7335,
+            "end_char": 7417,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 8978,
+            "end_char": 9174,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-27",
+        "source_case_id": "LONG-HARD-27",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 8505,
+            "end_char": 8810,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-28",
+        "source_case_id": "LONG-HARD-28",
+        "project_id": "W4-LONG-BETA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-B03",
+            "start_char": 1441,
+            "end_char": 1602,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-B02",
+            "start_char": 1207,
+            "end_char": 1441,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-29",
+        "source_case_id": "LONG-HARD-29",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 5024,
+            "end_char": 5180,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 6440,
+            "end_char": 6627,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7415,
+            "end_char": 7541,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-30",
+        "source_case_id": "LONG-HARD-30",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 3050,
+            "end_char": 3181,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 4143,
+            "end_char": 4241,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 2734,
+            "end_char": 2818,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-31",
+        "source_case_id": "LONG-HARD-31",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 5493,
+            "end_char": 5796,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7185,
+            "end_char": 7281,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-32",
+        "source_case_id": "LONG-HARD-32",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 7415,
+            "end_char": 7541,
+            "first_covered_at": 2
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9263,
+            "end_char": 9388,
+            "first_covered_at": 7
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-33",
+        "source_case_id": "LONG-HARD-33",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9125,
+            "end_char": 9262,
+            "first_covered_at": 4
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 3193,
+            "end_char": 3291,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 3690,
+            "end_char": 3780,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 9263,
+            "end_char": 9388,
+            "first_covered_at": 4
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-34",
+        "source_case_id": "LONG-HARD-34",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 7138,
+            "end_char": 7342,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 8088,
+            "end_char": 8302,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-35",
+        "source_case_id": "LONG-HARD-35",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 5225,
+            "end_char": 5470,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 5697,
+            "end_char": 5852,
+            "first_covered_at": 2
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-36",
+        "source_case_id": "LONG-HARD-36",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G02",
+            "start_char": 6655,
+            "end_char": 6874,
+            "first_covered_at": 6
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 9106,
+            "end_char": 9348,
+            "first_covered_at": 10
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-37",
+        "source_case_id": "LONG-HARD-37",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 6655,
+            "end_char": 6779,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 7631,
+            "end_char": 7833,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8101,
+            "end_char": 8204,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-38",
+        "source_case_id": "LONG-HARD-38",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 3220,
+            "end_char": 3479,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 3719,
+            "end_char": 3851,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-39",
+        "source_case_id": "LONG-HARD-39",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 1,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 7330,
+            "end_char": 7470,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8409,
+            "end_char": 8567,
+            "first_covered_at": 1
+          }
+        ]
+      },
+      {
+        "case_id": "LONG-HARD-40",
+        "source_case_id": "LONG-HARD-40",
+        "project_id": "W4-LONG-GAMMA",
+        "evidence_document_count": 2,
+        "primary_document_at_5": true,
+        "spans": [
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 6974,
+            "end_char": 7134,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G03",
+            "start_char": 8409,
+            "end_char": 8567,
+            "first_covered_at": 1
+          },
+          {
+            "doc_id": "LONG-G01",
+            "start_char": 3050,
+            "end_char": 3181,
+            "first_covered_at": 6
+          }
+        ]
+      }
+    ]
+  }
+}

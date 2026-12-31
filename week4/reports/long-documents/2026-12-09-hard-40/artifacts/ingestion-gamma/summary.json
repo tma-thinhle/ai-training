@@ -1,0 +1,23 @@
+{
+  "run_directory": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week4\\runs\\20261209T120019Z-b25fc19de7ed",
+  "project_id": "W4-LONG-GAMMA",
+  "outcomes": {
+    "created": 3
+  },
+  "stopped": null,
+  "remaining_new_texts": 0,
+  "remaining_input_tokens": 381,
+  "cleanup_error": null,
+  "costs": {
+    "currency": "USD",
+    "requests": 3,
+    "evidence_kinds": [
+      "real_provider"
+    ],
+    "known_subtotal_usd": "0.00007238",
+    "estimated_total_usd": "0.00007238",
+    "unknown_cost_requests": 0,
+    "cache_assumption_requests": 0,
+    "note": "List-rate estimate; missing cache details assume zero cache reads/writes. Confirm with provider billing."
+  }
+}

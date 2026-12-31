@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo CloudWatch → SNS</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eaf0ff;background:#101827;color-scheme:dark}
+body{max-width:1000px;margin:40px auto;padding:0 24px}h1{font-size:32px;margin-bottom:8px}
+.muted{color:#b6c4da}section{background:#19253a;border:1px solid #33445f;border-radius:16px;padding:24px;margin:20px 0}
+.flow{font-size:22px;color:#b7d4ff}.actions{display:flex;gap:12px;flex-wrap:wrap}button,a{font:inherit}
+button{border:1px solid #6884ad;border-radius:9px;padding:12px 18px;background:#263955;color:inherit;cursor:pointer}
+button.primary{background:#bf3e32;border-color:#e26f61}button:disabled{opacity:.45;cursor:wait}
+#state{font-size:28px;font-weight:700}#state[data-state="ALARM"]{color:#ff9b89}#state[data-state="OK"]{color:#83e3b5}
+dl{display:grid;grid-template-columns:150px 1fr;gap:10px}dd{margin:0;overflow-wrap:anywhere}a{color:#a4ccff}
+#message{white-space:pre-wrap;min-height:28px;color:#ffe0a0}li{margin:12px 0;overflow-wrap:anywhere}
+@media(max-width:600px){dl{grid-template-columns:1fr}body{padding:0 12px}}
+</style>
+</head>
+<body>
+<p class="muted">WEEK 7 · KIỂM TRA CẢNH BÁO THỦ CÔNG</p>
+<h1>CloudWatch Alarm → SNS</h1>
+<p class="muted">Bấm nút để kiểm tra đường cảnh báo thật trên AWS. Không cần tạo job hoặc chờ SQS.</p>
+<section>
+<p class="flow">Nút demo → CloudWatch chuyển trạng thái → SNS → Hộp thư</p>
+<p>Đây là <strong>test trạng thái alarm thủ công</strong>, không chứng minh hàng đợi bị kẹt hay worker phục hồi. CloudWatch có thể tự đánh giá lại trong vài giây; đối chiếu lịch sử bên dưới.</p>
+<div class="actions">
+<button id="alarm" class="primary" disabled>Kích hoạt ALARM → SNS</button>
+<button id="ok" disabled>Đặt OK → SNS</button>
+<button id="refresh">Làm mới trạng thái</button>
+</div>
+<p id="message" role="status" aria-live="polite">Đang đọc cấu hình AWS…</p>
+</section>
+<section>
+<h2>Trạng thái AWS hiện tại</h2><p id="state">Đang tải…</p>
+<dl id="details"></dl>
+<p id="subscription-note"></p>
+<div class="actions"><a id="console" target="_blank" rel="noopener" hidden>Mở alarm trong CloudWatch</a><a id="sns-console" target="_blank" rel="noopener" hidden>Mở topic SNS</a></div>
+</section>
+<section><h2>Lịch sử CloudWatch</h2><p class="muted">Tự làm mới mỗi 5 giây. Tìm StateUpdate và Action. API chấp nhận lệnh chưa xác nhận email đã đến; mở hộp thư đã subscribe để xác nhận.</p><ol id="history"></ol></section>
+<p class="muted">Demo 1 phút: đặt OK nếu cần → kích hoạt ALARM → xem lịch sử Action → mở email SNS → đặt OK. Nếu đang ALARM, đặt OK trước để tạo lần chuyển trạng thái mới.</p>
+<script>
+const token = __DEMO_TOKEN__;
+const el = id => document.getElementById(id);
+let busy = false, latest = null;
+function buttons() {
+    el('refresh').disabled = busy;
+    el('alarm').disabled = busy || !latest?.actions_enabled || !latest?.alarm_routes_to_sns;
+    el('ok').disabled = busy || !latest?.actions_enabled || !latest?.ok_routes_to_sns;
+}
+async function request(path, method='GET') {
+    const response = await fetch(path, {method, cache:'no-store', headers: method === 'POST' ? {'X-Demo-Token':token} : {}});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+    return data;
+}
+function render(data) {
+    latest = data;
+    el('state').textContent = data.state; el('state').dataset.state = data.state;
+    el('details').replaceChildren();
+    for (const [name, value] of [['Stack',data.stage],['Region',data.region],['Alarm',data.alarm_name],['SNS topic',data.topic],['Actions',data.actions_enabled?'Bật':'Tắt'],['Lý do',data.reason]]) {
+        const dt=document.createElement('dt'),dd=document.createElement('dd');
+        dt.textContent=name;dd.textContent=value;el('details').append(dt,dd);
+    }
+    el('subscription-note').textContent = `Subscription đã xác nhận: ${data.confirmed_subscriptions} · Đang chờ: ${data.pending_subscriptions}. ` +
+        (!data.confirmed_subscriptions ? 'Chưa có người nhận xác nhận. Mở email AWS và bấm Confirm subscription trước khi demo.' : 'Mở hộp thư đã subscribe để xác nhận nhận thông báo.');
+    el('history').replaceChildren(...data.history.map(row=>{
+        const li=document.createElement('li');
+        li.textContent=`${new Date(row.time).toLocaleString('vi-VN')} · ${row.type} · ${row.summary}`;return li;
+    }));
+    el('console').href=`https://${data.region}.console.aws.amazon.com/cloudwatch/home?region=${data.region}#alarmsV2:alarm/${encodeURIComponent(data.alarm_name)}`;
+    el('console').hidden=false;
+    el('sns-console').href=`https://${data.region}.console.aws.amazon.com/sns/v3/home?region=${data.region}#/topic/${encodeURIComponent(data.topic)}`;
+    el('sns-console').hidden=false;
+}
+async function refresh(manual=false) {
+    if(busy)return;busy=true;buttons();
+    try{render(await request('/api/status'));if(manual)el('message').textContent='Đã đọc trạng thái và lịch sử từ AWS.';}
+    catch(error){latest=null;el('state').textContent='Chưa đọc được AWS';el('state').dataset.state='';el('message').textContent=error.message;}
+    finally{busy=false;buttons();}
+}
+async function change(state) {
+    if(busy)return;busy=true;buttons();el('message').textContent=`Đang yêu cầu AWS chuyển ${state}…`;
+    try{
+        const result=await request('/api/state/'+state,'POST');
+        el('message').textContent=result.changed ? `AWS đã chấp nhận lệnh ${state} thủ công. Xem lịch sử Action và kiểm tra email SNS. Email chưa được xác nhận bởi panel.` : `Alarm đã ở ${state}; hãy chuyển trạng thái kia trước để kích hoạt thông báo mới.`;
+    }catch(error){el('message').textContent=error.message;}
+    finally{busy=false;buttons();await refresh();}
+}
+el('alarm').onclick=()=>change('ALARM');el('ok').onclick=()=>change('OK');el('refresh').onclick=()=>refresh(true);
+refresh(true);setInterval(()=>refresh(),5000);
+</script>
+</body></html>

@@ -1,0 +1,137 @@
+{
+  "slices": {
+    "paragraph": {
+      "all": {
+        "cases": 40,
+        "complete_evidence_at_1": 11,
+        "complete_evidence_at_3": 25,
+        "complete_evidence_at_5": 33,
+        "mean_evidence_recall_at_5": 0.9041666666666666,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2225.05,
+        "answer_decisions": 38,
+        "response_errors": 1,
+        "raw_complete_evidence_at_5": 33,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      },
+      "single_document": {
+        "cases": 30,
+        "complete_evidence_at_1": 11,
+        "complete_evidence_at_3": 23,
+        "complete_evidence_at_5": 30,
+        "mean_evidence_recall_at_5": 1.0,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2218.9,
+        "answer_decisions": 30,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 30,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 2
+      },
+      "cross_document": {
+        "cases": 10,
+        "complete_evidence_at_1": 0,
+        "complete_evidence_at_3": 2,
+        "complete_evidence_at_5": 3,
+        "mean_evidence_recall_at_5": 0.6166666666666667,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2243.5,
+        "answer_decisions": 8,
+        "response_errors": 1,
+        "raw_complete_evidence_at_5": 3,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      }
+    },
+    "library": {
+      "all": {
+        "cases": 40,
+        "complete_evidence_at_1": 10,
+        "complete_evidence_at_3": 29,
+        "complete_evidence_at_5": 35,
+        "mean_evidence_recall_at_5": 0.9479166666666666,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2444.35,
+        "answer_decisions": 40,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 35,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      },
+      "single_document": {
+        "cases": 30,
+        "complete_evidence_at_1": 10,
+        "complete_evidence_at_3": 27,
+        "complete_evidence_at_5": 30,
+        "mean_evidence_recall_at_5": 1.0,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2437.1,
+        "answer_decisions": 30,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 30,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 2
+      },
+      "cross_document": {
+        "cases": 10,
+        "complete_evidence_at_1": 0,
+        "complete_evidence_at_3": 2,
+        "complete_evidence_at_5": 5,
+        "mean_evidence_recall_at_5": 0.7916666666666667,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 2466.1,
+        "answer_decisions": 10,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 5,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      }
+    },
+    "llm": {
+      "all": {
+        "cases": 40,
+        "complete_evidence_at_1": 12,
+        "complete_evidence_at_3": 27,
+        "complete_evidence_at_5": 31,
+        "mean_evidence_recall_at_5": 0.875,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 1593.275,
+        "answer_decisions": 37,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 31,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      },
+      "single_document": {
+        "cases": 30,
+        "complete_evidence_at_1": 12,
+        "complete_evidence_at_3": 23,
+        "complete_evidence_at_5": 27,
+        "mean_evidence_recall_at_5": 0.9416666666666667,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 1589.1666666666667,
+        "answer_decisions": 29,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 27,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      },
+      "cross_document": {
+        "cases": 10,
+        "complete_evidence_at_1": 0,
+        "complete_evidence_at_3": 4,
+        "complete_evidence_at_5": 4,
+        "mean_evidence_recall_at_5": 0.675,
+        "mean_document_recall_at_5": 1.0,
+        "mean_context_tokens": 1605.6,
+        "answer_decisions": 8,
+        "response_errors": 0,
+        "raw_complete_evidence_at_5": 4,
+        "all_cases_feasible_with_five_chunks": true,
+        "maximum_minimum_chunks": 3
+      }
+    }
+  },
+  "note": "Post-run descriptive analysis only; fixture, cutoff, chunk settings and retrieval flow were not tuned. Retrieval is independently rescored from saved retained chunks, including rows with response errors; original reports are preserved. Minimum chunks is an exhaustive source-coverage set-cover calculation, not a retrieval score. Reference-quote coverage can miss alternate equivalent evidence; generated answers are not automatically graded."
+}

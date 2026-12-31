@@ -1,0 +1,48 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-16",
+    "category": "clarification",
+    "project_id": "ALPHA",
+    "request": "can you check who owns that ticket again",
+    "authorized": true,
+    "expected_outcome": "needs_input",
+    "expected_calls": [],
+    "expected_evidence_refs": [],
+    "answer_check": "Ask for the issue key. The request has no previous conversational turn.",
+    "expected_reason": "missing_issue_key"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "needs_input",
+    "answer": "Which Jira issue should I check? Include its issue key.",
+    "decision": {
+      "status": "needs_input",
+      "evidence_refs": [],
+      "answer": null,
+      "reason": "missing_issue_key"
+    },
+    "evidence": []
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-16",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "needs_input",
+    "outcome": "needs_input",
+    "selection_correct": true,
+    "calls": [],
+    "elapsed_ms": 1386,
+    "provider_requests": 1,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

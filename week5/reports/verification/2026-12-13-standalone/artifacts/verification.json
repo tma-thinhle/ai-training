@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "architecture": "standalone-week5",
+  "app": "week5.api:app",
+  "command": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --tb=short -rs",
+  "pytest": {"passed": 995, "skipped": 16, "failed": 0, "skip_reason": "opt-in live PostgreSQL checks"},
+  "sdk": {"version": "0.18.3", "fake_model_checks_executed": true},
+  "fixture_smoke": "PASS",
+  "diff_whitespace_check": "PASS",
+  "model_calls": 0,
+  "live_database_calls": 0,
+  "model_quality_measured": false,
+  "network_setup": "Installed declared SDK dependencies and downloaded tokenizer data; no model requests."
+}

@@ -1,0 +1,51 @@
+{
+  "case": {
+    "scenario_id": "W5-EXTRA-07",
+    "project_id": "ALPHA",
+    "request": "Find overdue work",
+    "expected_tool": null,
+    "expected_args": null,
+    "authorized": true,
+    "expected_outcome": "needs_input"
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-08",
+    "status": "needs_input",
+    "answer": "Which sprint should I check? Include its sprint number.",
+    "decision": {
+      "status": "needs_input",
+      "evidence_refs": [],
+      "answer": null,
+      "reason": "missing_sprint"
+    },
+    "evidence": []
+  },
+  "measurement": {
+    "scenario_id": "W5-EXTRA-07",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "needs_input",
+    "outcome": "needs_input",
+    "selection_correct": false,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:16:53.154724+00:00",
+        "tool": "get_project_info",
+        "status": "succeeded",
+        "issue_keys": [],
+        "arguments": {
+          "project_key": "ALPHA"
+        }
+      }
+    ],
+    "elapsed_ms": 2318,
+    "provider_requests": 2
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

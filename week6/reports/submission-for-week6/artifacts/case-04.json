@@ -1,0 +1,402 @@
+{
+  "case": 4,
+  "title": "Separate dashboard and export access blockers",
+  "project": "GAMMA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/822e2825-bfcd-47b0-9d45-1c6f42f1db54",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/ceca023f-da61-41a8-a8fe-0afeed6d4cd3",
+      "actor": "gamma-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 5344,
+  "trace": {
+    "run_id": "822e2825-bfcd-47b0-9d45-1c6f42f1db54",
+    "actor": "gamma-pm",
+    "project_id": "GAMMA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "ok",
+    "duration_ms": 5250,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 3,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "GAMMA-3201",
+          "GAMMA-3202",
+          "GAMMA-3203"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "GAMMA-3180"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "GAMMA-3181"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:TEC-01:v1:6",
+          "doc:PM-02:v1:6",
+          "doc:TEC-04:v1:6",
+          "doc:PM-05:v1:6",
+          "doc:REQ-03:v1:6"
+        ],
+        "duration_ms": 735
+      },
+      {
+        "name": "analysis",
+        "count": 12,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 1521,
+          "actual_output": 583,
+          "estimated_input": 1819
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 3703
+      }
+    ],
+    "warnings": [],
+    "created": "2026-12-20T01:59:19.067400+00:00"
+  },
+  "draft": {
+    "id": "ceca023f-da61-41a8-a8fe-0afeed6d4cd3",
+    "run_id": "822e2825-bfcd-47b0-9d45-1c6f42f1db54",
+    "project_id": "GAMMA",
+    "sprint_id": 12,
+    "creator": "gamma-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": true,
+    "created": "2026-12-20T01:59:19.067400Z",
+    "updated": "2026-12-20T01:59:19.067400Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "3 issues \u00b7 1 done \u00b7 2 blocked \u00b7 2 overdue",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3201",
+            "jira:GAMMA-3202",
+            "jira:GAMMA-3203"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 API design \u00b7 \u201cThe main delivery risk is staging access delays.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-01:v1:6"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Risk register \u00b7 \u201cThe main delivery risk is staging access delays.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-02:v1:6"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 CI and staging \u00b7 \u201cThe main delivery risk is staging access delays.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:TEC-04:v1:6"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Approval workflow \u00b7 \u201cThe main delivery risk is staging access delays.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:PM-05:v1:6"
+          ]
+        },
+        {
+          "text": "Gamma \u2013 Non-functional expectations \u00b7 \u201cThe main delivery risk is staging access delays.\u201d",
+          "kind": "fact",
+          "refs": [
+            "doc:REQ-03:v1:6"
+          ]
+        }
+      ],
+      "done": [
+        {
+          "text": "Done as of 2026-12-15 \u00b7 GAMMA-3203 \u00b7 Confirm tax display labels \u2014 Done \u00b7 Dee \u00b7 due 2026-12-11",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3203"
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "text": "GAMMA-3201 \u00b7 Open the staging billing dashboard \u2014 Blocked \u00b7 Rae \u00b7 due 2026-12-12 (overdue). Jira note: The staging page returns 403. See GAMMA-3180 for the dashboard access issue.",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3201",
+            "jira:GAMMA-3180"
+          ]
+        },
+        {
+          "text": "GAMMA-3202 \u00b7 Open the staging invoice export \u2014 Blocked \u00b7 Lee \u00b7 due 2026-12-13 (overdue). Jira note: The staging page returns 403. See GAMMA-3181 for the export access issue.",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3202",
+            "jira:GAMMA-3181"
+          ]
+        },
+        {
+          "text": "Dependency \u00b7 GAMMA-3180 \u00b7 Restore dashboard group mapping \u2014 In Progress \u00b7 Rae \u00b7 due 2026-12-16. Jira note: The deployment dropped the dashboard's viewer group mapping.",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3180"
+          ]
+        },
+        {
+          "text": "Dependency \u00b7 GAMMA-3181 \u00b7 Renew the invoice export service account \u2014 In Progress \u00b7 Lee \u00b7 due 2026-12-16. Jira note: The export service account credential expired.",
+          "kind": "fact",
+          "refs": [
+            "jira:GAMMA-3181"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "Staging validation may remain delayed, putting the dashboard and invoice export work at risk.",
+          "kind": "inference",
+          "refs": [
+            "jira:GAMMA-3201",
+            "jira:GAMMA-3202",
+            "jira:GAMMA-3180",
+            "jira:GAMMA-3181"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Consider prioritizing the access-path and credential dependencies, then rechecking both staging workflows.",
+          "kind": "proposal",
+          "refs": [
+            "jira:GAMMA-3180",
+            "jira:GAMMA-3181",
+            "jira:GAMMA-3201",
+            "jira:GAMMA-3202"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Completion timestamps are unavailable. Done reflects snapshot status only.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "snapshot",
+        "notes": [],
+        "count": null
+      },
+      "doc:PM-02:v1:6": {
+        "doc_id": "PM-02",
+        "version": 1,
+        "title": "Gamma \u2013 Risk register",
+        "source": "data/documents/PM-02_gamma_risk_register.txt",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-02:v1:6",
+        "start_char": 141,
+        "end_char": 189,
+        "excerpt": "The main delivery risk is staging access delays."
+      },
+      "doc:PM-05:v1:6": {
+        "doc_id": "PM-05",
+        "version": 1,
+        "title": "Gamma \u2013 Approval workflow",
+        "source": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "PM-05:v1:6",
+        "start_char": 145,
+        "end_char": 193,
+        "excerpt": "The main delivery risk is staging access delays."
+      },
+      "step:documents": {
+        "result": "retrieved",
+        "notes": null,
+        "count": 5
+      },
+      "doc:REQ-03:v1:6": {
+        "doc_id": "REQ-03",
+        "version": 1,
+        "title": "Gamma \u2013 Non-functional expectations",
+        "source": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "REQ-03:v1:6",
+        "start_char": 156,
+        "end_char": 204,
+        "excerpt": "The main delivery risk is staging access delays."
+      },
+      "doc:TEC-01:v1:6": {
+        "doc_id": "TEC-01",
+        "version": 1,
+        "title": "Gamma \u2013 API design",
+        "source": "data/documents/TEC-01_gamma_api_design.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-01:v1:6",
+        "start_char": 139,
+        "end_char": 187,
+        "excerpt": "The main delivery risk is staging access delays."
+      },
+      "doc:TEC-04:v1:6": {
+        "doc_id": "TEC-04",
+        "version": 1,
+        "title": "Gamma \u2013 CI and staging",
+        "source": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "project_id": "GAMMA",
+        "effective": "1970-01-01",
+        "chunk_id": "TEC-04:v1:6",
+        "start_char": 143,
+        "end_char": 191,
+        "excerpt": "The main delivery risk is staging access delays."
+      },
+      "jira:GAMMA-3180": {
+        "issue_key": "GAMMA-3180",
+        "project_id": "GAMMA",
+        "sprint_id": 11,
+        "status": "In Progress",
+        "summary": "Restore dashboard group mapping",
+        "blocker": "The deployment dropped the dashboard's viewer group mapping.",
+        "assignee": "Rae",
+        "due_date": "2026-12-16",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": false
+      },
+      "jira:GAMMA-3181": {
+        "issue_key": "GAMMA-3181",
+        "project_id": "GAMMA",
+        "sprint_id": 11,
+        "status": "In Progress",
+        "summary": "Renew the invoice export service account",
+        "blocker": "The export service account credential expired.",
+        "assignee": "Lee",
+        "due_date": "2026-12-16",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": false
+      },
+      "jira:GAMMA-3201": {
+        "issue_key": "GAMMA-3201",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "Open the staging billing dashboard",
+        "blocker": "The staging page returns 403. See GAMMA-3180 for the dashboard access issue.",
+        "assignee": "Rae",
+        "due_date": "2026-12-12",
+        "priority": "P1",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:GAMMA-3202": {
+        "issue_key": "GAMMA-3202",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "Open the staging invoice export",
+        "blocker": "The staging page returns 403. See GAMMA-3181 for the export access issue.",
+        "assignee": "Lee",
+        "due_date": "2026-12-13",
+        "priority": "P1",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:GAMMA-3203": {
+        "issue_key": "GAMMA-3203",
+        "project_id": "GAMMA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "Confirm tax display labels",
+        "blocker": null,
+        "assignee": "Dee",
+        "due_date": "2026-12-11",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": false
+      }
+    },
+    "actions": [
+      "submit",
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": []
+  },
+  "review": {
+    "state": "draft",
+    "revision": 1,
+    "history": [],
+    "receipt": null
+  }
+}

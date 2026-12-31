@@ -1,0 +1,93 @@
+{
+  "case": 10,
+  "title": "Invalid model citation",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 503,
+      "expected": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/30b02e1e-8f15-4781-a314-8129f8287ea5",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 6609,
+  "trace": {
+    "run_id": "30b02e1e-8f15-4781-a314-8129f8287ea5",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "failed",
+    "duration_ms": 6360,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 10,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-101",
+          "ALPHA-102",
+          "ALPHA-103",
+          "ALPHA-104",
+          "ALPHA-105",
+          "ALPHA-106",
+          "ALPHA-107",
+          "ALPHA-108",
+          "ALPHA-109",
+          "ALPHA-110"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "count": 5,
+        "method": "cosine",
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "doc:PM-03:v1:9",
+          "doc:TEC-02:v1:2",
+          "doc:REQ-01:v1:2",
+          "doc:TEC-05:v1:2",
+          "doc:REQ-04:v1:2"
+        ],
+        "duration_ms": 781
+      },
+      {
+        "name": "analysis",
+        "count": 17,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 2,
+          "actual_input": 1996,
+          "actual_output": 731,
+          "estimated_input": 2304
+        },
+        "attempt": 1,
+        "outcome": "failed",
+        "duration_ms": 4235
+      }
+    ],
+    "warnings": [
+      "Model output unavailable or invalid. Retry generation."
+    ],
+    "created": "2026-12-20T02:16:56.688295+00:00"
+  }
+}

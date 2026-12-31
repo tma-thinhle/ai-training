@@ -1,0 +1,543 @@
+[
+  {
+    "query_id": "LONG-RET-01",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "How long does an ordinary Alpha access lease last, and what happens to the old refresh handle after renewal?",
+    "relevant_doc_ids": [
+      "LONG-A01"
+    ],
+    "expected_answer": "12 minutes; renewal invalidates the previous refresh handle.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 2686,
+        "end_char": 2809,
+        "text": "A normal Alpha access lease lasts 12 minutes; refreshing it issues a new lease and invalidates the previous refresh handle.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-02",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "Who approves emergency elevation in Alpha and when does that grant expire?",
+    "relevant_doc_ids": [
+      "LONG-A01"
+    ],
+    "expected_answer": "Both the incident commander and identity duty officer; 45 minutes.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A01",
+        "source": "data/long-documents/LONG-A01_alpha_identity_and_emergency_access.md",
+        "page": null,
+        "start_char": 5643,
+        "end_char": 5773,
+        "text": "Emergency elevation expires after 45 minutes and requires approval from both the incident commander and the identity duty officer.",
+        "source_text_sha256": "8d7a7e4951bc9d4381d6073d6e7bd7c93a515e5b9e3ce7d753b6d24fe8c8629e"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-03",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "How long does Alpha keep a delivery deduplication key, and which event starts that interval?",
+    "relevant_doc_ids": [
+      "LONG-A02"
+    ],
+    "expected_answer": "96 hours after the first accepted delivery.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 1237,
+        "end_char": 1323,
+        "text": "Alpha retains event deduplication keys for 96 hours after the first accepted delivery.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-04",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "What is Alpha's replay batch limit, and what sustained lag condition pauses replay?",
+    "relevant_doc_ids": [
+      "LONG-A02"
+    ],
+    "expected_answer": "At most 250 events per batch; four consecutive intervals with oldest-event lag greater than 18 minutes.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 4825,
+        "end_char": 4890,
+        "text": "An Alpha replay submission contains at most 250 events per batch.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      },
+      {
+        "doc_id": "LONG-A02",
+        "source": "data/long-documents/LONG-A02_alpha_event_replay_and_reconciliation.md",
+        "page": null,
+        "start_char": 6359,
+        "end_char": 6472,
+        "text": "Alpha pauses replay after four consecutive monitoring intervals show an oldest-event lag greater than 18 minutes.",
+        "source_text_sha256": "0ded175cba569ebd64911325e7d70d4766953dd96935361a01128e348bb1b9e4"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-05",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "When does an Alpha export's download access expire, measured from which event?",
+    "relevant_doc_ids": [
+      "LONG-A03"
+    ],
+    "expected_answer": "18 hours after artifact publication.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 4643,
+        "end_char": 4717,
+        "text": "An Alpha export download link expires 18 hours after artifact publication.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-06",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "What starts Alpha's export-deletion grace period, and what conditions must hold when the worker removes the artifact?",
+    "relevant_doc_ids": [
+      "LONG-A03"
+    ],
+    "expected_answer": "A confirmed recipient receipt starts a seven-day grace period; it must have ended and no active investigation hold may exist.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 6565,
+        "end_char": 6645,
+        "text": "Alpha's deletion grace period is seven days after a confirmed recipient receipt.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      },
+      {
+        "doc_id": "LONG-A03",
+        "source": "data/long-documents/LONG-A03_alpha_exports_and_deletion.md",
+        "page": null,
+        "start_char": 7483,
+        "end_char": 7603,
+        "text": "The deletion worker may remove an artifact only when its grace period has ended and no active investigation hold exists.",
+        "source_text_sha256": "bfc15434848db76166be8d7e32cf794b2432571d23247aef1839b4709ae43855"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-07",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "How much eligible Alpha traffic goes to the initial canary?",
+    "relevant_doc_ids": [
+      "LONG-A04"
+    ],
+    "expected_answer": "3 percent.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 4639,
+        "end_char": 4709,
+        "text": "Alpha's initial canary receives 3 percent of eligible project traffic.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-08",
+    "dataset_id": "long-documents-v1",
+    "project_id": "ALPHA",
+    "question": "What observed result triggers Alpha's rollback, and which two pieces of evidence are needed to close it?",
+    "relevant_doc_ids": [
+      "LONG-A04"
+    ],
+    "expected_answer": "Invalid-result rate exceeds the comparison group by two percentage points in two consecutive five-minute windows; prior digest on every target and a passing read-only reconciliation sample.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 6664,
+        "end_char": 6822,
+        "text": "Alpha triggers rollback when the candidate's invalid-result rate exceeds the comparison group by two percentage points in two consecutive five-minute windows.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      },
+      {
+        "doc_id": "LONG-A04",
+        "source": "data/long-documents/LONG-A04_alpha_release_gates_and_rollback.md",
+        "page": null,
+        "start_char": 8639,
+        "end_char": 8779,
+        "text": "Alpha closes a rollback only after the prior build digest is observed on every targeted worker and a read-only reconciliation sample passes.",
+        "source_text_sha256": "fa5617040b59cba785db988fe511858b6f8676b535a63f93c8d14ea1996dba55"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-09",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "For how long does a Beta scanner retain an acknowledged offline scan envelope?",
+    "relevant_doc_ids": [
+      "LONG-B01"
+    ],
+    "expected_answer": "21 days.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 2635,
+        "end_char": 2710,
+        "text": "Beta retains acknowledged offline scan envelopes for 21 days on the device.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-10",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "What evidence does Beta require for custody handover, and which timestamp starts the receiving team's custody clock?",
+    "relevant_doc_ids": [
+      "LONG-B01"
+    ],
+    "expected_answer": "Receiving-station parcel scan and recorded seal photograph; the receiver's acceptance timestamp.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 6509,
+        "end_char": 6610,
+        "text": "A Beta custody handover requires both a receiving-station parcel scan and a recorded seal photograph.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      },
+      {
+        "doc_id": "LONG-B01",
+        "source": "data/long-documents/LONG-B01_beta_scanner_handover.md",
+        "page": null,
+        "start_char": 7414,
+        "end_char": 7500,
+        "text": "Beta starts the receiving team's custody clock at the receiver's acceptance timestamp.",
+        "source_text_sha256": "a8a3cf9e1bffe37cf81754ac16e691fda2cc8cfe37d49996b51a6bfb12bc3f4f"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-11",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "Which package-unit change causes a Beta catalog item to enter quarantine?",
+    "relevant_doc_ids": [
+      "LONG-B02"
+    ],
+    "expected_answer": "A normalized package-unit change without a matching conversion mapping.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 3174,
+        "end_char": 3295,
+        "text": "A Beta item enters unit-change quarantine when its normalized package unit changes without a matching conversion mapping.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-12",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "Which supplier evidence permits publication of a corrected Beta item, and can repeated delivery of one file provide that evidence?",
+    "relevant_doc_ids": [
+      "LONG-B02"
+    ],
+    "expected_answer": "Two consecutive validated snapshots agreeing on normalized unit, with distinct source identities; replaying one file does not count as another independent observation.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B02",
+        "source": "data/long-documents/LONG-B02_beta_supplier_catalog.md",
+        "page": null,
+        "start_char": 6528,
+        "end_char": 6769,
+        "text": "Beta promotes a corrected catalog item only after two consecutive validated supplier snapshots agree on its normalized unit. The snapshots must carry distinct source identities; replaying the same file is not another independent observation.",
+        "source_text_sha256": "99f96e9c3ed1e81bc83f189a2aca1ff100eb919c43922b2cbd067e619fd70ae9"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-13",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "Under what conditions does Beta fall back from push notification to SMS?",
+    "relevant_doc_ids": [
+      "LONG-B03"
+    ],
+    "expected_answer": "Push unacknowledged for 9 minutes and the customer has opted in.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 4699,
+        "end_char": 4803,
+        "text": "Beta switches to SMS only after push remains unacknowledged for 9 minutes and the customer has opted in.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-14",
+    "dataset_id": "long-documents-v1",
+    "project_id": "BETA",
+    "question": "When is a Beta address-change proposal eligible, and what additional reference is required before updating the active destination?",
+    "relevant_doc_ids": [
+      "LONG-B03"
+    ],
+    "expected_answer": "No dispatch-lock event; a carrier acceptance reference for the approved normalized proposal.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 7040,
+        "end_char": 7129,
+        "text": "Beta accepts an address-change proposal only while the parcel has no dispatch-lock event.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      },
+      {
+        "doc_id": "LONG-B03",
+        "source": "data/long-documents/LONG-B03_beta_notifications_and_address_changes.md",
+        "page": null,
+        "start_char": 7976,
+        "end_char": 8088,
+        "text": "The approved change must carry a carrier acceptance reference before the parcel's active destination is updated.",
+        "source_text_sha256": "500a422c4217181127a1118ece1867a0da1d44732e45611d81d967185d5ba8df"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-15",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "How long does Gamma retain a rig after losing its owner's heartbeat, and does that automatically return it to the pool?",
+    "relevant_doc_ids": [
+      "LONG-G01"
+    ],
+    "expected_answer": "25 minutes before release review; review eligibility does not itself return the rig to the pool.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 6440,
+        "end_char": 6627,
+        "text": "Gamma reserves a checked-out rig for 25 minutes after owner-heartbeat loss before making it eligible for release review. Eligibility for review does not itself return the rig to the pool.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-16",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "What identities must match for Gamma readiness calibration, and what completion evidence is needed to return a rig to availability?",
+    "relevant_doc_ids": [
+      "LONG-G01"
+    ],
+    "expected_answer": "Fixture ID and workload-image revision must match the reservation; workload artifacts must be sealed and cleanup verification must pass.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 3050,
+        "end_char": 3181,
+        "text": "Gamma treats a readiness calibration as applicable only when both the fixture ID and workload-image revision match the reservation.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      },
+      {
+        "doc_id": "LONG-G01",
+        "source": "data/long-documents/LONG-G01_gamma_rig_reservations.md",
+        "page": null,
+        "start_char": 7415,
+        "end_char": 7541,
+        "text": "Gamma returns a rig to the available pool only after workload artifacts are sealed and the cleanup verification record passes.",
+        "source_text_sha256": "5ab9d02eacf10e1e379280452a358eb53dcf9c3a55c86da84f033d0d06731063"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-17",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "What is Gamma's ordinary usage-correction window, and which lifecycle event starts it?",
+    "relevant_doc_ids": [
+      "LONG-G02"
+    ],
+    "expected_answer": "72 hours after the interval manifest is closed.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 7138,
+        "end_char": 7221,
+        "text": "Gamma accepts usage corrections for 72 hours after the interval manifest is closed.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-18",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "What capacity condition pauses Gamma workload admission, and how is that capacity calculated?",
+    "relevant_doc_ids": [
+      "LONG-G02"
+    ],
+    "expected_answer": "Unreserved capacity below 600 training credits; subtract measured consumption and outstanding reservation estimates from the pool.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 3193,
+        "end_char": 3291,
+        "text": "Gamma pauses admission of new workloads when unreserved capacity falls below 600 training credits.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      },
+      {
+        "doc_id": "LONG-G02",
+        "source": "data/long-documents/LONG-G02_gamma_usage_ledger.md",
+        "page": null,
+        "start_char": 9125,
+        "end_char": 9262,
+        "text": "Gamma computes unreserved capacity by subtracting both measured consumption and outstanding reservation estimates from the training pool.",
+        "source_text_sha256": "589277d988a69fd47ab311ab9868613d337495200ee32a8d5ce1ca3b5f1b620e"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-19",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "How long is a Gamma restoration ticket valid, and does a delayed availability notice restart the window?",
+    "relevant_doc_ids": [
+      "LONG-G03"
+    ],
+    "expected_answer": "96 hours from creation; a delayed notice does not restart the window.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 3220,
+        "end_char": 3289,
+        "text": "A Gamma restoration ticket expires 96 hours after its creation event.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 3414,
+        "end_char": 3479,
+        "text": "A delayed availability notice does not restart the ticket window.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  },
+  {
+    "query_id": "LONG-RET-20",
+    "dataset_id": "long-documents-v1",
+    "project_id": "GAMMA",
+    "question": "What content checks and independent scope review must precede release of a Gamma restoration?",
+    "relevant_doc_ids": [
+      "LONG-G03"
+    ],
+    "expected_answer": "Matching manifest digest and declared row counts, plus a second reviewer's approval of the target workspace project scope.",
+    "required_evidence": [
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 6655,
+        "end_char": 6779,
+        "text": "Gamma requires both a matching manifest digest and matching declared row counts before a staged restoration can be released.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      },
+      {
+        "doc_id": "LONG-G03",
+        "source": "data/long-documents/LONG-G03_gamma_archive_restoration.md",
+        "page": null,
+        "start_char": 8101,
+        "end_char": 8204,
+        "text": "Gamma also requires a second reviewer to approve the restored workspace's project scope before release.",
+        "source_text_sha256": "2315a9f58242a474d503432a9d4b9c24ea539ef67f726ffc5d80eb3db266c85f"
+      }
+    ],
+    "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+    "expected_action": "answer"
+  }
+]

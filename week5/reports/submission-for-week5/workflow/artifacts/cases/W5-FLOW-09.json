@@ -1,0 +1,92 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-09",
+    "category": "conditional_read",
+    "project_id": "ALPHA",
+    "request": "ALPHA-1203 what's it waiting on? if there's a ticket for it check that too",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1203"
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "issue:ALPHA-1203"
+    ],
+    "answer_check": "Report that Finance's sandbox certificate is pending. There is no dependency key to look up."
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "ALPHA-1203 is blocked while waiting for the sandbox certificate from Finance. The issue does not identify a related Jira ticket, so I can\u2019t check a specific ticket from the available evidence.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "issue:ALPHA-1203"
+      ],
+      "answer": "ALPHA-1203 is blocked while waiting for the sandbox certificate from Finance. The issue does not identify a related Jira ticket, so I can\u2019t check a specific ticket from the available evidence.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "issue:ALPHA-1203",
+        "tool": "get_issue_details",
+        "arguments": {
+          "issue_key": "ALPHA-1203"
+        },
+        "data": {
+          "issue_key": "ALPHA-1203",
+          "project_id": "ALPHA",
+          "sprint_id": 12,
+          "status": "Blocked",
+          "summary": "Rotate the sandbox tax certificate",
+          "assignee": "Nina",
+          "due_date": "2026-12-15",
+          "blocker": "Waiting for the sandbox certificate from Finance.",
+          "issue_type": "Task",
+          "priority": "P2",
+          "overdue": false,
+          "blocked": true
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-09",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:15:59.213922+00:00",
+        "tool": "get_issue_details",
+        "status": "succeeded",
+        "issue_keys": [
+          "ALPHA-1203"
+        ],
+        "arguments": {
+          "issue_key": "ALPHA-1203"
+        }
+      }
+    ],
+    "elapsed_ms": 3652,
+    "provider_requests": 2,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

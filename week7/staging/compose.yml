@@ -1,0 +1,39 @@
+name: week7-stage
+x-app: &app
+  image: ${WEEK7_IMAGE:?}
+  restart: unless-stopped
+  logging: &log
+    driver: ${LOG_DRIVER:-local}
+services:
+  api:
+    <<: *app
+    env_file: runtime.env
+    volumes: [./rds.pem:/etc/week7/rds.pem:ro]
+    environment:
+      WEEK7_RELEASE: ${WEEK7_RELEASE:?}
+  worker:
+    <<: *app
+    env_file: runtime.env
+    volumes: [./rds.pem:/etc/week7/rds.pem:ro]
+    environment:
+      WEEK7_RELEASE: ${WEEK7_RELEASE:?}
+      WEEK7_JIRA_URL: http://jira:8001
+    command: [python, -m, week7.worker]
+    stop_grace_period: 110s
+  jira:
+    <<: *app
+    environment:
+      WEEK7_RELEASE_FIXTURES: '1'
+    command: [python, -m, uvicorn, 'week7.mock_jira:app', --host, 0.0.0.0, --port, '8001', --no-access-log]
+  edge:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    logging: *log
+    environment:
+      STAGING_SITE: ${STAGING_SITE:?}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+volumes:
+  caddy:

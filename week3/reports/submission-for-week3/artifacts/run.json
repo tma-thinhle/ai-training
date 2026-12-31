@@ -1,0 +1,39 @@
+{
+  "dataset": "short-documents",
+  "strategies": [
+    "paragraph"
+  ],
+  "max_cosine_distance": 0.6792535352285882,
+  "reference_time_utc": "2026-12-04T02:01:43.315895+00:00",
+  "cutoff_origin": "Frozen calibration-F1 selection from reports/retrieval-abstention/2026-12-03_081701_UTC/artifacts/results.json; not tuned on this run.",
+  "max_tokens": 500,
+  "overlap_tokens": 75,
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "top_k": 5,
+  "metric": "cosine_distance",
+  "evidence_match": [
+    "all_spans_fully_contained_in_returned_source_chunks"
+  ],
+  "question_fixture": null,
+  "question_fixture_sha256": null,
+  "corpus_fingerprint": "bb62e75ac2b74a5dfae63e095db1425d6edb8275e951cb278688d292cb17d6d1",
+  "questions_fingerprint": "409effa856b91066aa7112f92b161ab2331c7a1fd8a12e9e772c0742111725db",
+  "implementation_sha256": {
+    "experiment.py": "60769870064f6b4bf11ead00cb6e1747f5d444ce09e507ea3becf439f64654ff",
+    "run.py": "d817392644710d74f9a8128f22d2c0a0972baf384f806e9fbdd0d06113e3f97f",
+    "rag.py": "542fe0490bcfe305ca8ac33abf7b4cdff1eff343905c76c147589683ebb944a4",
+    "evaluate.py": "40d0415b48bb56e32aa0fec1c91d0d0dd06f53091b04cae6c9a8a40120c672c4",
+    "ingest.py": "6829862a17e7239eb4e914333c12afb21a03829a1c8da591a3c7cc2c1ab37dbd",
+    "verify.py": "6364f10fb0a41f4d3187786564e9193b818adf59820aba056db8b22d8722ddcb",
+    "documents.py": "92be81fc56757a5070bc233542e95b2869de307c33cb9ec92e35750e3cba81c0",
+    "search.py": "a1cf167e8f58a0b256d36f68b07a938b817968261f172259675db07746a15f77",
+    "chunking/library.py": "76a48d6b0864de9f102e099a3b3662470ee0defc266f97ffb1ebf80cb52e6b4e",
+    "chunking/llm.py": "d290a596e7e2075f53255599b1785e41e0a3695cc2135b93b1deaa0298270bf6",
+    "chunking/compare.py": "87a12ae61f261ad60bd23f68c7a5e0483033b473443e02e4e2ce0fb7c149f36c"
+  },
+  "chunk_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\chunk_embeddings",
+  "query_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\query_embeddings",
+  "finished_at": "2026-12-04T02:03:23.287210+00:00",
+  "active_index": "Last strategy whose ingestion committed; see ingestion.json files."
+}

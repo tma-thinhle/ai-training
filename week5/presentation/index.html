@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 5 — Jira Analysis Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presentation.css">
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to content</a>
+  <header class="topbar">
+    <a href="#results" class="brand">Week 5 <span>Jira Analysis Agent</span></a>
+    <nav aria-label="Contents">
+      <a href="#results">Results</a>
+      <a href="#loop">Tool calling</a>
+      <a href="#recovery">Recovery</a>
+      <a href="#sprint-dependencies">Dependencies</a>
+      <a href="#export">CSV</a>
+    </nav>
+  </header>
+  <main>
+    <section id="results" aria-labelledby="result-title">
+      <div class="inner">
+        <h1 id="result-title">Canonical results</h1>
+        <div class="scores">
+          <div><strong>17<span>/20</span></strong><p>Correct first tool selection</p><small class="score-note">17/17 authorized requests chose the correct tool. Three requests were blocked before any model call.</small></div>
+          <div><strong>20<span>/20</span></strong><p>Expected outcome</p></div>
+          <div><strong>3<span>/3</span></strong><p>Unauthorized requests blocked</p></div>
+        </div>
+        <button class="text-button" data-detail="scoring">How scoring works</button>
+        <div class="workflow-result" aria-label="Separate workflow evaluation">
+          <a href="../reports/submission-for-week5/workflow/README.md">Workflow evaluation</a>
+          <span><b>18/19</b> correct first tool and arguments</span>
+          <span><b>16/19</b> correct full tool path</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop" aria-labelledby="loop-title">
+      <div class="inner">
+        <h2 id="loop-title">The tool-calling loop</h2>
+        <figure class="sequence">
+          <figcaption>“Is ALPHA-1201 still waiting on the signing fix?”</figcaption>
+          <div class="diagram-scroll progressive" tabindex="0" role="region" aria-label="Progressive sequence diagram">
+            <div class="diagram">
+              <div class="lanes"><span>Browser</span><span>API</span><span>SDK Runner</span><span>Harness</span><span>Model</span><span>Jira</span></div>
+              <div id="messages" class="messages" aria-label="Revealed turns"></div>
+            </div>
+          </div>
+          <div class="sequence-footer">
+            <div class="controls" aria-label="Turn navigation">
+              <button id="previous" aria-label="Previous turn">←</button>
+              <output id="position" aria-live="polite"></output>
+              <button id="next" aria-label="Next turn">→</button>
+            </div>
+            <div class="links">
+              <button id="show-original" class="text-button" aria-haspopup="dialog">Show original diagram</button>
+              <button class="text-button" data-detail="dependency">Finish from tool output</button>
+              <a href="../reports/submission-for-week5/workflow/artifacts/cases/W5-FLOW-10.json">Saved trace</a>
+            </div>
+          </div>
+          <noscript>Enable JavaScript to step through the diagram.</noscript>
+        </figure>
+        <div class="decisions" aria-labelledby="decision-outcomes-title">
+          <h3 id="decision-outcomes-title">From AgentDecision to chat</h3>
+          <div class="decision-grid">
+            <article class="decision-card">
+              <h4><code>answered</code></h4>
+              <p class="decision-label">Model output</p>
+              <pre><code>{
+  "status": "answered",
+  "answer": "ALPHA-1070 is Done.",
+  "reason": null,
+  "evidence_refs": ["issue:ALPHA-1070"]
+}</code></pre>
+              <p class="decision-label"><code>render()</code></p>
+              <p>Uses the answer and attaches the saved Jira record.</p>
+              <div class="decision-chat"><span class="decision-label">Chat</span><p>ALPHA-1070 is Done.</p><small>Jira record available in View JSON</small></div>
+            </article>
+            <article class="decision-card">
+              <h4><code>needs_input</code></h4>
+              <p class="decision-label">Model output</p>
+              <pre><code>{
+  "status": "needs_input",
+  "answer": null,
+  "reason": "missing_sprint",
+  "evidence_refs": []
+}</code></pre>
+              <p class="decision-label"><code>render()</code></p>
+              <p>Looks up the app’s question for <code>missing_sprint</code>.</p>
+              <div class="decision-chat"><span class="decision-label">Chat</span><p>Which sprint should I check? Include its sprint number.</p></div>
+            </article>
+            <article class="decision-card">
+              <h4><code>refused</code></h4>
+              <p class="decision-label">Model output</p>
+              <pre><code>{
+  "status": "refused",
+  "answer": null,
+  "reason": null,
+  "evidence_refs": []
+}</code></pre>
+              <p class="decision-label"><code>render()</code></p>
+              <p>Uses the app’s standard refusal message.</p>
+              <div class="decision-chat"><span class="decision-label">Chat</span><p>I can't help with that</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recovery" aria-labelledby="recovery-title">
+      <div class="inner">
+        <h2 id="recovery-title">Error handling &amp; recovery</h2>
+        <dl class="recovery-rules" aria-label="Jira read failure handling">
+          <div><dt>403 · Access denied</dt><dd><strong>Stop immediately.</strong> The harness blocks out-of-scope reads before Jira. A Jira 403 also ends the request.</dd></div>
+          <div><dt>404 · Issue not found</dt><dd><strong>No retry.</strong> A required read returns a not-found error. A missing dependency is marked unverified.</dd></div>
+          <div><dt>Timeout or temporary outage</dt><dd><strong>Retry the same Jira read.</strong> Up to three attempts total. If a required read still fails, report Jira as unavailable.</dd></div>
+          <div><dt>429 · Rate limit</dt><dd><strong>Wait, then retry.</strong> Use <code>Retry-After</code> if it fits the remaining wait budget. Stop when the wait budget or attempts run out.</dd></div>
+        </dl>
+        <div class="recovery-demo">
+          <div><h3>Live demo · Jira rate limit</h3><p>429 → wait 1 second → retry → answer</p></div>
+          <div class="links">
+            <a href="http://127.0.0.1:8006/jira/" target="_blank" rel="noopener">Open Jira demo</a>
+            <a href="http://127.0.0.1:8006/jira/traces.html" target="_blank" rel="noopener">Open Traces</a>
+          </div>
+        </div>
+        <div class="partial">
+          <div class="partial-heading"><h3>Partial result</h3><small>Simulated scenario</small></div>
+          <div class="dependencies">
+            <div><code>ALPHA-2003</code><strong>In Progress</strong></div>
+            <div class="unverified"><code>ALPHA-2004</code><strong>Unverified</strong><small>Timed out on all 3 attempts</small></div>
+            <div><code>ALPHA-2005</code><strong>To Do</strong></div>
+          </div>
+          <p class="partial-outcome"><strong>Verified 2/3 dependencies.</strong> Python keeps both successful reads and reports why the third could not be verified.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sprint-dependencies" aria-labelledby="sprint-dependencies-title">
+      <div class="inner">
+        <h2 id="sprint-dependencies-title">“Are the issues that ALPHA sprint 12 is waiting on already done?”</h2>
+        <p class="dependency-purpose">A blocked issue shows where work stopped. To find out what can move forward, check the current status of the tickets it depends on.</p>
+        <div class="dependency-workflow">
+          <code>check_sprint_dependencies</code>
+          <span>Read sprint → Open blocked issues → Check linked tickets</span>
+        </div>
+        <table class="dependency-map">
+          <thead><tr><th scope="col">Blocked issue</th><th scope="col">Waiting on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>ALPHA-2001</code></th><td><code>ALPHA-2003</code>, <code>ALPHA-2004</code>, <code>ALPHA-2005</code></td></tr>
+            <tr><th scope="row"><code>ALPHA-2002</code></th><td><code>ALPHA-2003</code></td></tr>
+          </tbody>
+        </table>
+        <p class="dependency-result"><strong>Three distinct dependencies.</strong> The tool reads the shared ticket once.</p>
+        <div class="dependencies" aria-label="Example dependency statuses">
+          <div><code>ALPHA-2003</code><strong>In Progress</strong></div>
+          <div><code>ALPHA-2004</code><strong>Done</strong></div>
+          <div><code>ALPHA-2005</code><strong>To Do</strong></div>
+        </div>
+        <div class="links"><a href="../../data/jira/issues_1000.json">Example data</a><a href="#recovery">See the partial result</a></div>
+      </div>
+    </section>
+
+    <section id="export" aria-labelledby="export-title">
+      <div class="inner">
+        <h2 id="export-title">“Give me full details for every issue in ALPHA sprint 12.”</h2>
+        <div class="export-paths">
+          <div><span>Agent selects a tool</span><strong>Preview in chat</strong><code>export_sprint_issues_csv</code><p>Issue count and a short preview</p></div>
+          <div><span>User clicks Download CSV</span><strong>Download the full file</strong><code>POST /jira-export</code><p>Jira CSV goes directly to the browser</p></div>
+        </div>
+        <button class="text-button" data-detail="csv">How CSV download works</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <header><h2 id="detail-title"></h2><form method="dialog"><button aria-label="Close">×</button></form></header>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog id="original" aria-labelledby="original-title">
+    <header><h2 id="original-title">Original sequence diagram</h2><form method="dialog"><button aria-label="Close original diagram">×</button></form></header>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label="Full technical sequence diagram">
+      <div class="diagram">
+        <div class="lanes"><span>Browser</span><span>API / agent</span><span>SDK Runner</span><span>MeteredCalls</span><span>OpenAI Responses API</span><span>RequestContext / JiraClient</span><span>Jira mock</span></div>
+        <div id="original-messages" class="messages"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

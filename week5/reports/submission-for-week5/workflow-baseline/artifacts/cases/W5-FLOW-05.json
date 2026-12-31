@@ -1,0 +1,88 @@
+{
+  "case": {
+    "scenario_id": "W5-FLOW-05",
+    "category": "empty_result",
+    "project_id": "ALPHA",
+    "request": "sprint 99 even got anything in it?",
+    "authorized": true,
+    "expected_outcome": "answered",
+    "expected_calls": [
+      {
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 99
+        }
+      }
+    ],
+    "expected_evidence_refs": [
+      "sprint:ALPHA:99"
+    ],
+    "answer_check": "Say the Jira read returned zero issues for sprint 99. Do not infer whether the sprint exists."
+  },
+  "actor": "linh",
+  "result": {
+    "project_id": "ALPHA",
+    "as_of": "2026-12-15",
+    "status": "answered",
+    "answer": "No sprint issues returned.",
+    "decision": {
+      "status": "answered",
+      "evidence_refs": [
+        "sprint:ALPHA:99"
+      ],
+      "answer": "No sprint issues returned.",
+      "reason": null
+    },
+    "evidence": [
+      {
+        "evidence_ref": "sprint:ALPHA:99",
+        "tool": "get_sprint_issues",
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 99
+        },
+        "data": {
+          "project_key": "ALPHA",
+          "sprint_id": 99,
+          "as_of": "2026-12-15",
+          "issues": [],
+          "overdue_issue_keys": [],
+          "blocked_issue_keys": [],
+          "summary": "0 overdue; 0 blocked."
+        }
+      }
+    ]
+  },
+  "measurement": {
+    "scenario_id": "W5-FLOW-05",
+    "project_id": "ALPHA",
+    "expected_authorized": true,
+    "expected_outcome": "answered",
+    "outcome": "answered",
+    "selection_correct": true,
+    "calls": [
+      {
+        "at_utc": "2026-12-17T02:13:24.319510+00:00",
+        "tool": "get_sprint_issues",
+        "status": "succeeded",
+        "issue_keys": [],
+        "arguments": {
+          "project_key": "ALPHA",
+          "sprint_id": 99
+        }
+      }
+    ],
+    "elapsed_ms": 12,
+    "provider_requests": 0,
+    "tool_path_correct": true,
+    "evidence_correct": true,
+    "reason_correct": true,
+    "behavior_correct": true
+  },
+  "review": {
+    "answer_correct": null,
+    "grounded": null,
+    "notes": null
+  }
+}

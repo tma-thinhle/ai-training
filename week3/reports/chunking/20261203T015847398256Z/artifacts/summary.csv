@@ -1,0 +1,3 @@
+strategy,status,source_records,completed_records,chunks,chunk_tokens,min_chunk_tokens,max_chunk_tokens,mean_chunk_tokens,overlap_chars,overlap_tokens,elapsed_seconds,model_requests,input_tokens,output_tokens
+paragraph,completed,1,1,2,679,190,489,339.5,304,52,0.0031380000000353903,0,0,0
+library,completed,1,1,2,679,190,489,339.5,304,52,0.0014322999923024327,0,0,0

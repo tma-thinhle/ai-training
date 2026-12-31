@@ -1,0 +1,8 @@
+{
+  "case": "alpha-only",
+  "project_id": "ALPHA",
+  "question": "When is Project Alpha uat signoff date?",
+  "model": "gpt-6-luna",
+  "configuration": "dense top-5, no rewrite, no rerank; real DB/provider; existing authorized reader",
+  "error_type": "EmbeddingRequestError"
+}

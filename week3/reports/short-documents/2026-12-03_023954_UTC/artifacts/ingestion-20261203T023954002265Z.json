@@ -1,0 +1,229 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-03T02:39:54.002265+00:00",
+  "plan": {
+    "manifest_fingerprint": "bb62e75ac2b74a5dfae63e095db1425d6edb8275e951cb278688d292cb17d6d1",
+    "document_count": 15,
+    "chunk_count": 15,
+    "chunk_tokens": 1658,
+    "documents": [
+      {
+        "doc_id": "REQ-01",
+        "project_id": "ALPHA",
+        "source": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+        "chunks": 1,
+        "chunk_tokens": 111,
+        "source_sha256": "3e9f9fa8f381651c9b74b0b91bcdd2cd48287b77519e8f28472df92b3cb251df"
+      },
+      {
+        "doc_id": "REQ-02",
+        "project_id": "BETA",
+        "source": "data/documents/REQ-02_beta_release_readiness.md",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "3bd43af9928e55ddd4ba9de6ea1c1f3022d937f2820d1523c0a17c0ef9cedb4e"
+      },
+      {
+        "doc_id": "REQ-03",
+        "project_id": "GAMMA",
+        "source": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "chunks": 1,
+        "chunk_tokens": 111,
+        "source_sha256": "67a32e500eada04933e946040648b8566db564d1664cd9f6b47446f9907a2375"
+      },
+      {
+        "doc_id": "REQ-04",
+        "project_id": "ALPHA",
+        "source": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "chunks": 1,
+        "chunk_tokens": 115,
+        "source_sha256": "6c8a16b92b48016380c08f11de2ede01bd96bb10285318e877c8a8e0aaca2661"
+      },
+      {
+        "doc_id": "REQ-05",
+        "project_id": "BETA",
+        "source": "data/documents/REQ-05_beta_integration_requirements.md",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "530e324edb7543698ab08b1b1e69b149dda7cdc29c438a526ba5d932f3b66b62"
+      },
+      {
+        "doc_id": "TEC-01",
+        "project_id": "GAMMA",
+        "source": "data/documents/TEC-01_gamma_api_design.md",
+        "chunks": 1,
+        "chunk_tokens": 110,
+        "source_sha256": "f9ca8ee56710c216fd7416911f092590863c111b9ce20f73f52c3d6af6dcf20f"
+      },
+      {
+        "doc_id": "TEC-02",
+        "project_id": "ALPHA",
+        "source": "data/documents/TEC-02_alpha_security_architecture.md",
+        "chunks": 1,
+        "chunk_tokens": 110,
+        "source_sha256": "e6766794faa789d6465184289f368993699f41c42e035dd8e39135ba49c3c65f"
+      },
+      {
+        "doc_id": "TEC-03",
+        "project_id": "BETA",
+        "source": "data/documents/TEC-03_beta_data_architecture.md",
+        "chunks": 1,
+        "chunk_tokens": 110,
+        "source_sha256": "954f2e37aa0622421431eaf728f31882059b00930eb03c8e08b99efa8ab7b859"
+      },
+      {
+        "doc_id": "TEC-04",
+        "project_id": "GAMMA",
+        "source": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "chunks": 1,
+        "chunk_tokens": 112,
+        "source_sha256": "b6a1317f595447c2a5cf8c3fe9714a5399654779eab74ab8fa5186079c63cdfa"
+      },
+      {
+        "doc_id": "TEC-05",
+        "project_id": "ALPHA",
+        "source": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "chunks": 1,
+        "chunk_tokens": 114,
+        "source_sha256": "66c60eb1a20e7f3e91ed8c3f9196e1e0b55b1495ee4da8ec554cae931e1eadfd"
+      },
+      {
+        "doc_id": "PM-01",
+        "project_id": "BETA",
+        "source": "data/documents/PM-01_beta_delivery_plan.txt",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "3d367147e3839cca448208febad2f40b12e9900511842063c61aac67f877dab3"
+      },
+      {
+        "doc_id": "PM-02",
+        "project_id": "GAMMA",
+        "source": "data/documents/PM-02_gamma_risk_register.txt",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "eadc79b3829658ff4ec44f056724360fa762e0a4d0f35b1bab48d7b7495c8624"
+      },
+      {
+        "doc_id": "PM-03",
+        "project_id": "ALPHA",
+        "source": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "531510d3ffb82befd5315d7fe094431d0b2258ca36fd1e7903b6632fa3382955"
+      },
+      {
+        "doc_id": "PM-04",
+        "project_id": "BETA",
+        "source": "data/documents/PM-04_beta_weekly_project_notes.txt",
+        "chunks": 1,
+        "chunk_tokens": 111,
+        "source_sha256": "102e07b5a025a65143d86e674a9c96379cf2a98ce758c1cccff8963dbcaa3fc3"
+      },
+      {
+        "doc_id": "PM-05",
+        "project_id": "GAMMA",
+        "source": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "chunks": 1,
+        "chunk_tokens": 109,
+        "source_sha256": "c1f82a985757cdc8d5cc801bdb6cce5190d87d5e4d20800c028ea21a259f70b1"
+      }
+    ],
+    "embedding_model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "max_tokens": 500,
+    "overlap_tokens": 75
+  },
+  "completed_documents": [
+    {
+      "doc_id": "REQ-01",
+      "project_id": "ALPHA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "REQ-02",
+      "project_id": "BETA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "REQ-03",
+      "project_id": "GAMMA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "REQ-04",
+      "project_id": "ALPHA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "REQ-05",
+      "project_id": "BETA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "TEC-01",
+      "project_id": "GAMMA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "TEC-02",
+      "project_id": "ALPHA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "TEC-03",
+      "project_id": "BETA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "TEC-04",
+      "project_id": "GAMMA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "TEC-05",
+      "project_id": "ALPHA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "PM-01",
+      "project_id": "BETA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "PM-02",
+      "project_id": "GAMMA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "PM-03",
+      "project_id": "ALPHA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "PM-04",
+      "project_id": "BETA",
+      "chunks": 1
+    },
+    {
+      "doc_id": "PM-05",
+      "project_id": "GAMMA",
+      "chunks": 1
+    }
+  ],
+  "activity": {
+    "embedding_requests": 15,
+    "reused_chunks": 0,
+    "reported_prompt_tokens": 1658,
+    "responses_without_usage": 0
+  },
+  "usage_scope": "Returned usage only; failed requests may have unreported usage.",
+  "token_encoding": "cl100k_base",
+  "versions": {
+    "openai": "2.54.0",
+    "psycopg": "3.3.9",
+    "tiktoken": "0.14.0",
+    "pypdf": "7.2.0"
+  },
+  "phase": "finished",
+  "finished_at": "2026-12-03T02:40:35.152169+00:00"
+}

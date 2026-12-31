@@ -1,0 +1,34 @@
+{
+  "source": "data/week4/course_documents.json",
+  "source_sha256": "b144b1ee0f239bc580ec8e37911a64fe0ae8db2b2c7596fbeef270f651fb0df8",
+  "documents": [
+    {
+      "doc_id": "REQ-03",
+      "content_hash": "67a32e500eada04933e946040648b8566db564d1664cd9f6b47446f9907a2375"
+    },
+    {
+      "doc_id": "TEC-01",
+      "content_hash": "f9ca8ee56710c216fd7416911f092590863c111b9ce20f73f52c3d6af6dcf20f"
+    },
+    {
+      "doc_id": "TEC-04",
+      "content_hash": "b6a1317f595447c2a5cf8c3fe9714a5399654779eab74ab8fa5186079c63cdfa"
+    },
+    {
+      "doc_id": "PM-02",
+      "content_hash": "eadc79b3829658ff4ec44f056724360fa762e0a4d0f35b1bab48d7b7495c8624"
+    },
+    {
+      "doc_id": "PM-05",
+      "content_hash": "c1f82a985757cdc8d5cc801bdb6cce5190d87d5e4d20800c028ea21a259f70b1"
+    }
+  ],
+  "project_id": "GAMMA",
+  "model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "chunking_hash": "090e21a55697f6ba5146002fca8a0933ba702813da13c082b6264460684f186f",
+  "allow_provider": false,
+  "max_new_texts": 0,
+  "max_input_tokens": 0,
+  "saved_cache_vectors": 5
+}

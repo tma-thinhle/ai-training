@@ -1,0 +1,24 @@
+{
+  "suite": "canonical",
+  "case_ids": [
+    "RAG-01"
+  ],
+  "scope": "Internal RAG helpers. HTTP header cases are skipped; bearer security needs separate HTTP evidence.",
+  "status": "finished",
+  "stage": "done",
+  "answer_model": "gpt-6-luna",
+  "budget": {
+    "max_requests": 2,
+    "max_input_tokens": 6000,
+    "max_output_tokens": 1024,
+    "requests": 2,
+    "charged_input_tokens": 1560,
+    "charged_output_tokens": 42,
+    "known_input_tokens": 1410,
+    "known_output_tokens": 42,
+    "usage_unknown": false
+  },
+  "embedding_model": "text-embedding-3-small",
+  "stopped": null,
+  "last_case_id": "RAG-01"
+}

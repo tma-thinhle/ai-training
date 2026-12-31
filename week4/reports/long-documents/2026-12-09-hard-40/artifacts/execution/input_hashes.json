@@ -1,0 +1,13 @@
+{
+  "data/long-documents/manifest.json": "3a951bbbb9087685b7c8119414bfb811fcf44306d87c47ebb4eb2c27ac3e9bf3",
+  "data/evaluation/long_challenge.json": "1fa9f5eddbcc83f70b83bef50bab81482d14feb95a13a3aa430fdea8cf9e902e",
+  "data/week4/long/documents.json": "85a5eaf2f5580da47e387f2221e2526af03352f6321bcb915a3f34ab3d08961d",
+  "data/week4/long/cases.json": "dd71f7f8499580803dc189c21ba4ad2870c5ee60f2c88675a6313abb3f06e4b4",
+  "data/evaluation/rag_gold.json": "2edb303e0369356cb3561274f2ca951ea51a6ec6e626c486a349ac1d1b9d872a",
+  "data/week4/course_documents.json": "c8de7f3e68f7bc22eebee40bf6dafe7153f6a08d7d2a71fa49f8faadef953802",
+  "week4/pricing.json": "812982fa9119491fc295cd3b25afc946ee53ad6e5c120bb53d0850683be754c8",
+  "week4/rag/search.py": "b65187d088048dc3639ee419d81344e048a3d2bd193b63f68e81d99fb52c9e91",
+  "week4/rag/prompt.py": "5749ea9ad89c693f89c7cda2219c2ef97ab362f61789b659f737f5c4f57ae961",
+  "week4/rag/answer.py": "4b232dabf59e1cc7dba3e3495bf47d5a8895ed14643134afc1c7e3d7487c06a3",
+  "week4/evaluation/evaluate.py": "2cb6f4a8587e9c24b10da32b6b4aa7b52204460a6c60cf23b57fe8edd14c7455"
+}

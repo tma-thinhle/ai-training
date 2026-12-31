@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Tool Traces</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="traces.js" type="module"></script>
+</head>
+<body class="trace-page">
+  <header class="site-header">
+    <a class="brand" href="./"><span aria-hidden="true">J</span> Jira Analysis</a>
+    <a href="./">Back to chat</a>
+  </header>
+  <main>
+    <div class="heading"><h1>Tool traces</h1></div>
+    <form id="trace-filters" class="heading-actions">
+      <label class="project">Project <select id="trace-project" required></select></label>
+      <label class="authorize"><input id="trace-authorize" type="checkbox" role="switch"> Authorize</label>
+      <button class="primary" id="load-traces" disabled>Load traces</button>
+    </form>
+    <p id="trace-status" role="status"></p>
+    <section id="trace-runs" aria-label="Recent Jira runs"></section>
+  </main>
+</body>
+</html>

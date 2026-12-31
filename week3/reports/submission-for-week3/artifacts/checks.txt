@@ -1,0 +1,20 @@
+Week 3 submission checks — 2026-12-04 (Asia/Bangkok)
+
+Command: python -B -m pytest -q
+Result: 385 passed in 16.47s
+Includes current submission artifact hashes, frozen gold/query alignment,
+independent Recall@5 recomputation, API scope checks and regression tests.
+
+Command: python -B -m pytest -q week3/integration_tests
+Result: 10 passed in 85.18s (0:01:25)
+Live PostgreSQL/pgvector checks use isolated schemas.
+
+Command: python -B scripts/smoke_test.py
+documents          15
+jira_issues        30
+issue_cases        20
+retrieval_cases    20
+rag_cases          30
+agent_cases        20
+security_cases     10
+PASS - fixture files and counts are consistent

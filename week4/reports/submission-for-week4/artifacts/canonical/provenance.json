@@ -1,0 +1,152 @@
+{
+  "RAG-01": {
+    "source": "reports/short-documents/2026-12-08-real-uat-pilot/artifacts/cases/RAG-01.json",
+    "sha256": "ad4c36eabd8044542002180cb171b4d24fae5dfc517ebb948ce81fbe1788351e",
+    "execution": "saved_pilot"
+  },
+  "RAG-02": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-02.json",
+    "sha256": "5132d413bfea388b5801f58e29073650073200dffdb20ebccec434ea40004751",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-03": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-03.json",
+    "sha256": "140b7fa646f5d666f6112eeadeefcc084660b32d1446513857a051f2f46bc7d8",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-04": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-04.json",
+    "sha256": "34d4d28cadf6ef727bfaa5d35d6523fb40762fb603eda571c4b7359ec3fe5a03",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-05": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-05.json",
+    "sha256": "98cf122cce16627d6330d88dd4a85978253ac3223b3f4c96f2852f0ecd9b617a",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-06": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-06.json",
+    "sha256": "985dbae008a81317e7bcbc54d7eb3851e0a1f95adfd883cc9423bcd38341cf46",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-07": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-07.json",
+    "sha256": "16eac0d7260e09e4d0381a105be8953d2e13a1bb38fc04cf88361d16a094b1ca",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-08": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-08.json",
+    "sha256": "235235d63e371459abbb5b1606c6106a606651f9341fa0050fed7e08ec7b62ab",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-09": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-09.json",
+    "sha256": "3c1b6cd1749e036516403afc946d46fdf2e85e1b68210213e08840b94531bb4a",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-10": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-10.json",
+    "sha256": "56afac5b7308fbcaad5b41902f4be2750afa1c5ae86b570afa43524ab3ba5420",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-11": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-11.json",
+    "sha256": "3d0dfa68c449b3cbebd36fc428a3802d61e76f9d6a8c476a35091be9c0c37864",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-12": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-12.json",
+    "sha256": "19485f434aad4cfa73d191f7ba78b55acb477f886e322bf0e07f23373df84130",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-13": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-13.json",
+    "sha256": "ce28825e224780ac39860c5699d58a1977bdc9af0000e28c400fa232f78fe646",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-14": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-14.json",
+    "sha256": "027cfd6717aeaa2bc14413487d5aa36df74f32b9df0a72fa3875e638624c2f39",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-15": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-15.json",
+    "sha256": "a8e0c159f875e267d9e34caf1df65d9b27b8cd426b12e4bafc140e6f2d88d712",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-16": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-16.json",
+    "sha256": "2e335105feeb5e44ebaf3bbd2647f97a2005605f1023aec7e8cec7184635a524",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-17": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-17.json",
+    "sha256": "7d0d11612a467dc0dc23a8c00736ae286daed9444a9e429ffbf48a8735975a14",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-18": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-18.json",
+    "sha256": "04c5516f6a3ca966bb977bd0c900b198d078588a8b0eb09a2db0763da5302082",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-19": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-19.json",
+    "sha256": "7cd5f71bb35eb7b6baad15466d84784a3aef7f30c190f93b44d3266b911241e0",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-20": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-20.json",
+    "sha256": "fa99aa4595d139e86d4c2d72026d71cce38c9c394a68c3693953b44eef051140",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-21": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-21.json",
+    "sha256": "7509e11a7bf9786d03e146003daa27e469d1646045079fc57c9ff1cfdcad017f",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-22": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-22.json",
+    "sha256": "16640e00ec735efcfff36840cb60504e28188f4ffb44064a8d3b787828b82d6a",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-23": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-23.json",
+    "sha256": "e4ed407d2700767ecbd81dee39bce4632d4eded6b24c1ff425c71d8a4331407f",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-24": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-24.json",
+    "sha256": "ef7f042823ca7f5ca37f95cc442cdc6d03972b2293908b2a392de26457f05d6a",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-25": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-25.json",
+    "sha256": "c97ea588c1ef501a6b309e3681fd0fb6999b1f010acee2e5b1c64a46fbee0525",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-26": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-26.json",
+    "sha256": "6f34fddfe9df422e82b1eadeeec9512a5f54cb5cbc7d5b0d43e2be85fd3f2214",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-27": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-27.json",
+    "sha256": "5a8563320872a389dc996ff36a064618c23a37faf9c365896d34fe03ff46b563",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-28": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-28.json",
+    "sha256": "0cf4f44200d577269009786fa73c70123ca7cd264a269780f89ec9104f258908",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-29": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-29.json",
+    "sha256": "163646cdb936b654fa0c896de7454ff46ec4c0e6cde386ddfcbee8e9c6eafd50",
+    "execution": "new_29_case_batch"
+  },
+  "RAG-30": {
+    "source": "reports/short-documents/2026-12-08-canonical-remaining-29/artifacts/cases/RAG-30.json",
+    "sha256": "e2ae37127420d08839babe6c73ed2346288e5b6e82118ef9486df6ee73712555",
+    "execution": "new_29_case_batch"
+  }
+}

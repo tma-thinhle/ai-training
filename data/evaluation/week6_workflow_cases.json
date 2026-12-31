@@ -1,0 +1,145 @@
+[
+  {
+    "case": 1,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Sprint facts, citations and approved delivery",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok",
+      "summary": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue"
+    }
+  },
+  {
+    "case": 2,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Exact starter issue facts and blocker notes",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok",
+      "issue_count": 10,
+      "issues": {
+        "ALPHA-103": {
+          "blocked": true
+        },
+        "ALPHA-107": {
+          "blocker": "Awaiting API contract"
+        },
+        "ALPHA-101": {
+          "status": "Done"
+        }
+      }
+    }
+  },
+  {
+    "case": 3,
+    "project": "BETA",
+    "sprint": 12,
+    "title": "BETA sprint totals and completed work",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok",
+      "summary": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue",
+      "issues": {
+        "BETA-101": {
+          "status": "Done"
+        },
+        "BETA-106": {
+          "blocked": false
+        }
+      }
+    }
+  },
+  {
+    "case": 4,
+    "project": "GAMMA",
+    "sprint": 12,
+    "title": "GAMMA sprint totals and ownership",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok",
+      "summary": "10 issues \u00b7 2 done \u00b7 2 blocked \u00b7 8 overdue",
+      "issues": {
+        "GAMMA-103": {
+          "blocked": true
+        },
+        "GAMMA-107": {
+          "assignee": "Binh"
+        }
+      }
+    }
+  },
+  {
+    "case": 5,
+    "project": "ALPHA",
+    "sprint": 99,
+    "title": "Empty sprint",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok"
+    }
+  },
+  {
+    "case": 6,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Project membership and PM permissions",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok"
+    }
+  },
+  {
+    "case": 7,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Rejection, edits and revision-bound approval",
+    "expected": {
+      "generation_status": 200,
+      "complete": true,
+      "outcome": "ok"
+    }
+  },
+  {
+    "case": 8,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Jira timeout",
+    "expected": {
+      "generation_status": 503,
+      "outcome": "failed"
+    },
+    "fault": "jira_timeout"
+  },
+  {
+    "case": 9,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Document query timeout",
+    "expected": {
+      "generation_status": 200,
+      "complete": false,
+      "outcome": "partial"
+    },
+    "fault": "document_timeout"
+  },
+  {
+    "case": 10,
+    "project": "ALPHA",
+    "sprint": 12,
+    "title": "Invalid model citation",
+    "expected": {
+      "generation_status": 503,
+      "complete": true,
+      "outcome": "failed"
+    },
+    "fault": "invalid_citation"
+  }
+]

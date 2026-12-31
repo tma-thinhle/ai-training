@@ -1,0 +1,118 @@
+{
+  "narrative": {
+    "risks": [
+      {
+        "text": "Several integration items may create schedule slippage risk.",
+        "kind": "inference",
+        "refs": [
+          "jira:ALPHA-102",
+          "jira:ALPHA-103",
+          "jira:ALPHA-104",
+          "jira:ALPHA-105",
+          "jira:ALPHA-107",
+          "jira:ALPHA-108",
+          "jira:ALPHA-109",
+          "jira:ALPHA-110"
+        ]
+      },
+      {
+        "text": "The unresolved API contract dependency may continue to delay verification work.",
+        "kind": "inference",
+        "refs": [
+          "jira:ALPHA-103",
+          "jira:ALPHA-107"
+        ]
+      },
+      {
+        "text": "Unavailable supporting documents may limit confidence in the sprint assessment.",
+        "kind": "inference",
+        "refs": [
+          "step:documents",
+          "step:sprint"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "text": "Consider clarifying the API contract dependency and reassessing the affected verification plans.",
+        "kind": "proposal",
+        "refs": [
+          "jira:ALPHA-103",
+          "jira:ALPHA-107"
+        ]
+      },
+      {
+        "text": "Consider reviewing the overdue items and revising forecasts or priorities where appropriate.",
+        "kind": "proposal",
+        "refs": [
+          "jira:ALPHA-102",
+          "jira:ALPHA-103",
+          "jira:ALPHA-104",
+          "jira:ALPHA-105",
+          "jira:ALPHA-107",
+          "jira:ALPHA-108",
+          "jira:ALPHA-109",
+          "jira:ALPHA-110"
+        ]
+      },
+      {
+        "text": "Consider locating or restoring supporting documents before relying on the sprint assessment.",
+        "kind": "proposal",
+        "refs": [
+          "step:documents",
+          "step:sprint"
+        ]
+      }
+    ]
+  },
+  "evidence_keys": [
+    "jira:ALPHA-101",
+    "jira:ALPHA-102",
+    "jira:ALPHA-103",
+    "jira:ALPHA-104",
+    "jira:ALPHA-105",
+    "jira:ALPHA-106",
+    "jira:ALPHA-107",
+    "jira:ALPHA-108",
+    "jira:ALPHA-109",
+    "jira:ALPHA-110",
+    "step:sprint",
+    "step:documents"
+  ],
+  "usage": {
+    "requests": 1,
+    "estimated_input": 1539,
+    "actual_input": 1341,
+    "actual_output": 823
+  },
+  "validator_error": "Choose a valid supporting source.",
+  "rejected_items": [
+    {
+      "text": "Unavailable supporting documents may limit confidence in the sprint assessment.",
+      "refs": [
+        "step:documents",
+        "step:sprint"
+      ],
+      "reasons": [
+        "disallowed references ['step:documents', 'step:sprint']"
+      ]
+    },
+    {
+      "text": "Consider locating or restoring supporting documents before relying on the sprint assessment.",
+      "refs": [
+        "step:documents",
+        "step:sprint"
+      ],
+      "reasons": [
+        "disallowed references ['step:documents', 'step:sprint']"
+      ]
+    }
+  ],
+  "status": 503,
+  "response": {
+    "detail": {
+      "message": "Model output unavailable or invalid. Retry generation.",
+      "run_id": "9ffe29dc-74ae-420f-bcff-f139ebcfba40"
+    }
+  }
+}

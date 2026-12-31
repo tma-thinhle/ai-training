@@ -1,0 +1,2 @@
+{"at_utc": "2026-12-14T07:59:21.386723+00:00", "tool": "get_project_info", "status": "succeeded", "issue_keys": [], "arguments": {"project_key": "ALPHA"}}
+{"at_utc": "2026-12-14T07:59:21.387842+00:00", "tool": "get_project_info", "status": "failed", "issue_keys": [], "error_type": "ToolLimitError"}

@@ -1,0 +1,4164 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "model_sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+  "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "rankings_sha256": "a243b006ca59edd64a6a44d3dd3edd226ac21a8855d7e19d9edf4dc95a8dd2d7",
+  "questions_sha256": "c39cf20b5f882ce6c7226993a0c643d8314635e28d06684e6e09280188c21f86",
+  "candidate_k": 10,
+  "output_k": 5,
+  "max_pair_tokens": 512,
+  "onnxruntime": "1.32.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.5.5",
+  "device": "CPU",
+  "processor": "Intel64 Family 6 Model 165 Stepping 3, GenuineIntel",
+  "intra_op_threads": 4,
+  "summary": {
+    "cases": 40,
+    "required_spans": 103,
+    "dense_top_5": {
+      "cases_with_all_spans": 32,
+      "covered_spans": 94
+    },
+    "reranked_top_5": {
+      "cases_with_all_spans": 35,
+      "covered_spans": 97
+    },
+    "rescued": [
+      "LONG-NAT-04",
+      "LONG-NAT-12",
+      "LONG-NAT-16",
+      "LONG-NAT-24",
+      "LONG-NAT-40"
+    ],
+    "lost": [
+      "LONG-NAT-08",
+      "LONG-NAT-15"
+    ],
+    "timing_ms": {
+      "model_load": 258.6889,
+      "total_rerank": 66679.0014,
+      "p50": 1681.9137999999998,
+      "p95": 2062.9951
+    },
+    "truncated_pairs": 274
+  },
+  "cases": [
+    {
+      "case_id": "LONG-NAT-01",
+      "question": "The status page says everything's fine, but the incident check-in is 21 seconds behind. Can I still make changes with my extra access, and can I at least look up the incident?",
+      "rerank_ms": 1788.4687,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -4.677680969238281,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.461784839630127,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.566631317138672,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.406827449798584,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.478595733642578,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.927584648132324,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.978382110595703,
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.569233894348145,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.85200023651123,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.414517402648926,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7148,
+          "end_char": 7257,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7258,
+          "end_char": 7352,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7465,
+          "end_char": 7557,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7148,
+          "end_char": 7257,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7258,
+          "end_char": 7352,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 7465,
+          "end_char": 7557,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-02",
+      "question": "I had two tabs open and both tried to keep me signed in. The older one finally came back after the other tab had finished. Which sign-in should the browser hang on to, how long does it normally last, and can that process give me more projects?",
+      "rerank_ms": 1615.9527,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -4.280275344848633,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.79819393157959,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 6,
+          "score": -6.919094085693359,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 7,
+          "score": -7.893440246582031,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.435707092285156,
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.730719566345215,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.297245025634766,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.413407325744629,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.514029502868652,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.967981338500977,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2810,
+          "end_char": 2910,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2911,
+          "end_char": 3149,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2810,
+          "end_char": 2910,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2911,
+          "end_char": 3149,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-03",
+      "question": "We know it's the right person and we've already emailed them. They sent a screenshot showing a project they used to have. Are they back in now? What do I need to see before I mark the support ticket done?",
+      "rerank_ms": 1584.3193,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 9,
+          "score": -6.133373737335205,
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.757556915283203,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 1,
+          "score": -7.350034713745117,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.557043075561523,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.586923599243164,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.159509658813477,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.225898742675781,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.324176788330078,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 3,
+          "score": -10.192465782165527,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 6,
+          "score": -10.492425918579102,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 4754,
+          "end_char": 4935,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5394,
+          "end_char": 5502,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 4754,
+          "end_char": 4935,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5394,
+          "end_char": 5502,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-04",
+      "question": "I'm on call and need extra permissions to deal with a bad deploy. Who has to give me the go-ahead, and how long will I have them? Once I've put the old release back, the dashboard is green. What should I check before calling it done?",
+      "rerank_ms": 1631.2908,
+      "truncated_pairs": 9,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -6.803232669830322,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 6,
+          "score": -6.864780426025391,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.072251319885254,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.513919830322266,
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2"
+        },
+        {
+          "dense_rank": 2,
+          "score": -9.045892715454102,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.472734451293945,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.819714546203613,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.867775917053223,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.131378173828125,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.75589370727539,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5643,
+          "end_char": 5773,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": null
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 5643,
+          "end_char": 5773,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-05",
+      "question": "We already took a message, and now the sender has used the same ID with different data. Should the new copy win? If the system stops remembering that ID after a while, how long is that and where can I find out what really happened?",
+      "rerank_ms": 1600.4545,
+      "truncated_pairs": 5,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -4.377432346343994,
+          "doc_id": "LONG-A02",
+          "chunk_id": "35c350f0-a504-4bc3-974b-e539bf4f3a35"
+        },
+        {
+          "dense_rank": 4,
+          "score": -4.946208953857422,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 9,
+          "score": -5.725081920623779,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 8,
+          "score": -6.416464805603027,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 7,
+          "score": -6.987470626831055,
+          "doc_id": "LONG-A02",
+          "chunk_id": "17e6ce77-6bf6-4486-8e9a-3b3926625d3e"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.335048675537109,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.407948970794678,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.455355644226074,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 2,
+          "score": -7.903037071228027,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.11616325378418,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1504,
+          "end_char": 1703,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1237,
+          "end_char": 1323,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 2257,
+          "end_char": 2536,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1504,
+          "end_char": 1703,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 1237,
+          "end_char": 1323,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 2257,
+          "end_char": 2536,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-06",
+      "question": "We've been rerunning old messages and the oldest one has been waiting 19 minutes on the last four checks. I've got 300 more ready and the last lot only says uploaded. Can I keep going? If I stop, what do I keep and what needs to be true before I send another lot?",
+      "rerank_ms": 1772.4325,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -6.776259422302246,
+          "doc_id": "LONG-A02",
+          "chunk_id": "17e6ce77-6bf6-4486-8e9a-3b3926625d3e"
+        },
+        {
+          "dense_rank": 1,
+          "score": -7.287972450256348,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.091888427734375,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.200920104980469,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.009968757629395,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.089713096618652,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.618433952331543,
+          "doc_id": "LONG-A02",
+          "chunk_id": "35c350f0-a504-4bc3-974b-e539bf4f3a35"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.242443084716797,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 4,
+          "score": -10.306220054626465,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.575852394104004,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6359,
+          "end_char": 6472,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6473,
+          "end_char": 6558,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 4825,
+          "end_char": 4890,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6134,
+          "end_char": 6202,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6359,
+          "end_char": 6472,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6473,
+          "end_char": 6558,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 4825,
+          "end_char": 4890,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 6134,
+          "end_char": 6202,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-07",
+      "question": "The before and after screens have the same number of records. Is that enough to sign off on the rerun? If I need to spot-check it, can I just pick records I already know came through okay?",
+      "rerank_ms": 2266.1816,
+      "truncated_pairs": 3,
+      "scored_candidates": [
+        {
+          "dense_rank": 8,
+          "score": -5.152952194213867,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 2,
+          "score": -5.194303512573242,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.650996685028076,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 3,
+          "score": -5.654511451721191,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.675396919250488,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 7,
+          "score": -7.47097635269165,
+          "doc_id": "LONG-A04",
+          "chunk_id": "3dc32b6e-f2cd-4a83-9c02-f1dab4031609"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.669079780578613,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.72585678100586,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.832088470458984,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.630508422851562,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 7881,
+          "end_char": 8247,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 8248,
+          "end_char": 8399,
+          "first_covered_at": 3
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 7881,
+          "end_char": 8247,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 8248,
+          "end_char": 8399,
+          "first_covered_at": 4
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-08",
+      "question": "The system took the file with the old messages and also said yes to putting the last release back. My lead wants to close both tickets. What would actually tell us each job is finished?",
+      "rerank_ms": 1787.9408,
+      "truncated_pairs": 5,
+      "scored_candidates": [
+        {
+          "dense_rank": 9,
+          "score": -7.884771823883057,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.236093521118164,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.254693031311035,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.508620262145996,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.939598083496094,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.965017318725586,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.284153938293457,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 1,
+          "score": -10.449162483215332,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 2,
+          "score": -10.51893424987793,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.546098709106445,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 5838,
+          "end_char": 6003,
+          "first_covered_at": 5
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": 4
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A02",
+          "start_char": 5838,
+          "end_char": 6003,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-09",
+      "question": "It's been 19 hours since the customer file went live. The team is keeping it for a case and support just emailed the link again. Can the customer open it now, and can the overnight job still wipe it because it was on the earlier to-delete list?",
+      "rerank_ms": 1960.0505,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 6,
+          "score": -4.23065710067749,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 1,
+          "score": -6.022656440734863,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.355935573577881,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 8,
+          "score": -7.754147529602051,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.990754127502441,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.6316556930542,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.650116920471191,
+          "doc_id": "LONG-A03",
+          "chunk_id": "27c6dc93-fbc6-4242-ac64-a652cbe3ddbd"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.703303337097168,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.039436340332031,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.074074745178223,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4909,
+          "end_char": 4996,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7088,
+          "end_char": 7208,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7483,
+          "end_char": 7681,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4909,
+          "end_char": 4996,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7088,
+          "end_char": 7208,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 7483,
+          "end_char": 7681,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-10",
+      "question": "I've got three failed export jobs. One never made a file, another made it but didn't tell the customer, and the last couldn't clean up. Where should I pick up each job? I'm worried about making duplicate files.",
+      "rerank_ms": 1263.9939,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 3,
+          "score": -0.5720250010490417,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 1,
+          "score": -2.1222012042999268,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 2,
+          "score": -2.897935628890991,
+          "doc_id": "LONG-A03",
+          "chunk_id": "27c6dc93-fbc6-4242-ac64-a652cbe3ddbd"
+        },
+        {
+          "dense_rank": 4,
+          "score": -4.904335975646973,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 5,
+          "score": -5.536023139953613,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.329545021057129,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.36893367767334,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.15262508392334,
+          "doc_id": "LONG-A02",
+          "chunk_id": "35c350f0-a504-4bc3-974b-e539bf4f3a35"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.21303939819336,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.272860527038574,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9436,
+          "end_char": 9673,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9724,
+          "end_char": 9827,
+          "first_covered_at": 3
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9436,
+          "end_char": 9673,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 9724,
+          "end_char": 9827,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-11",
+      "question": "The downloaded file has the right fingerprint and all the groups we expected. Can I tell the customer that it also contains the right subset of their data, or do I need to check something else?",
+      "rerank_ms": 1469.7513,
+      "truncated_pairs": 5,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -6.736785411834717,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.03828239440918,
+          "doc_id": "LONG-A04",
+          "chunk_id": "3dc32b6e-f2cd-4a83-9c02-f1dab4031609"
+        },
+        {
+          "dense_rank": 2,
+          "score": -9.879766464233398,
+          "doc_id": "LONG-A03",
+          "chunk_id": "27c6dc93-fbc6-4242-ac64-a652cbe3ddbd"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.98583698272705,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.200889587402344,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 6,
+          "score": -10.368354797363281,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.560842514038086,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 3,
+          "score": -10.763134956359863,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        },
+        {
+          "dense_rank": 4,
+          "score": -10.789032936096191,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.797796249389648,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3239,
+          "end_char": 3419,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3420,
+          "end_char": 3494,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3239,
+          "end_char": 3419,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 3420,
+          "end_char": 3494,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-12",
+      "question": "I'm trying to explain three different deadlines to support. How long does a normal sign-in last when it's issued or renewed, how long can a recipient open a file once it's made available, and how long do we keep it before it can be removed? What if nobody has confirmed they got the file?",
+      "rerank_ms": 1029.4522,
+      "truncated_pairs": 9,
+      "scored_candidates": [
+        {
+          "dense_rank": 10,
+          "score": -3.976858615875244,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.218878269195557,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 1,
+          "score": -7.922797203063965,
+          "doc_id": "LONG-A03",
+          "chunk_id": "c762ba57-d8c6-423b-9373-a9a4a53b0694"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.213981628417969,
+          "doc_id": "LONG-A01",
+          "chunk_id": "15b05a30-f362-44f1-b764-5c497c5c77c2"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.48763370513916,
+          "doc_id": "LONG-A03",
+          "chunk_id": "f44759a9-8fe1-47d5-8966-00c7af20c2c6"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.752716064453125,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.964136123657227,
+          "doc_id": "LONG-A02",
+          "chunk_id": "35c350f0-a504-4bc3-974b-e539bf4f3a35"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.433443069458008,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.461684226989746,
+          "doc_id": "LONG-A03",
+          "chunk_id": "27c6dc93-fbc6-4242-ac64-a652cbe3ddbd"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.50059700012207,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6565,
+          "end_char": 6645,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6717,
+          "end_char": 6836,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 2686,
+          "end_char": 2809,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 4643,
+          "end_char": 4717,
+          "first_covered_at": 5
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6565,
+          "end_char": 6645,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-A03",
+          "start_char": 6717,
+          "end_char": 6836,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-13",
+      "question": "We're trying a new release on a few users. A lot of the red responses were people who were supposed to be blocked. We were 2.1 points worse than the old release on bad results in one five-minute check. Is that enough to go back yet, and which errors count?",
+      "rerank_ms": 1202.4362,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 9,
+          "score": -6.485736846923828,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 4,
+          "score": -7.403013229370117,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.6427998542785645,
+          "doc_id": "LONG-A04",
+          "chunk_id": "3dc32b6e-f2cd-4a83-9c02-f1dab4031609"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.406041145324707,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.562044143676758,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.602659225463867,
+          "doc_id": "LONG-A02",
+          "chunk_id": "3a07a31c-7591-4814-b582-8fd5531bae64"
+        },
+        {
+          "dense_rank": 1,
+          "score": -8.71495532989502,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.448994636535645,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.576619148254395,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.94768238067627,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6664,
+          "end_char": 6822,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6823,
+          "end_char": 6959,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6664,
+          "end_char": 6822,
+          "first_covered_at": 5
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 6823,
+          "end_char": 6959,
+          "first_covered_at": 5
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-14",
+      "question": "We told the service to go back and one machine restarted. A few machines aren't answering, so someone suggested leaving them off the report and just swapping the app back while keeping the new settings. Can we sign off on that, and what do we need to see first?",
+      "rerank_ms": 1877.0387,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 4,
+          "score": -5.460005283355713,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 7,
+          "score": -5.770646572113037,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.703021049499512,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 1,
+          "score": -6.978260040283203,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 9,
+          "score": -7.388749122619629,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.620372772216797,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.010794639587402,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.084243774414062,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.194748878479004,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.290410041809082,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 7875,
+          "end_char": 7938,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8225,
+          "end_char": 8453,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 7875,
+          "end_char": 7938,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8225,
+          "end_char": 8453,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 8639,
+          "end_char": 8779,
+          "first_covered_at": 4
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-15",
+      "question": "The branch is green, but CI ran with a different set of settings, and the old version can't read a field the new one writes. What exactly should I pin down and prove before approving this deploy?",
+      "rerank_ms": 2062.9951,
+      "truncated_pairs": 4,
+      "scored_candidates": [
+        {
+          "dense_rank": 4,
+          "score": -6.553645133972168,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 9,
+          "score": -7.243987083435059,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.4785895347595215,
+          "doc_id": "LONG-A04",
+          "chunk_id": "3dc32b6e-f2cd-4a83-9c02-f1dab4031609"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.772232532501221,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.15388298034668,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 2,
+          "score": -9.704010009765625,
+          "doc_id": "LONG-A04",
+          "chunk_id": "c1418ae7-edd7-4b2d-919b-5a9927f86022"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.22104263305664,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 5,
+          "score": -10.695494651794434,
+          "doc_id": "LONG-A03",
+          "chunk_id": "754be514-4a6c-4ae1-8f47-9f92de13de30"
+        },
+        {
+          "dense_rank": 1,
+          "score": -10.705312728881836,
+          "doc_id": "LONG-A04",
+          "chunk_id": "eada1857-2043-4599-87c6-4c1084a5cbf4"
+        },
+        {
+          "dense_rank": 6,
+          "score": -10.922270774841309,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 722,
+          "end_char": 911,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 3173,
+          "end_char": 3385,
+          "first_covered_at": 3
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 722,
+          "end_char": 911,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 3173,
+          "end_char": 3385,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-16",
+      "question": "The request from someone who shouldn't have access just spun until it timed out. After logins started working again, my own read worked. Can I mark the access check and recovery as passed, or what else should I see?",
+      "rerank_ms": 2024.0552,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 10,
+          "score": -4.5569000244140625,
+          "doc_id": "LONG-A04",
+          "chunk_id": "3dc32b6e-f2cd-4a83-9c02-f1dab4031609"
+        },
+        {
+          "dense_rank": 7,
+          "score": -5.126891613006592,
+          "doc_id": "LONG-A01",
+          "chunk_id": "a22def59-e24a-4f86-8f9e-79c6c636e9da"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.243061065673828,
+          "doc_id": "LONG-A04",
+          "chunk_id": "56d2e581-53bf-4d52-8cd3-d1227168f971"
+        },
+        {
+          "dense_rank": 2,
+          "score": -5.3122358322143555,
+          "doc_id": "LONG-A01",
+          "chunk_id": "622b6f80-a2c7-4442-bb7a-44f7e509a737"
+        },
+        {
+          "dense_rank": 4,
+          "score": -5.6779303550720215,
+          "doc_id": "LONG-A01",
+          "chunk_id": "ba52a097-c417-4fb6-b4bf-beefd681ebbf"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.272439479827881,
+          "doc_id": "LONG-A02",
+          "chunk_id": "abca20e3-fb14-45b7-adfd-cbead5fd8935"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.4656171798706055,
+          "doc_id": "LONG-A01",
+          "chunk_id": "61b8cb30-c6b3-4b92-be8b-b3aaac7f2c7d"
+        },
+        {
+          "dense_rank": 8,
+          "score": -7.475458145141602,
+          "doc_id": "LONG-A04",
+          "chunk_id": "38aeb60e-81ba-45e4-918e-adb4efef9de3"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.563714981079102,
+          "doc_id": "LONG-A03",
+          "chunk_id": "816b5354-fb5d-44c3-a1bd-f160769ecf3e"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.712854385375977,
+          "doc_id": "LONG-A02",
+          "chunk_id": "6f6caf3b-6595-4435-aa6d-9faa3ab5adab"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 2895,
+          "end_char": 3107,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 8459,
+          "end_char": 8650,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-A04",
+          "start_char": 2895,
+          "end_char": 3107,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-A01",
+          "start_char": 8459,
+          "end_char": 8650,
+          "first_covered_at": 4
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-17",
+      "question": "The box arrived and was scanned at 09:00. A picture of the seal showed up five minutes later, and the person on the receiving desk clicked accept at 09:12. What do we need on file, who has to accept it, and which time do we use for when it became their responsibility?",
+      "rerank_ms": 1681.0953,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -4.67383337020874,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 2,
+          "score": -5.609891414642334,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.694462299346924,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.7295989990234375,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.647491455078125,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.651121139526367,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.511014938354492,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.699202537536621,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.98330020904541,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.3475980758667,
+          "doc_id": "LONG-B02",
+          "chunk_id": "e9ba4d8d-ee33-424b-b764-73225d28c3d4"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 7414,
+          "end_char": 7500,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 7414,
+          "end_char": 7500,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-18",
+      "question": "A handheld that was offline is back on Wi-Fi and has three weeks of old scans. What should it send back, how long do the already accepted ones stay on it, and what if it sends the same scan number with different details?",
+      "rerank_ms": 1860.1544,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": 0.018099548295140266,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.402426719665527,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.536229610443115,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 3,
+          "score": -6.556034564971924,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 7,
+          "score": -7.655444145202637,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.215127944946289,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.458613395690918,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.513965606689453,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.62459659576416,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.510494232177734,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 2635,
+          "end_char": 2841,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4623,
+          "end_char": 4844,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3376,
+          "end_char": 3446,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 2635,
+          "end_char": 2841,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4623,
+          "end_char": 4844,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3376,
+          "end_char": 3446,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-19",
+      "question": "The handheld's online and says there's nothing left to send, but the warehouse screen says the box is still waiting for a scan from earlier. Can I fix it by editing who has the box? What should I look at to tell what's actually reached the warehouse?",
+      "rerank_ms": 1640.3189,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 3,
+          "score": -2.487049102783203,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 1,
+          "score": -4.921716213226318,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 2,
+          "score": -6.466336727142334,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.602286338806152,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 7,
+          "score": -6.998065948486328,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 6,
+          "score": -6.999520778656006,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 9,
+          "score": -7.404153823852539,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.96645736694336,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.133407592773438,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.950553894042969,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4177,
+          "end_char": 4357,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 5155,
+          "end_char": 5330,
+          "first_covered_at": 3
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 4177,
+          "end_char": 4357,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 5155,
+          "end_char": 5330,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-20",
+      "question": "We can see a scan at the receiving desk, and the customer got an email saying their new address was approved. Does that mean the warehouse has taken responsibility and the parcel is already going to the new place? What is still missing for each?",
+      "rerank_ms": 1717.6507,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 7,
+          "score": -1.916134238243103,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 1,
+          "score": -2.3919761180877686,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 2,
+          "score": -2.5554144382476807,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 6,
+          "score": -2.705448627471924,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 8,
+          "score": -2.900810956954956,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 5,
+          "score": -3.855985641479492,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 10,
+          "score": -4.492768287658691,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 3,
+          "score": -5.51371955871582,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -5.7320556640625,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 9,
+          "score": -7.787317752838135,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7976,
+          "end_char": 8148,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 9646,
+          "end_char": 9735,
+          "first_covered_at": 5
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6509,
+          "end_char": 6610,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 6958,
+          "end_char": 7045,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7976,
+          "end_char": 8148,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 9646,
+          "end_char": 9735,
+          "first_covered_at": null
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-21",
+      "question": "The supplier has switched an item from singles to cases. The file went through, but nobody's checked how those sizes convert. Can it show up in the live catalog now, and what would let us put the corrected item live later?",
+      "rerank_ms": 1682.7323,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -1.053005337715149,
+          "doc_id": "LONG-B02",
+          "chunk_id": "623e2cd3-0d46-432d-a01f-dce807606087"
+        },
+        {
+          "dense_rank": 3,
+          "score": -2.1222116947174072,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -2.4664530754089355,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ee53157c-6ec3-49da-94c4-6d3c788647c2"
+        },
+        {
+          "dense_rank": 2,
+          "score": -5.06505012512207,
+          "doc_id": "LONG-B02",
+          "chunk_id": "e9ba4d8d-ee33-424b-b764-73225d28c3d4"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.380504608154297,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.363716125488281,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.524269104003906,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.651948928833008,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.719000816345215,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ec15681c-213c-486b-adc2-0794569559b9"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.23058032989502,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 3174,
+          "end_char": 3295,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 4640,
+          "end_char": 4747,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6770,
+          "end_char": 6885,
+          "first_covered_at": 4
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 3174,
+          "end_char": 3295,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 4640,
+          "end_char": 4747,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6770,
+          "end_char": 6885,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-22",
+      "question": "We sent the exact same fixed supplier file three times. Does that count as seeing the fix on two occasions? What has to agree across them, and what if next time the file has the same name but different data inside?",
+      "rerank_ms": 1575.4129,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 3,
+          "score": -5.355838775634766,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ee53157c-6ec3-49da-94c4-6d3c788647c2"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.374077796936035,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 5,
+          "score": -5.443088054656982,
+          "doc_id": "LONG-B02",
+          "chunk_id": "623e2cd3-0d46-432d-a01f-dce807606087"
+        },
+        {
+          "dense_rank": 2,
+          "score": -7.107455730438232,
+          "doc_id": "LONG-B02",
+          "chunk_id": "e9ba4d8d-ee33-424b-b764-73225d28c3d4"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.099771499633789,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.304157257080078,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.608261108398438,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 6,
+          "score": -10.193340301513672,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.859472274780273,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.879566192626953,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ec15681c-213c-486b-adc2-0794569559b9"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 874,
+          "end_char": 951,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6528,
+          "end_char": 6769,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 874,
+          "end_char": 951,
+          "first_covered_at": 4
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-23",
+      "question": "The new product list finished building but the warehouse is still seeing the old one. Does that mean the build failed? We also tried switching back once and got an OK. How do I tell which version people are actually seeing?",
+      "rerank_ms": 1815.8222,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": 0.984164297580719,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ee53157c-6ec3-49da-94c4-6d3c788647c2"
+        },
+        {
+          "dense_rank": 3,
+          "score": -3.57246732711792,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ec15681c-213c-486b-adc2-0794569559b9"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.338509559631348,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -5.423329830169678,
+          "doc_id": "LONG-B02",
+          "chunk_id": "623e2cd3-0d46-432d-a01f-dce807606087"
+        },
+        {
+          "dense_rank": 9,
+          "score": -5.50717830657959,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 8,
+          "score": -6.154946327209473,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 6,
+          "score": -6.791158676147461,
+          "doc_id": "LONG-B02",
+          "chunk_id": "e9ba4d8d-ee33-424b-b764-73225d28c3d4"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.055744171142578,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.229008674621582,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.445684432983398,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 7188,
+          "end_char": 7525,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 8818,
+          "end_char": 9021,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 7188,
+          "end_char": 7525,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 8818,
+          "end_char": 9021,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-24",
+      "question": "Our dashboard treats a supplier sending the same file again and a handheld resending an old scan as two new pieces of proof. Is that right? For each one, what should we use to tell genuinely new data from a retry?",
+      "rerank_ms": 1679.2907,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 8,
+          "score": -2.717784881591797,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ee53157c-6ec3-49da-94c4-6d3c788647c2"
+        },
+        {
+          "dense_rank": 2,
+          "score": -2.8144030570983887,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 5,
+          "score": -4.117307662963867,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 10,
+          "score": -5.732217788696289,
+          "doc_id": "LONG-B02",
+          "chunk_id": "623e2cd3-0d46-432d-a01f-dce807606087"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.87385368347168,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 4,
+          "score": -6.45308780670166,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 9,
+          "score": -7.80121374130249,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.621170997619629,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 6,
+          "score": -8.772385597229004,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.844624519348145,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6653,
+          "end_char": 6769,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3107,
+          "end_char": 3375,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 6653,
+          "end_char": 6769,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B01",
+          "start_char": 3107,
+          "end_char": 3375,
+          "first_covered_at": 5
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-25",
+      "question": "The app alert hasn't gone through in ten minutes. Texting is still working, but this customer never agreed to texts. Can I text them during the outage? When is texting allowed, and would it move the parcel into another status?",
+      "rerank_ms": 1843.8352,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -2.8673439025878906,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 2,
+          "score": -5.742214679718018,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 3,
+          "score": -6.107739448547363,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 5,
+          "score": -6.582382678985596,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 7,
+          "score": -6.646978378295898,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 8,
+          "score": -6.848798751831055,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 4,
+          "score": -7.007395267486572,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.972606658935547,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.509589195251465,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.771051406860352,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4699,
+          "end_char": 4803,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4926,
+          "end_char": 5037,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 5157,
+          "end_char": 5269,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4699,
+          "end_char": 4803,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 4926,
+          "end_char": 5037,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 5157,
+          "end_char": 5269,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-26",
+      "question": "I opened the customer's address change when the parcel was still editable. While I was waiting for someone to approve it, dispatch locked the parcel. Can I use the screen I already had open to go ahead, or what happens now?",
+      "rerank_ms": 1934.6907,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": 2.7090115547180176,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 1,
+          "score": 1.4784002304077148,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 4,
+          "score": -0.2192053198814392,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 6,
+          "score": -1.0275617837905884,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 7,
+          "score": -2.505801200866699,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 3,
+          "score": -2.6564955711364746,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 5,
+          "score": -4.373371124267578,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 10,
+          "score": -4.464691638946533,
+          "doc_id": "LONG-B01",
+          "chunk_id": "dcb43b45-68ea-4f01-b12b-07b2b62b4c28"
+        },
+        {
+          "dense_rank": 8,
+          "score": -5.368724822998047,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 9,
+          "score": -6.138012886047363,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7040,
+          "end_char": 7129,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7335,
+          "end_char": 7417,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8978,
+          "end_char": 9174,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7040,
+          "end_char": 7129,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 7335,
+          "end_char": 7417,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8978,
+          "end_char": 9174,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-27",
+      "question": "The courier already said yes to the corrected address, but our screen still shows the old one because saving failed. Should I try submitting the same address with a different spelling, or where do I pick up and what should I look at first?",
+      "rerank_ms": 1944.3908,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": 0.6553235650062561,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 1,
+          "score": -1.7567565441131592,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 7,
+          "score": -2.205397605895996,
+          "doc_id": "LONG-B01",
+          "chunk_id": "2d3e76f9-8715-459c-a44f-381d2c4d5363"
+        },
+        {
+          "dense_rank": 6,
+          "score": -2.831394672393799,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 9,
+          "score": -4.07489013671875,
+          "doc_id": "LONG-B02",
+          "chunk_id": "a347d127-b4e9-4fe7-bf50-f20d09f30fa5"
+        },
+        {
+          "dense_rank": 5,
+          "score": -4.270517826080322,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 4,
+          "score": -4.774284362792969,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        },
+        {
+          "dense_rank": 8,
+          "score": -6.16221809387207,
+          "doc_id": "LONG-B01",
+          "chunk_id": "4ff7ac07-9a0a-4303-b9e3-b2eebff2fb73"
+        },
+        {
+          "dense_rank": 3,
+          "score": -6.279941558837891,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.492400169372559,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8505,
+          "end_char": 8810,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 8505,
+          "end_char": 8810,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-28",
+      "question": "If I change who gets a parcel message, does that give them access to the project? And can a supplier get another project's items in by putting that project in the upload? Where do the permissions actually come from in each case?",
+      "rerank_ms": 2175.5006,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": 1.5835306644439697,
+          "doc_id": "LONG-B03",
+          "chunk_id": "133511d0-656a-4969-a8bb-e79c9ffbaa69"
+        },
+        {
+          "dense_rank": 10,
+          "score": -1.5985071659088135,
+          "doc_id": "LONG-B02",
+          "chunk_id": "ee53157c-6ec3-49da-94c4-6d3c788647c2"
+        },
+        {
+          "dense_rank": 6,
+          "score": -2.259282350540161,
+          "doc_id": "LONG-B03",
+          "chunk_id": "9d7a0d46-6589-474e-a5f2-1268292b19f6"
+        },
+        {
+          "dense_rank": 7,
+          "score": -2.464613914489746,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e2f0da3d-7b2e-41fc-b765-799d688968ab"
+        },
+        {
+          "dense_rank": 4,
+          "score": -2.982304096221924,
+          "doc_id": "LONG-B02",
+          "chunk_id": "e9ba4d8d-ee33-424b-b764-73225d28c3d4"
+        },
+        {
+          "dense_rank": 9,
+          "score": -3.243177652359009,
+          "doc_id": "LONG-B02",
+          "chunk_id": "623e2cd3-0d46-432d-a01f-dce807606087"
+        },
+        {
+          "dense_rank": 3,
+          "score": -3.3549275398254395,
+          "doc_id": "LONG-B03",
+          "chunk_id": "85676684-1c7f-4e29-92c7-72ff8f2c808d"
+        },
+        {
+          "dense_rank": 8,
+          "score": -3.86751389503479,
+          "doc_id": "LONG-B01",
+          "chunk_id": "85e4e3bb-5bd1-4d38-92de-b09feda684a5"
+        },
+        {
+          "dense_rank": 5,
+          "score": -3.8799118995666504,
+          "doc_id": "LONG-B01",
+          "chunk_id": "0e5c0f96-31d7-417d-897b-54f80cd7ff08"
+        },
+        {
+          "dense_rank": 2,
+          "score": -4.954026222229004,
+          "doc_id": "LONG-B03",
+          "chunk_id": "e4f46276-30de-450d-a88b-f3f145bd84fa"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 1441,
+          "end_char": 1602,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 1207,
+          "end_char": 1441,
+          "first_covered_at": 4
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-B03",
+          "start_char": 1441,
+          "end_char": 1602,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-B02",
+          "start_char": 1207,
+          "end_char": 1441,
+          "first_covered_at": 5
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-29",
+      "question": "The person using the test machine hasn't checked in for 26 minutes, but the machine itself is up. Can I hand it to the next person now, or what do I need to see before it's free?",
+      "rerank_ms": 1348.2755,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 3,
+          "score": -8.502073287963867,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 5,
+          "score": -8.623641014099121,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.704084396362305,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.758621215820312,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.204933166503906,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.555070877075195,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.897293090820312,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 1,
+          "score": -10.23178482055664,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.299955368041992,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.718520164489746,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5024,
+          "end_char": 5180,
+          "first_covered_at": 5
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 6440,
+          "end_char": 6627,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5024,
+          "end_char": 5180,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 6440,
+          "end_char": 6627,
+          "first_covered_at": 4
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "first_covered_at": 4
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-30",
+      "question": "We passed the checks last time with this same test setup, but we're starting it with a different image now. The machine says it's fine. Can I use the old sign-off, and what gets redone when the image changes?",
+      "rerank_ms": 1470.758,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -4.231196403503418,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 4,
+          "score": -4.430337905883789,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 5,
+          "score": -6.582925319671631,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 8,
+          "score": -7.2180938720703125,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 7,
+          "score": -7.30501651763916,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.588332176208496,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.030660629272461,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.07337760925293,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.1304931640625,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.291921615600586,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 4143,
+          "end_char": 4241,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 2734,
+          "end_char": 2818,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 4143,
+          "end_char": 4241,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 2734,
+          "end_char": 2818,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-31",
+      "question": "Someone else took over the test machine after I checked it back in. My old tab still opens and lets me try changing the job. Should that work? How does the server tell my old session from the person who has it now?",
+      "rerank_ms": 1160.2227,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -3.7090399265289307,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 1,
+          "score": -5.2770280838012695,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 10,
+          "score": -7.4070916175842285,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.641751289367676,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 8,
+          "score": -7.852952480316162,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.951259613037109,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.134671211242676,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.109920501708984,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.291954040527344,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.019781112670898,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5493,
+          "end_char": 5796,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7185,
+          "end_char": 7281,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 5493,
+          "end_char": 5796,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7185,
+          "end_char": 7281,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-32",
+      "question": "I hit Stop on my training job. Is the machine free for my teammate now, and do the credits we set aside for the job instantly become free too? What needs to happen for each?",
+      "rerank_ms": 1306.912,
+      "truncated_pairs": 6,
+      "scored_candidates": [
+        {
+          "dense_rank": 3,
+          "score": -9.527288436889648,
+          "doc_id": "LONG-G02",
+          "chunk_id": "608347e5-bb74-43a2-b2de-84c0a7aecbe2"
+        },
+        {
+          "dense_rank": 5,
+          "score": -10.020379066467285,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.088685035705566,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 4,
+          "score": -10.336499214172363,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.793932914733887,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 2,
+          "score": -10.97018051147461,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 6,
+          "score": -10.984938621520996,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 10,
+          "score": -11.075180053710938,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 1,
+          "score": -11.290369033813477,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 7,
+          "score": -11.412858009338379,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "first_covered_at": null
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 7415,
+          "end_char": 7541,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "first_covered_at": 3
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-33",
+      "question": "We've got 2,000 credits. 900 are already used and another 550 are set aside for jobs we haven't settled yet. Can I start one more? What happens to jobs already running, and when do I stop counting the credits I set aside?",
+      "rerank_ms": 1880.9188,
+      "truncated_pairs": 9,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -5.833418846130371,
+          "doc_id": "LONG-G02",
+          "chunk_id": "608347e5-bb74-43a2-b2de-84c0a7aecbe2"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.623568534851074,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.424639701843262,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 2,
+          "score": -8.923194885253906,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.356790542602539,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.554931640625,
+          "doc_id": "LONG-G02",
+          "chunk_id": "19d99d32-b123-4b9d-b6f1-95476d804bd5"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.673544883728027,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.758115768432617,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.87952995300293,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.032265663146973,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9125,
+          "end_char": 9262,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3193,
+          "end_char": 3291,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3690,
+          "end_char": 3780,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "first_covered_at": 3
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9125,
+          "end_char": 9262,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3193,
+          "end_char": 3291,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 3690,
+          "end_char": 3780,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 9263,
+          "end_char": 9388,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-34",
+      "question": "I need to fix a training usage number. The reporting period was closed 74 hours ago, but the missing number only came in today. Am I still in time? If I'm late, how can I fix it and keep the original record straight?",
+      "rerank_ms": 1692.8735,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -2.220242977142334,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 1,
+          "score": -4.383108139038086,
+          "doc_id": "LONG-G02",
+          "chunk_id": "19d99d32-b123-4b9d-b6f1-95476d804bd5"
+        },
+        {
+          "dense_rank": 6,
+          "score": -6.291538238525391,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 4,
+          "score": -7.091276168823242,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.595260143280029,
+          "doc_id": "LONG-G02",
+          "chunk_id": "608347e5-bb74-43a2-b2de-84c0a7aecbe2"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.064692497253418,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 3,
+          "score": -9.464719772338867,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        },
+        {
+          "dense_rank": 9,
+          "score": -9.641539573669434,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.188159942626953,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.567408561706543,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 7138,
+          "end_char": 7342,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 8088,
+          "end_char": 8302,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 7138,
+          "end_char": 7342,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 8088,
+          "end_char": 8302,
+          "first_covered_at": 2
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-35",
+      "question": "The usage meter sent me two identical copies for one time slot, then another for the same slot with different numbers. A different slot never came through. How should I count all that? Is it safe to put zero in the gap?",
+      "rerank_ms": 2039.8993,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -7.341831684112549,
+          "doc_id": "LONG-G02",
+          "chunk_id": "19d99d32-b123-4b9d-b6f1-95476d804bd5"
+        },
+        {
+          "dense_rank": 1,
+          "score": -7.684003829956055,
+          "doc_id": "LONG-G02",
+          "chunk_id": "608347e5-bb74-43a2-b2de-84c0a7aecbe2"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.205554962158203,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.707486152648926,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.87916374206543,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 5,
+          "score": -10.29481029510498,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.702008247375488,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 8,
+          "score": -10.836761474609375,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.933845520019531,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.95998477935791,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5225,
+          "end_char": 5470,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5697,
+          "end_char": 5852,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5225,
+          "end_char": 5470,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 5697,
+          "end_char": 5852,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-36",
+      "question": "I'm trying to rerun an old experiment. I've got today's usage total and the latest backup, but I'm not sure they're the ones the team had back then. What should I look up to get the original numbers and files?",
+      "rerank_ms": 1464.8103,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -7.1799445152282715,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 3,
+          "score": -7.317149639129639,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 7,
+          "score": -7.354611873626709,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 8,
+          "score": -7.921152114868164,
+          "doc_id": "LONG-G02",
+          "chunk_id": "bde1b2ea-43b3-492f-b87f-ec9db388ee5d"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.086435317993164,
+          "doc_id": "LONG-G02",
+          "chunk_id": "608347e5-bb74-43a2-b2de-84c0a7aecbe2"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.164316177368164,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 1,
+          "score": -8.271411895751953,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 6,
+          "score": -9.024407386779785,
+          "doc_id": "LONG-G02",
+          "chunk_id": "19d99d32-b123-4b9d-b6f1-95476d804bd5"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.613654136657715,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.630239486694336,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 6655,
+          "end_char": 6874,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 9106,
+          "end_char": 9348,
+          "first_covered_at": null
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G02",
+          "start_char": 6655,
+          "end_char": 6874,
+          "first_covered_at": null
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 9106,
+          "end_char": 9348,
+          "first_covered_at": null
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-37",
+      "question": "The restore copied everything, at least according to the file count. Then I noticed one of the expected files was replaced by something else. What has to pass before we hand over the restored data, and does someone still need to approve where it goes?",
+      "rerank_ms": 1710.1462,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -0.44347941875457764,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 5,
+          "score": -3.3307418823242188,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 2,
+          "score": -3.7130188941955566,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 6,
+          "score": -5.456481456756592,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 9,
+          "score": -5.631962776184082,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 3,
+          "score": -5.98718786239624,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 4,
+          "score": -7.800009727478027,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.395020484924316,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 7,
+          "score": -8.756037712097168,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.206307411193848,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6655,
+          "end_char": 6779,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7631,
+          "end_char": 7833,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8101,
+          "end_char": 8204,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6655,
+          "end_char": 6779,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7631,
+          "end_char": 7833,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8101,
+          "end_char": 8204,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-38",
+      "question": "I finally got the email saying my restore is ready, 97 hours after I opened the request. Does the email give me more time? If the request expired, is the backup gone too, and how do I carry on?",
+      "rerank_ms": 1362.0576,
+      "truncated_pairs": 9,
+      "scored_candidates": [
+        {
+          "dense_rank": 1,
+          "score": -3.1408023834228516,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 2,
+          "score": -7.633605003356934,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.7077956199646,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.134376525878906,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.491411209106445,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 5,
+          "score": -9.620230674743652,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 8,
+          "score": -9.89265251159668,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 7,
+          "score": -9.971076965332031,
+          "doc_id": "LONG-G02",
+          "chunk_id": "19d99d32-b123-4b9d-b6f1-95476d804bd5"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.501423835754395,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 10,
+          "score": -10.779834747314453,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3220,
+          "end_char": 3479,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3719,
+          "end_char": 3851,
+          "first_covered_at": 1
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3220,
+          "end_char": 3479,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 3719,
+          "end_char": 3851,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-39",
+      "question": "We got back the exact table we had before. Can I take that as approval to use it for a new study and move it into a workspace that now sits under a different project? What does the successful restore actually tell me?",
+      "rerank_ms": 1438.8747,
+      "truncated_pairs": 8,
+      "scored_candidates": [
+        {
+          "dense_rank": 2,
+          "score": -3.715087890625,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 3,
+          "score": -3.820148468017578,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 1,
+          "score": -6.290359020233154,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 5,
+          "score": -7.338958740234375,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.6641621589660645,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 8,
+          "score": -8.684351921081543,
+          "doc_id": "LONG-G02",
+          "chunk_id": "cb295205-f4f0-43d8-b506-ca786ec0ed5b"
+        },
+        {
+          "dense_rank": 9,
+          "score": -8.706080436706543,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 4,
+          "score": -8.715813636779785,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 10,
+          "score": -9.5924711227417,
+          "doc_id": "LONG-G01",
+          "chunk_id": "cac8d7c5-2632-4df9-ac71-59c7fcbcc04b"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.410670280456543,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7330,
+          "end_char": 7470,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "first_covered_at": 2
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 7330,
+          "end_char": 7470,
+          "first_covered_at": 1
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "first_covered_at": 1
+        }
+      ]
+    },
+    {
+      "case_id": "LONG-NAT-40",
+      "question": "I've got an old green check for a restore and another old green check for a test machine. Before I use those checks to hand over today's restored files or book this machine, what has to match what I'm doing today?",
+      "rerank_ms": 1315.5441,
+      "truncated_pairs": 7,
+      "scored_candidates": [
+        {
+          "dense_rank": 8,
+          "score": -3.7613062858581543,
+          "doc_id": "LONG-G01",
+          "chunk_id": "aaaf60b7-5559-4e0a-9768-a6e5d3163d2e"
+        },
+        {
+          "dense_rank": 5,
+          "score": -5.331878185272217,
+          "doc_id": "LONG-G01",
+          "chunk_id": "daf47e3c-2f18-440a-90c0-83ebbd9b7d54"
+        },
+        {
+          "dense_rank": 2,
+          "score": -7.37720251083374,
+          "doc_id": "LONG-G03",
+          "chunk_id": "63f3189f-4805-489b-b40f-22f3ab4b9065"
+        },
+        {
+          "dense_rank": 6,
+          "score": -7.985229015350342,
+          "doc_id": "LONG-G03",
+          "chunk_id": "c06369ec-4243-4e36-bd60-cd4cd6e30a57"
+        },
+        {
+          "dense_rank": 10,
+          "score": -8.219673156738281,
+          "doc_id": "LONG-G01",
+          "chunk_id": "20bb0467-9d67-4680-a8e8-02371b933f54"
+        },
+        {
+          "dense_rank": 3,
+          "score": -8.771530151367188,
+          "doc_id": "LONG-G03",
+          "chunk_id": "b21f7dd7-953d-4df2-805e-efd2da9afefc"
+        },
+        {
+          "dense_rank": 1,
+          "score": -9.203624725341797,
+          "doc_id": "LONG-G03",
+          "chunk_id": "7401a982-e423-4d93-93ae-b8bc3cbe0cf8"
+        },
+        {
+          "dense_rank": 4,
+          "score": -9.443986892700195,
+          "doc_id": "LONG-G03",
+          "chunk_id": "bce9174a-bb56-41c1-85ff-21ba92a607c9"
+        },
+        {
+          "dense_rank": 7,
+          "score": -10.600326538085938,
+          "doc_id": "LONG-G02",
+          "chunk_id": "ff0fd9f2-2a9b-4cb8-81ff-605bd8a52e6d"
+        },
+        {
+          "dense_rank": 9,
+          "score": -10.646364212036133,
+          "doc_id": "LONG-G01",
+          "chunk_id": "7f49fa74-f8ce-477d-91b2-32710de750eb"
+        }
+      ],
+      "dense_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6974,
+          "end_char": 7134,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "first_covered_at": 2
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "first_covered_at": null
+        }
+      ],
+      "reranked_spans": [
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 6974,
+          "end_char": 7134,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-G03",
+          "start_char": 8409,
+          "end_char": 8567,
+          "first_covered_at": 3
+        },
+        {
+          "doc_id": "LONG-G01",
+          "start_char": 3050,
+          "end_char": 3181,
+          "first_covered_at": 1
+        }
+      ]
+    }
+  ]
+}

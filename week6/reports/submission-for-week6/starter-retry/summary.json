@@ -1,0 +1,32 @@
+{
+  "model": "gpt-6-luna",
+  "timestamp_utc": "2026-12-20T02:17:30.586318+00:00",
+  "passed": 0,
+  "total": 1,
+  "cases": [
+    {
+      "case": 9,
+      "title": "Document query timeout",
+      "project": "ALPHA",
+      "sprint": 12,
+      "passed": false,
+      "unexpected_response": {
+        "detail": {
+          "message": "Model output unavailable or invalid. Retry generation.",
+          "run_id": "11579d50-42ee-4dc3-874a-cac75f260d95"
+        }
+      },
+      "error": "/api/reports returned 503, expected 200",
+      "usage": {
+        "requests": 1,
+        "actual_input": 1341,
+        "actual_output": 1019,
+        "estimated_input": 1539
+      }
+    }
+  ],
+  "fixture_hashes": {
+    "week6/data/documents.json": "801b94f0876ebcefc3aca7b6059b09e47d7bbdcba6505063659383c842afe75f",
+    "data/jira/issues.json": "2bee2c5b9c7b35f84e4a16731fc6c64e581e45e97b82e8687bab39bd7573ad0c"
+  }
+}

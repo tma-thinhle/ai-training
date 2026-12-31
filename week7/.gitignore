@@ -1,0 +1,5 @@
+.runtime/
+.env
+/reports/*
+!/reports/README.md
+!/reports/submission-for-week7/

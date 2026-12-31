@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Analysis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span aria-hidden="true">J</span> Jira Analysis</a>
+    <a href="traces.html">Traces</a>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Ask Jira</h1>
+      <div class="heading-actions">
+        <label class="authorize">
+          <input id="authorize" type="checkbox" role="switch"> Authorize
+        </label>
+        <div class="project">
+          <label for="project">Project</label>
+          <select id="project" form="ask" required disabled><option value="">Select project</option></select>
+        </div>
+        <div class="project">
+          <label for="dataset">Dataset</label>
+          <select id="dataset" form="ask">
+            <option value="starter">Starter Jira</option>
+            <option value="workflow">Workflow practice</option>
+            <option value="large">1,000 issues</option>
+          </select>
+        </div>
+        <details id="demo-cases" class="demos">
+          <summary>Demo cases</summary>
+          <div class="demo-options">
+            <button type="button" data-scenario="cross-project">Cross-project denial</button>
+            <button type="button" data-scenario="write-refusal">Write refusal</button>
+            <button type="button" data-scenario="partial">Partial result</button>
+            <button type="button" data-scenario="retry">Successful retry</button>
+            <button type="button" data-scenario="rate-limit">Jira rate limit</button>
+            <button type="button" data-scenario="export">Full details for 1,000 issues</button>
+            <button type="button" data-scenario="timeout">Jira stays unavailable</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <section class="chat" aria-label="Jira analysis">
+      <div id="messages" class="messages" aria-label="Conversation">
+        <div id="empty" class="empty">
+          <p>What would you like to check?</p>
+          <button id="example" class="quiet" type="button">What’s blocking sprint 12?</button>
+        </div>
+        <div id="turns"></div>
+      </div>
+      <form id="ask" class="composer">
+        <label class="sr-only" for="question">Question</label>
+        <textarea id="question" placeholder="Ask about this project" rows="2" maxlength="8000" required></textarea>
+        <button id="send" class="primary" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+      </form>
+    </section>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>

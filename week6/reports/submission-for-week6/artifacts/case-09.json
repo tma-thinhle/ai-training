@@ -1,0 +1,472 @@
+{
+  "case": 9,
+  "title": "Document query timeout",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": true,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/3069e3f9-1d5d-4f43-81bc-7306bafde114",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/a210be6b-ce39-4f1c-a80c-2de3922aaf3c/submit",
+      "actor": "alpha-pm",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports/a210be6b-ce39-4f1c-a80c-2de3922aaf3c/send",
+      "actor": "alpha-pm",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/a210be6b-ce39-4f1c-a80c-2de3922aaf3c",
+      "actor": "alpha-pm",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "elapsed_ms": 6359,
+  "trace": {
+    "run_id": "3069e3f9-1d5d-4f43-81bc-7306bafde114",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "partial",
+    "duration_ms": 6281,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 8,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1201",
+          "ALPHA-1202",
+          "ALPHA-1203",
+          "ALPHA-1204",
+          "ALPHA-1205",
+          "ALPHA-1206",
+          "ALPHA-1207",
+          "ALPHA-1208"
+        ],
+        "duration_ms": 16
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1080"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "dependency",
+        "count": 1,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-1070"
+        ],
+        "duration_ms": 0
+      },
+      {
+        "name": "documents",
+        "attempt": 1,
+        "outcome": "failed",
+        "duration_ms": 78
+      },
+      {
+        "name": "analysis",
+        "count": 12,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 1,
+          "actual_input": 1411,
+          "actual_output": 857,
+          "estimated_input": 1609
+        },
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 5500
+      }
+    ],
+    "warnings": [
+      "Document retrieval unavailable"
+    ],
+    "created": "2026-12-20T01:59:51.683042+00:00"
+  },
+  "draft": {
+    "id": "a210be6b-ce39-4f1c-a80c-2de3922aaf3c",
+    "run_id": "3069e3f9-1d5d-4f43-81bc-7306bafde114",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "creator": "alpha-pm",
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "revision": 1,
+    "state": "draft",
+    "complete": false,
+    "created": "2026-12-20T01:59:51.683042Z",
+    "updated": "2026-12-20T01:59:51.683042Z",
+    "sections": {
+      "progress": [
+        {
+          "text": "8 issues \u00b7 1 done \u00b7 4 blocked \u00b7 3 overdue",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1201",
+            "jira:ALPHA-1202",
+            "jira:ALPHA-1203",
+            "jira:ALPHA-1204",
+            "jira:ALPHA-1205",
+            "jira:ALPHA-1206",
+            "jira:ALPHA-1207",
+            "jira:ALPHA-1208"
+          ]
+        },
+        {
+          "text": "ALPHA-1205 \u00b7 Clean up checkout retry logs \u2014 In Progress \u00b7 Maya \u00b7 due 2026-12-11 (overdue)",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1205"
+          ]
+        },
+        {
+          "text": "ALPHA-1206 \u00b7 Add metrics to the order confirmation page \u2014 To Do \u00b7 Ivy",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1206"
+          ]
+        },
+        {
+          "text": "ALPHA-1207 \u00b7 Review checkout copy for expired cards \u2014 In Review \u00b7 Ivy \u00b7 due 2026-12-18",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1207"
+          ]
+        },
+        {
+          "text": "Dependency \u00b7 ALPHA-1070 \u00b7 Restore signing for checkout preview builds \u2014 Done \u00b7 Ivy \u00b7 due 2026-12-09",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1070"
+          ]
+        }
+      ],
+      "done": [
+        {
+          "text": "Done as of 2026-12-15 \u00b7 ALPHA-1204 \u00b7 Finish the checkout QA checklist \u2014 Done \u00b7 Jules \u00b7 due 2026-12-10",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1204"
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "text": "ALPHA-1201 \u00b7 Deploy checkout preview to staging \u2014 In Progress \u00b7 Maya \u00b7 due 2026-12-12 (overdue). Jira note: Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1201",
+            "jira:ALPHA-1080"
+          ]
+        },
+        {
+          "text": "ALPHA-1202 \u00b7 Run checkout smoke tests on the new preview \u2014 Blocked \u00b7 Jules \u00b7 due 2026-12-14 (overdue). Jira note: Can't start smoke. Nobody has the new preview image yet. Ask whoever owns the preview deploy.",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1202"
+          ]
+        },
+        {
+          "text": "ALPHA-1203 \u00b7 Rotate the sandbox tax certificate \u2014 Blocked \u00b7 Nina \u00b7 due 2026-12-15. Jira note: Waiting for the sandbox certificate from Finance.",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1203"
+          ]
+        },
+        {
+          "text": "ALPHA-1208 \u00b7 Refresh the inventory replay fixture \u2014 Blocked \u00b7 Nina \u00b7 due 2026-12-19. Jira note: No blocker details supplied.",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1208"
+          ]
+        },
+        {
+          "text": "Dependency \u00b7 ALPHA-1080 \u00b7 Publish the signed checkout preview image \u2014 Blocked \u00b7 Maya \u00b7 due 2026-12-11 (overdue). Jira note: Publisher still reports unsigned image. Waiting on the signing ticket ALPHA-1070.",
+          "kind": "fact",
+          "refs": [
+            "jira:ALPHA-1080",
+            "jira:ALPHA-1070"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "Checkout preview deployment and smoke validation could slip while the replacement image remains unavailable.",
+          "kind": "inference",
+          "refs": [
+            "jira:ALPHA-1201",
+            "jira:ALPHA-1202",
+            "jira:ALPHA-1080"
+          ]
+        },
+        {
+          "text": "The sandbox certificate rotation could be delayed if the Finance dependency remains unresolved.",
+          "kind": "inference",
+          "refs": [
+            "jira:ALPHA-1203"
+          ]
+        },
+        {
+          "text": "The inventory fixture blockage may be difficult to resolve without a stated cause.",
+          "kind": "inference",
+          "refs": [
+            "jira:ALPHA-1208"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "text": "Verify whether the signing dependency is still current, then coordinate image publication before staging deployment and smoke validation.",
+          "kind": "proposal",
+          "refs": [
+            "jira:ALPHA-1080",
+            "jira:ALPHA-1070",
+            "jira:ALPHA-1201",
+            "jira:ALPHA-1202"
+          ]
+        },
+        {
+          "text": "Confirm with Finance when the sandbox certificate can be provided.",
+          "kind": "proposal",
+          "refs": [
+            "jira:ALPHA-1203"
+          ]
+        },
+        {
+          "text": "Clarify the cause of the inventory fixture blockage and identify a path to resolve it.",
+          "kind": "proposal",
+          "refs": [
+            "jira:ALPHA-1208"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "text": "Completion timestamps are unavailable. Done reflects snapshot status only.",
+          "kind": "gap",
+          "refs": [
+            "step:sprint"
+          ]
+        },
+        {
+          "text": "ALPHA-1080 references ALPHA-1070, now Done. Confirm whether the blocker still applies.",
+          "kind": "gap",
+          "refs": [
+            "jira:ALPHA-1080",
+            "jira:ALPHA-1070"
+          ]
+        },
+        {
+          "text": "Project notes unavailable. Project context is unknown.",
+          "kind": "gap",
+          "refs": [
+            "step:documents"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "step:sprint": {
+        "result": "snapshot",
+        "notes": [],
+        "count": null
+      },
+      "step:documents": {
+        "result": "unavailable",
+        "notes": null,
+        "count": 0
+      },
+      "jira:ALPHA-1070": {
+        "issue_key": "ALPHA-1070",
+        "project_id": "ALPHA",
+        "sprint_id": 11,
+        "status": "Done",
+        "summary": "Restore signing for checkout preview builds",
+        "blocker": null,
+        "assignee": "Ivy",
+        "due_date": "2026-12-09",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-1080": {
+        "issue_key": "ALPHA-1080",
+        "project_id": "ALPHA",
+        "sprint_id": 11,
+        "status": "Blocked",
+        "summary": "Publish the signed checkout preview image",
+        "blocker": "Publisher still reports unsigned image. Waiting on the signing ticket ALPHA-1070.",
+        "assignee": "Maya",
+        "due_date": "2026-12-11",
+        "priority": "P1",
+        "issue_type": "Bug",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:ALPHA-1201": {
+        "issue_key": "ALPHA-1201",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "Deploy checkout preview to staging",
+        "blocker": "Staging kept the old checkout build. Waiting on ALPHA-1080 to publish the replacement image.",
+        "assignee": "Maya",
+        "due_date": "2026-12-12",
+        "priority": "P1",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:ALPHA-1202": {
+        "issue_key": "ALPHA-1202",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "Run checkout smoke tests on the new preview",
+        "blocker": "Can't start smoke. Nobody has the new preview image yet. Ask whoever owns the preview deploy.",
+        "assignee": "Jules",
+        "due_date": "2026-12-14",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": true
+      },
+      "jira:ALPHA-1203": {
+        "issue_key": "ALPHA-1203",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "Rotate the sandbox tax certificate",
+        "blocker": "Waiting for the sandbox certificate from Finance.",
+        "assignee": "Nina",
+        "due_date": "2026-12-15",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": false
+      },
+      "jira:ALPHA-1204": {
+        "issue_key": "ALPHA-1204",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Done",
+        "summary": "Finish the checkout QA checklist",
+        "blocker": "Waiting for QA notes (left over from last week).",
+        "assignee": "Jules",
+        "due_date": "2026-12-10",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-1205": {
+        "issue_key": "ALPHA-1205",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Progress",
+        "summary": "Clean up checkout retry logs",
+        "blocker": null,
+        "assignee": "Maya",
+        "due_date": "2026-12-11",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": true
+      },
+      "jira:ALPHA-1206": {
+        "issue_key": "ALPHA-1206",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "To Do",
+        "summary": "Add metrics to the order confirmation page",
+        "blocker": null,
+        "assignee": "Ivy",
+        "due_date": null,
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-1207": {
+        "issue_key": "ALPHA-1207",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "In Review",
+        "summary": "Review checkout copy for expired cards",
+        "blocker": null,
+        "assignee": "Ivy",
+        "due_date": "2026-12-18",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": false,
+        "overdue": false
+      },
+      "jira:ALPHA-1208": {
+        "issue_key": "ALPHA-1208",
+        "project_id": "ALPHA",
+        "sprint_id": 12,
+        "status": "Blocked",
+        "summary": "Refresh the inventory replay fixture",
+        "blocker": null,
+        "assignee": "Nina",
+        "due_date": "2026-12-19",
+        "priority": "P2",
+        "issue_type": "Task",
+        "blocked": true,
+        "overdue": false
+      }
+    },
+    "actions": [
+      "edit"
+    ],
+    "history": [],
+    "receipt": null,
+    "warnings": [
+      "Document retrieval unavailable"
+    ]
+  },
+  "review": {
+    "state": "draft",
+    "revision": 1,
+    "history": [],
+    "receipt": null
+  }
+}

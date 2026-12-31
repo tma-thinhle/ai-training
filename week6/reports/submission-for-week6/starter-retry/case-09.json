@@ -1,0 +1,84 @@
+{
+  "case": 9,
+  "title": "Document query timeout",
+  "project": "ALPHA",
+  "sprint": 12,
+  "passed": false,
+  "api": [
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "actor": "alpha-pm",
+      "status": 503,
+      "expected": 200
+    }
+  ],
+  "unexpected_response": {
+    "detail": {
+      "message": "Model output unavailable or invalid. Retry generation.",
+      "run_id": "11579d50-42ee-4dc3-874a-cac75f260d95"
+    }
+  },
+  "trace": {
+    "run_id": "11579d50-42ee-4dc3-874a-cac75f260d95",
+    "actor": "alpha-pm",
+    "project_id": "ALPHA",
+    "sprint_id": 12,
+    "as_of": "2026-12-15",
+    "mode": "live",
+    "outcome": "failed",
+    "duration_ms": 8641,
+    "steps": [
+      {
+        "name": "sprint",
+        "count": 10,
+        "attempt": 1,
+        "outcome": "ok",
+        "sources": [
+          "ALPHA-101",
+          "ALPHA-102",
+          "ALPHA-103",
+          "ALPHA-104",
+          "ALPHA-105",
+          "ALPHA-106",
+          "ALPHA-107",
+          "ALPHA-108",
+          "ALPHA-109",
+          "ALPHA-110"
+        ],
+        "duration_ms": 63
+      },
+      {
+        "name": "documents",
+        "attempt": 1,
+        "outcome": "failed",
+        "duration_ms": 62
+      },
+      {
+        "name": "analysis",
+        "count": 12,
+        "attempt": 1,
+        "outcome": "ok",
+        "duration_ms": 0
+      },
+      {
+        "name": "draft",
+        "usage": {
+          "requests": 1,
+          "actual_input": 1341,
+          "actual_output": 1019,
+          "estimated_input": 1539
+        },
+        "attempt": 1,
+        "outcome": "failed",
+        "duration_ms": 7907
+      }
+    ],
+    "warnings": [
+      "Document retrieval unavailable",
+      "Model output unavailable or invalid. Retry generation."
+    ],
+    "created": "2026-12-20T02:17:30.429418+00:00"
+  },
+  "error": "/api/reports returned 503, expected 200"
+}

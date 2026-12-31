@@ -1,0 +1,30 @@
+{
+  "dataset_id": "long-documents-v1",
+  "strategies": [
+    "paragraph",
+    "library",
+    "llm"
+  ],
+  "max_tokens": 500,
+  "overlap_tokens": 75,
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "top_k": 5,
+  "metric": "cosine_distance",
+  "evidence_match": "all_spans_fully_contained_in_returned_source_chunks",
+  "corpus_fingerprint": "2012f4e5069f5b4c3b07f57093f083c7c9fb52281a1057549187270f971a4152",
+  "questions_fingerprint": "7bcfaa9b75c06e09caba4539ee1e89f382da64b526d5e3d265d557dc10c0905e",
+  "implementation_sha256": {
+    "experiment.py": "5142e6069515be354d1334abeb82d0be55ee653e1519d9784ecf65f284657432",
+    "evaluate.py": "317d4be8f7f2567f7348d47903e609a641692c3e64495d2c4f51726415b9ad62",
+    "documents.py": "92be81fc56757a5070bc233542e95b2869de307c33cb9ec92e35750e3cba81c0",
+    "search.py": "e05e5fba643115c19c53be08302aa42d4be5f322832e77e5fc62ecae9240b604",
+    "chunking/library.py": "76a48d6b0864de9f102e099a3b3662470ee0defc266f97ffb1ebf80cb52e6b4e",
+    "chunking/llm.py": "d290a596e7e2075f53255599b1785e41e0a3695cc2135b93b1deaa0298270bf6",
+    "chunking/compare.py": "b6b560a8df87e3a35f7ff8383446e08f432a033900fcea9e3fb0ef8c234c51a2"
+  },
+  "chunk_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\chunk_embeddings",
+  "query_cache": "C:\\Users\\bvha\\Desktop\\AI_Engineering_Fast_Track_v12_Starter_Kit\\week3\\cache\\query_embeddings",
+  "finished_at": "2026-12-03T05:01:15.769373+00:00",
+  "active_index": "Last strategy whose ingestion committed; see ingestion.json files."
+}
