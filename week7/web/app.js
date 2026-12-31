@@ -5,30 +5,30 @@ let accessToken = null, refreshing = null;
 let queueOffset = 0, queueVersion = 0, queueLoading = null, lastQueue = null;
 let selectedJob = null, activityVersion = 0, activityLoading = null, lastActivity = null;
 const queueLimit = 25;
-const jobLabels = {queued:"Queued", running:"Running", ready:"Ready", failed:"Failed"};
+const jobLabels = {queued:"Trong hàng đợi", running:"Đang xử lý", ready:"Sẵn sàng", failed:"Thất bại"};
 const demoLabels = {
     "jira-retry":"Jira recovers after retry",
     "jira-unavailable":"Jira stays unavailable",
     "retrieval-partial":"Document search partially fails"
 };
-const titles = {progress:"Progress", done:"Done", blockers:"Blockers", risks:"Risks",
-    actions:"Proposed actions", gaps:"Missing or uncertain information"};
+const titles = {progress:"Tiến độ", done:"Đã hoàn thành", blockers:"Vướng mắc", risks:"Rủi ro",
+    actions:"Hành động đề xuất", gaps:"Thông tin thiếu hoặc chưa chắc chắn"};
 const editableKinds = {risks:"inference", actions:"proposal"};
-const states = {draft:"Draft", awaiting_review:"Awaiting review", rejected:"Changes requested",
-    approved:"Approved", sent:"Sent"};
-const labels = {submit:"Submit for review", approve:"Approve", reject:"Request changes",
-    send:"Simulate send", edit:"Edit draft"};
-const reviewActions = {created:"Created", submit:"Submitted", reject:"Changes requested",
-    edit:"Revised", approve:"Approved", send:"Sent"};
+const states = {draft:"Bản nháp", awaiting_review:"Chờ duyệt", rejected:"Cần chỉnh sửa",
+    approved:"Đã duyệt", sent:"Đã gửi"};
+const labels = {submit:"Gửi xét duyệt", approve:"Duyệt", reject:"Yêu cầu chỉnh sửa",
+    send:"Gửi mô phỏng", edit:"Sửa bản nháp"};
+const reviewActions = {created:"Đã tạo", submit:"Đã gửi xét duyệt", reject:"Cần chỉnh sửa",
+    edit:"Đã chỉnh sửa", approve:"Đã duyệt", send:"Đã gửi"};
 const stepSources = {
-    "step:sprint": {label:"Jira snapshot", countLabel:"Issues"},
-    "step:documents": {label:"Document search", countLabel:"Excerpts"}
+    "step:sprint": {label:"Dữ liệu Jira", countLabel:"Vấn đề"},
+    "step:documents": {label:"Truy xuất tài liệu", countLabel:"Trích đoạn"}
 };
-const stepResults = {snapshot:"Issues retrieved", retrieved:"Search completed",
-    partial:"Search incomplete", unavailable:"Source unavailable"};
-const prettyDate = date => new Date(date + "T12:00:00").toLocaleDateString(undefined,
+const stepResults = {snapshot:"Đã đọc vấn đề", retrieved:"Đã truy xuất",
+    partial:"Truy xuất chưa đầy đủ", unavailable:"Nguồn chưa sẵn sàng"};
+const prettyDate = date => new Date(date + "T12:00:00").toLocaleDateString("vi-VN",
     {day:"numeric", month:"short", year:"numeric"});
-const prettyTime = value => new Date(value).toLocaleString(undefined,
+const prettyTime = value => new Date(value).toLocaleString("vi-VN",
     {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", second:"2-digit"});
 
 function node(tag, text, className = "") {
@@ -117,7 +117,7 @@ async function api(path, method = "GET", data, extraHeaders = {}) {
         if (response.status === 401) {
             accessToken = null;
             updateAccess();
-            el("message").textContent = "Your session ended. Sign in again.";
+            el("message").textContent = "Phiên đã kết thúc. Vui lòng đăng nhập lại.";
         }
     }
     if (response.status === 204) return null;
@@ -133,7 +133,7 @@ async function task(work) {
     if (busy) return;
     const current = ++epoch;
     lock(true);
-    el("message").textContent = "Working…";
+    el("message").textContent = "Đang xử lý…";
     try {
         await work(() => current === epoch);
         if (current === epoch) el("message").replaceChildren();
@@ -141,7 +141,7 @@ async function task(work) {
         if (current !== epoch) return;
         el("message").textContent = error.message;
         if (error.status === 409 && report) {
-            const reload = button("Reload report", () => openReport(report.id));
+            const reload = button("Tải lại báo cáo", () => openReport(report.id));
             reload.disabled = false;
             el("message").append(reload);
         }
@@ -163,7 +163,7 @@ function renderList() {
         if (!row.complete) card.append(node("span","Partial draft","badge"));
         return card;
     }));
-    if (!rows.length) el("recent").textContent = "No matching reports.";
+    if (!rows.length) el("recent").textContent = "Không có báo cáo phù hợp.";
 }
 async function recent(valid) {
     const rows = await api("reports?project_id=" + el("project").value);
@@ -263,7 +263,7 @@ function showPage() {
     el("queue-table-wrap").hidden = el("queue-pagination").hidden = true;
     el("queue-rows").replaceChildren();
     if (!queue) return;
-    el("queue-message").textContent = "Loading queue…";
+    el("queue-message").textContent = "Đang tải hàng đợi…";
     if (authorized) {
         refreshQueue();
         refreshActivity();
@@ -271,7 +271,7 @@ function showPage() {
 }
 function jobBadge(job) {
     const label = job.partial ? "Ready · Partial draft" :
-        job.status === "running" && job.attempt > 1 ? "Retrying" : jobLabels[job.status];
+        job.status === "running" && job.attempt > 1 ? "Đang thử lại" : jobLabels[job.status];
     return node("span", label, "badge job-" + (job.partial ? "partial" : job.status));
 }
 async function refreshQueue() {
@@ -293,13 +293,13 @@ async function refreshQueue() {
                 status.append(jobBadge(job));
                 const result = node("td","—");
                 if (projectAccess.includes(job.project_id)) {
-                    const view = button("Activity", () => showActivity(job));
+                    const view = button("Hoạt động", () => showActivity(job));
                     view.dataset.activityFor = job.job_id;
                     view.setAttribute("aria-controls", "activity-panel");
                     view.setAttribute("aria-expanded", String(selectedJob === job.job_id));
                     const actions = node("div", "", "queue-actions");
                     if (job.status === "ready") {
-                        const open = button("Open report", () => openJob(job));
+                        const open = button("Mở báo cáo", () => openJob(job));
                         open.dataset.openReport = "";
                         open.disabled = busy || Boolean(editing);
                         actions.append(open);
@@ -315,7 +315,7 @@ async function refreshQueue() {
             el("queue-range").textContent = (queueOffset + 1) + "–" + (queueOffset + rows.length);
         }
         el("queue-table-wrap").hidden = el("queue-pagination").hidden = !state.jobs.length;
-        el("queue-message").textContent = state.jobs.length ? "" : "No report jobs yet.";
+        el("queue-message").textContent = state.jobs.length ? "" : "Chưa có tác vụ báo cáo.";
         el("queue-prev").disabled = busy || queueOffset === 0;
         el("queue-next").disabled = busy || !state.has_more;
     } catch (error) {
@@ -340,12 +340,12 @@ function openJob(job) {
     });
 }
 const activityStages = {
-    jira:"Jira read", jira_sprint:"Jira sprint read", jira_dependency:"Jira dependency read",
-    documents:"Document search", analysis:"Evidence analysis", draft:"Draft and validation"
+    jira:"Đọc Jira", jira_sprint:"Đọc sprint Jira", jira_dependency:"Đọc phụ thuộc trong Jira",
+    documents:"Truy xuất tài liệu", analysis:"Phân tích nguồn", draft:"Tạo và kiểm tra bản nháp"
 };
 const activityOutcomes = {
-    queued:"Queued", running:"Running", ok:"Succeeded", retry:"Retrying", partial:"Partial",
-    failed:"Failed", limited:"Limited", rejected:"Rejected"
+    queued:"Trong hàng đợi", running:"Đang xử lý", ok:"Thành công", retry:"Đang thử lại", partial:"Một phần",
+    failed:"Thất bại", limited:"Bị giới hạn", rejected:"Bị từ chối"
 };
 const activityErrors = {
     jira_timeout:"Jira did not respond in time.",
@@ -369,15 +369,15 @@ function activityRow(event) {
     const {stage, outcome, details} = event;
     const row = node("li", "", "activity-event");
     const header = node("div", "", "activity-event-title");
-    const jobSteps = {queued:"Report queued", running:"Worker started", retry:"Worker resumed report", ok:"Report saved",
-        partial:"Partial draft saved", failed:"Job ended"};
+    const jobSteps = {queued:"Báo cáo vào hàng đợi", running:"Worker bắt đầu xử lý", retry:"Worker tiếp tục xử lý", ok:"Đã lưu báo cáo",
+        partial:"Đã lưu bản nháp một phần", failed:"Tác vụ kết thúc"};
     const label = stage === "job" ? jobSteps[outcome] :
-        stage === "document_batch" ? "Document search · Batch " + details.batch : activityStages[stage];
+        stage === "document_batch" ? "Truy xuất tài liệu · Lượt " + details.batch : activityStages[stage];
     header.append(node("strong", label ?? stage),
         node("span", activityOutcomes[outcome] ?? outcome, "badge activity-" + outcome));
     row.append(header);
-    const measures = [new Date(event.created).toLocaleTimeString()];
-    if (details.attempt) measures.push("Attempt " + details.attempt);
+    const measures = [new Date(event.created).toLocaleTimeString("vi-VN")];
+    if (details.attempt) measures.push("Lần thử " + details.attempt);
     if (details.duration_ms != null) measures.push(details.duration_ms + " ms");
     if (details.elapsed_since_queue_ms != null) measures.push(details.elapsed_since_queue_ms + " ms since queued");
     if (details.release) measures.push("Build " + details.release);
@@ -421,14 +421,14 @@ function renderActivity({job, events}) {
     el("activity-failure").hidden = !problem;
     el("activity-failure").textContent = problem;
     const actions = [];
-    if (job.status === "ready") actions.push(button("Open report", () => openJob(job), "primary"));
+    if (job.status === "ready") actions.push(button("Mở báo cáo", () => openJob(job), "primary"));
     if (job.retryable) {
-        actions.push(button("Retry report", () => task(async valid => {
+        actions.push(button("Thử lại tác vụ", () => task(async valid => {
             const queued = await api("jobs/" + job.job_id + "/retry", "POST", {});
             if (valid()) showActivity(queued);
         })));
     } else if (job.partial) {
-        actions.push(button("Generate again", () => generate({project_id:job.project_id, sprint_id:job.sprint_id})));
+        actions.push(button("Tạo lại", () => generate({project_id:job.project_id, sprint_id:job.sprint_id})));
     }
     for (const action of actions) action.disabled = busy || Boolean(editing);
     el("activity-actions").replaceChildren(...actions);
@@ -451,7 +451,7 @@ function showActivity(job) {
     el("activity-panel").hidden = false;
     el("activity-events").replaceChildren();
     renderActivity({job, events:[]});
-    el("activity-message").textContent = "Loading activity…";
+    el("activity-message").textContent = "Đang tải hoạt động…";
     el("activity-heading").focus({preventScroll:true});
     el("activity-panel").scrollIntoView({block:"nearest"});
     refreshActivity();
@@ -778,7 +778,7 @@ function render() {
     badges.append(node("span",states[report.state],"badge"));
     if (!report.complete) badges.append(node("span", "Partial draft", "badge job-partial"));
     el("summary").replaceChildren(node("h2",report.title), badges);
-    el("report-meta").textContent = "Sprint " + report.sprint_id + " · Report date " + prettyDate(report.as_of) +
+    el("report-meta").textContent = "Sprint " + report.sprint_id + " · Ngày báo cáo " + prettyDate(report.as_of) +
         " · Revision " + report.revision + " · Created by " + report.creator + (report.mode === "demo" ? " · Demo run" : "");
     const guidance = {draft:"Project members can edit this draft. The author can submit it.",
         awaiting_review:"This revision is locked while the PM reviews it.",
@@ -819,11 +819,15 @@ function render() {
     }
     const controls = el("controls");
     controls.replaceChildren();
-    if (editing) controls.append(button("Save revision",() => mutate("save"),"primary"),
-        button("Cancel",() => { editing=null; render(); lock(false); }));
+    if (editing) controls.append(button("Lưu phiên bản",() => mutate("save"),"primary"),
+        button("Hủy",() => { editing=null; render(); lock(false); }));
     else for (const action of report.actions) controls.append(button(labels[action],() => mutate(action),
         ["edit","reject"].includes(action) ? "" : "primary"));
-    if (report.receipt) controls.append(node("strong","Simulated send recorded · Revision " + report.receipt.revision));
+    if (!editing && !conflict) controls.append(button("Dùng báo cáo này trong demo", () => {
+        el("demo-record").value = report.id;
+        location.hash = "demo";
+    }));
+    if (report.receipt) controls.append(node("strong","Đã ghi nhận gửi mô phỏng · Phiên bản " + report.receipt.revision));
     renderReviewHistory(report);
 }
 refreshDate();

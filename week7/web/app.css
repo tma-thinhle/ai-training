@@ -153,3 +153,8 @@ summary { cursor:pointer; font-size:.9rem; font-weight:600; }
  .activity-header,.activity-summary,.activity-timeline { padding:16px; }
  .activity-summary { border-right:0; border-bottom:1px solid var(--line); border-radius:0; }
 }
+
+.demo-verified { padding: 0; list-style: none; }
+.demo-verified li { position: relative; padding: 8px 0 8px 28px; }
+.demo-verified li::before { content: "✓"; position: absolute; left: 0; color: #18653e; font-weight: 700; }
+.demo-verified span { display: block; margin-top: 2px; }

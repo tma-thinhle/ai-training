@@ -1,128 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project reports</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+<title>Báo cáo dự án</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
 </head>
 <body>
-<header><strong><span class="mark">W</span>Project reports</strong>
-<nav id="workspace-nav" class="page-nav" aria-label="Workspace" hidden>
-<a id="reports-link" href="#reports">Reports</a><a id="queue-link" href="#queue">Queue</a><a id="demo-link" href="#demo">Week 7 demo</a>
+<header><strong><span class="mark">W</span>Báo cáo dự án</strong>
+<nav id="workspace-nav" class="page-nav" aria-label="Không gian làm việc" hidden>
+<a id="reports-link" href="#reports">Báo cáo</a><a id="queue-link" href="#queue">Hàng đợi</a><a id="demo-link" href="#demo">Demo tuần 7</a>
 </nav>
 <span id="signed-in" hidden></span>
-<button id="sign-out" type="button" hidden>Sign out</button></header>
+<button id="sign-out" type="button" hidden>Đăng xuất</button></header>
 <section class="sign-in-card" id="sign-in-panel" aria-labelledby="sign-in-title">
-<h1 id="sign-in-title">Sign in</h1>
+<h1 id="sign-in-title">Đăng nhập</h1>
 <form id="sign-in" method="post" action="/api/auth/login">
-<label>Username <input id="username" name="username" autocomplete="username" maxlength="128" required></label>
-<label>Password <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
-<button class="primary" type="submit">Sign in</button>
+<label>Tên đăng nhập <input id="username" name="username" autocomplete="username" maxlength="128" required></label>
+<label>Mật khẩu <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+<button class="primary" type="submit">Đăng nhập</button>
 </form>
 </section>
 <p id="message" role="status" aria-live="polite"></p>
 <main id="queue-page" hidden>
 <section class="activity-card" id="activity-panel" aria-labelledby="activity-heading" hidden>
 <div class="activity-header">
-<div><h2 id="activity-heading" tabindex="-1">Job activity</h2><p id="activity-caption" class="muted"></p></div>
-<button id="close-activity" type="button">Close</button>
+<div><h2 id="activity-heading" tabindex="-1">Hoạt động của tác vụ</h2><p id="activity-caption" class="muted"></p></div>
+<button id="close-activity" type="button">Đóng</button>
 </div>
 <div class="activity-layout">
 <section class="activity-summary" aria-labelledby="activity-summary-heading">
-<h3 id="activity-summary-heading">Job details</h3>
+<h3 id="activity-summary-heading">Thông tin tác vụ</h3>
 <div id="activity-state" role="status"></div>
 <dl id="activity-meta"></dl>
 <p id="activity-failure" class="activity-error" hidden></p>
 <div id="activity-actions"></div>
 </section>
 <section class="activity-timeline" aria-labelledby="activity-timeline-heading">
-<h3 id="activity-timeline-heading">Backend timeline</h3>
+<h3 id="activity-timeline-heading">Dòng thời gian xử lý</h3>
 <p id="activity-message" class="muted" role="status"></p>
-<ol id="activity-events" aria-label="Job events" tabindex="0"></ol>
+<ol id="activity-events" aria-label="Sự kiện của tác vụ" tabindex="0"></ol>
 </section>
 </div>
 </section>
 <section class="queue-card" aria-labelledby="queue-heading">
-<div class="sidebar-heading"><h1 id="queue-heading">Report queue</h1></div>
+<div class="sidebar-heading"><h1 id="queue-heading">Hàng đợi báo cáo</h1></div>
 <p id="queue-message" role="status" aria-live="polite"></p>
 <div class="queue-table-wrap" id="queue-table-wrap" hidden>
 <table class="queue-table">
-<thead><tr><th scope="col">Project / Sprint</th><th scope="col">Requested by</th><th scope="col">Submitted to</th><th scope="col">Status</th><th scope="col">Requested at</th><th scope="col">Actions</th></tr></thead>
+<thead><tr><th scope="col">Dự án / Sprint</th><th scope="col">Người yêu cầu</th><th scope="col">Người xét duyệt</th><th scope="col">Trạng thái</th><th scope="col">Thời điểm yêu cầu</th><th scope="col">Thao tác</th></tr></thead>
 <tbody id="queue-rows"></tbody>
 </table>
 </div>
 <div class="queue-pagination" id="queue-pagination" hidden>
-<button id="queue-prev" type="button">Previous</button><span id="queue-range"></span><button id="queue-next" type="button">Next</button>
+<button id="queue-prev" type="button">Trước</button><span id="queue-range"></span><button id="queue-next" type="button">Sau</button>
 </div>
 </section>
 </main>
 <main id="workspace" hidden>
-<nav class="sidebar" aria-label="Reports">
-<div class="sidebar-heading"><h1>Reports</h1><button id="new-report" class="primary">New report</button></div>
-<label>Project<select id="project"></select></label>
-<label>Show<select id="filter">
-<option value="">All reports</option><option value="draft">Drafts</option>
-<option value="awaiting_review">Awaiting review</option><option value="rejected">Changes requested</option>
-<option value="approved">Approved</option><option value="sent">Sent</option>
+<nav class="sidebar" aria-label="Báo cáo">
+<div class="sidebar-heading"><h1>Báo cáo</h1><button id="new-report" class="primary">Tạo báo cáo</button></div>
+<label>Dự án<select id="project"></select></label>
+<label>Lọc<select id="filter">
+<option value="">Tất cả báo cáo</option><option value="draft">Bản nháp</option>
+<option value="awaiting_review">Chờ duyệt</option><option value="rejected">Cần chỉnh sửa</option>
+<option value="approved">Đã duyệt</option><option value="sent">Đã gửi</option>
 </select></label>
 <div id="recent"></div>
 </nav>
 <div class="content">
 <section id="new-panel">
-<h2>New weekly report</h2>
+<h2>Tạo báo cáo tuần</h2>
 <form id="generate">
 <label>Sprint<input type="number" min="1" max="100000" required value="12" id="sprint"></label>
-<label>Report date<input type="date" id="date" readonly aria-describedby="date-note"></label>
-<button class="primary">Generate draft</button>
+<label>Ngày báo cáo<input type="date" id="date" readonly aria-describedby="date-note"></label>
+<button class="primary">Tạo bản nháp</button>
 </form>
-<p id="date-note" class="muted">New reports use today's date.</p>
+<p id="date-note" class="muted">Báo cáo mới dùng ngày hiện tại.</p>
 </section>
 <article id="report-panel" hidden>
 <div id="summary"></div><p id="report-meta" class="muted"></p>
 <p id="guidance"></p><div id="warnings"></div>
-<section id="feedback" hidden aria-label="PM feedback"></section>
-<label id="title-editor" hidden>Report title<input id="edit-title" maxlength="160" required></label>
+<section id="feedback" hidden aria-label="Phản hồi của PM"></section>
+<label id="title-editor" hidden>Tiêu đề báo cáo<input id="edit-title" maxlength="160" required></label>
 <div id="controls"></div>
 <section id="conflict" hidden aria-labelledby="conflict-title">
-<h2 id="conflict-title" tabindex="-1">Review changes before saving</h2>
+<h2 id="conflict-title" tabindex="-1">Xem lại thay đổi trước khi lưu</h2>
 <p id="conflict-note"></p>
 <div id="conflict-fields"></div>
 <div id="conflict-controls"></div>
 </section>
 <form id="feedback-form" hidden>
-<label>Feedback for the author<textarea id="feedback-text" required maxlength="500" placeholder="Explain what needs to change before approval."></textarea></label>
-<button class="primary">Request changes</button><button type="button" id="cancel-feedback">Cancel</button>
+<label>Phản hồi cho tác giả<textarea id="feedback-text" required maxlength="500" placeholder="Mô tả nội dung cần chỉnh sửa trước khi duyệt."></textarea></label>
+<button class="primary">Yêu cầu chỉnh sửa</button><button type="button" id="cancel-feedback">Hủy</button>
 </form>
 <div id="sections"></div>
 <details id="audit">
-<summary>Review history</summary>
-<div class="review-history-scroll" role="region" aria-label="Review history" tabindex="0">
-<table class="review-history" aria-label="Report review history">
-<thead><tr><th scope="col">Version</th><th scope="col">Action</th><th scope="col">Account</th><th scope="col">Time</th><th scope="col">Note</th></tr></thead>
+<summary>Lịch sử phê duyệt</summary>
+<div class="review-history-scroll" role="region" aria-label="Lịch sử phê duyệt" tabindex="0">
+<table class="review-history" aria-label="Lịch sử phê duyệt báo cáo">
+<thead><tr><th scope="col">Phiên bản</th><th scope="col">Thao tác</th><th scope="col">Tài khoản</th><th scope="col">Thời điểm</th><th scope="col">Ghi chú</th></tr></thead>
 <tbody id="history"></tbody>
 </table>
 </div>
 </details>
-<details id="generation-trace" hidden><summary>Generation trace</summary><div id="trace-steps"></div></details>
+<details id="generation-trace" hidden><summary>Trace tạo báo cáo</summary><div id="trace-steps"></div></details>
 </article>
 </div>
-<aside id="source" hidden><div class="sidebar-heading"><h2>Source evidence</h2><button id="close-source">Close</button></div><div id="excerpt"></div></aside>
+<aside id="source" hidden><div class="sidebar-heading"><h2>Nguồn đối chiếu</h2><button id="close-source">Đóng</button></div><div id="excerpt"></div></aside>
 </main>
-<main id="demo-page" hidden aria-labelledby="demo-heading">
+<main id="demo-page" hidden aria-labelledby="demo-heading" lang="vi">
 <section class="demo-card">
-<h1 id="demo-heading">Week 7 demo</h1>
+<h1 id="demo-heading">Tiêu chí đạt tuần 7</h1>
+<ul class="demo-verified">
+<li><strong>Triển khai ứng dụng lên staging</strong><span>Staging sẵn sàng qua HTTPS. CI đã kiểm thử và đẩy image lên ECR.</span></li>
+<li><strong>Chạy báo cáo bằng mô hình live</strong><span>Trace ghi lại các bước Jira, truy xuất và tạo bản nháp, cùng độ trễ, token và chi phí.</span></li>
+<li><strong>Xác thực và phân quyền theo dự án</strong><span>Tác giả ALPHA đọc được bản ghi. Tài khoản BETA bị từ chối khi mở cùng bản ghi.</span></li>
+<li><strong>Phê duyệt độc lập trước khi gửi</strong><span>Chặn gửi trước duyệt và chặn tự duyệt. PM độc lập duyệt rồi nhận biên nhận gửi mô phỏng.</span></li>
+</ul>
+</section>
+<section class="demo-card">
+<h2>Theo dõi một báo cáo</h2>
 <p id="demo-identity" class="muted"></p>
-<p>Use separate browser profiles for author, reviewer and outsider. Requests use the signed-in account.</p>
+<ol>
+<li>Trong hồ sơ trình duyệt của tác giả ALPHA, tạo báo cáo sprint 12 và mở hoạt động của tác vụ.</li>
+<li>Nhập mã báo cáo để xem trace và biên nhận. Dùng cùng mã báo cáo hoặc mã tác vụ khi chuyển sang tài khoản BETA để kiểm tra quyền đọc.</li>
+<li>Trên cùng báo cáo, kiểm tra chặn gửi trước duyệt và chặn PM tự duyệt. Sau đó dùng PM độc lập để duyệt và gửi mô phỏng.</li>
+</ol>
 <div class="demo-settings">
-<label>Project<select id="demo-project"></select></label>
+<label>Dự án<select id="demo-project"></select></label>
 <label>Sprint<input id="demo-sprint" type="number" min="1" max="100000" value="12"></label>
-<label>Report / job ID<input id="demo-record" placeholder="Paste a UUID from Queue activity" maxlength="36"></label>
+<label>Mã báo cáo hoặc tác vụ<input id="demo-record" placeholder="Dán mã từ hàng đợi" maxlength="36"></label>
 </div>
 <p id="demo-provider" class="muted"></p>
-<div class="demo-buttons"><button id="demo-prepare">Use project and sprint in New report</button><button id="demo-release">Read deployed release</button><button id="demo-inspect">Inspect report and telemetry</button><button id="demo-export">Download evidence</button><button id="demo-clear">Clear results</button></div>
+<div class="demo-buttons"><button id="demo-prepare">Mở màn tạo báo cáo</button><button id="demo-inspect">Xem báo cáo và trace</button><button id="demo-release">Kiểm tra staging</button><button id="demo-export">Tải bằng chứng</button><button id="demo-clear">Xóa kết quả</button></div>
 <p id="demo-status" role="status" aria-live="polite"></p>
 </section>
-<section class="demo-grid" id="demo-cases" aria-label="Demo cases"></section>
-<section class="demo-card"><h2>Request results</h2><p>Expected rejection confirms the HTTP result. For isolation, use an existing record verified by its owner.</p><ol id="demo-results" aria-live="polite"></ol></section>
+<section class="demo-grid" id="demo-cases" aria-label="Kiểm thử trên báo cáo"></section>
+<section class="demo-card"><h2>Kết quả kiểm thử</h2><p>Đối chiếu mã HTTP thực tế với mã dự kiến. Khi đổi tài khoản, giữ lại mã của cùng bản ghi để kiểm tra phân quyền.</p><ol id="demo-results" aria-live="polite"></ol></section>
 </main>
 <script defer src="/demo.js"></script>
 </body></html>

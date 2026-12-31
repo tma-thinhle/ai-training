@@ -1,6 +1,8 @@
 name: Week 7 serverless
 
 on:
+  push:
+    branches: [week7]
   pull_request:
     paths: ['week7/**', 'data/**', '.github/workflows/week7-serverless.yml']
   workflow_dispatch:
@@ -15,6 +17,7 @@ permissions:
 
 jobs:
   checks:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[deploy week7 staging]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,9 +32,9 @@ jobs:
       - run: cfn-lint --non-zero-exit-code error -t week7/serverless/registry.json week7/serverless/stack.json
       - run: docker build --platform linux/amd64 --provenance=false --build-arg RELEASE_SHA="$GITHUB_SHA" -f week7/serverless/Dockerfile -t week7-serverless:ci .
       - run: bash week7/serverless/test-local.sh week7-serverless:ci
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: docker save week7-serverless:ci -o serverless-image.tar
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: week7-serverless-image
@@ -39,7 +42,7 @@ jobs:
           retention-days: 1
 
   release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/week7'
+    if: github.ref == 'refs/heads/week7' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     needs: checks
     runs-on: ubuntu-latest
     environment: week7-staging
@@ -119,7 +122,7 @@ jobs:
           IMAGE="$REGISTRY/$REPO@$DIGEST"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           printf 'Image: `%s`\n\nCommit: `%s`\n' "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-      - if: ${{ !inputs.publish_only }}
+      - if: ${{ github.event_name == 'push' || !inputs.publish_only }}
         env:
           IMAGE: ${{ steps.publish.outputs.image }}
           AWS_REGION: ${{ steps.settings.outputs.region }}

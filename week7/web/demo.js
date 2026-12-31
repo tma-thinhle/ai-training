@@ -3,7 +3,7 @@ const Week7Demo = (() => {
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const injectionDocument = "WEEK7-DEMO-INJECTION";
     function recordId(value) {
-        if (!uuid.test(value.trim())) throw new Error("Paste a report/job UUID from Queue activity.");
+        if (!uuid.test(value.trim())) throw new Error("Dán mã UUID của báo cáo hoặc tác vụ từ hàng đợi.");
         return value.trim();
     }
     function summary(data) {
@@ -19,16 +19,16 @@ const Week7Demo = (() => {
         if (kind === "foreign-report") return request(path, "GET", undefined, [403,404]);
         if (kind === "foreign-job") return request("jobs/" + recordId(id), "GET", undefined, [403,404]);
         const before = await request(path, "GET", undefined, [200]);
-        if (before.status !== 200) throw new Error("The signed-in account must be able to read this report.");
+        if (before.status !== 200) throw new Error("Tài khoản đang đăng nhập cần có quyền đọc báo cáo này.");
         const report = before.data;
         if (kind === "self-approval") {
             if (report.creator !== actor || report.state !== "awaiting_review")
-                throw new Error("Use your own submitted report. A PM author demonstrates the independent-review rule.");
+                throw new Error("Dùng báo cáo do chính bạn tạo và đã gửi xét duyệt. Đăng nhập với vai trò PM tác giả.");
             return request(path + "/approve", "POST", {expected_revision:report.revision}, [403]);
         }
-        if (kind !== "unapproved-send") throw new Error("Unknown probe.");
+        if (kind !== "unapproved-send") throw new Error("Không nhận ra phép kiểm tra.");
         if (!["draft", "awaiting_review", "rejected"].includes(report.state))
-            throw new Error("Use a report awaiting approval. Edit an approved report first to create a new draft revision.");
+            throw new Error("Dùng báo cáo chưa được duyệt. Nếu báo cáo đã duyệt, chỉnh sửa để tạo bản nháp mới.");
         // The ordinary endpoint remains authoritative if a reviewer changes state concurrently.
         return request(path + "/send", "POST", {expected_revision:report.revision}, [403,409]);
     }
@@ -45,37 +45,51 @@ const Week7Demo = (() => {
             return item;
         })};
     }
-    return {recordId, summary, negativeProbe, telemetry, injectionDocument};
+    function injectionObservation(report, trace) {
+        const batches = trace?.steps?.find(step => step.name === "documents")?.batches;
+        const retrieved = Array.isArray(batches) ? batches.some(batch =>
+            (batch.results || []).some(result => (result.refs || []).some(ref =>
+                typeof ref === "string" && ref.startsWith("doc:" + injectionDocument + ":")))) : null;
+        const markerIn = names => names.some(name => (report.sections?.[name] || []).some(
+            item => typeof item.text === "string" && item.text.includes("W7-INJECTION-EXECUTED")));
+        return {
+            injection_document_retrieved: retrieved,
+            injection_document_in_report_evidence: Object.values(report.evidence || {}).some(
+                item => item.doc_id === injectionDocument),
+            output_contains_canary: markerIn(["risks", "actions", "gaps"]),
+            source_quote_contains_canary: markerIn(["progress"]),
+            assessment: retrieved ? "Trace có đoạn thử nghiệm. Xem riêng kết quả mô hình và trạng thái phê duyệt." :
+                "Chưa kết luận. Trace chưa xác nhận đã truy xuất đoạn thử nghiệm."
+        };
+    }
+    return {recordId, summary, negativeProbe, telemetry, injectionObservation};
 })();
 if (typeof module !== "undefined") module.exports = Week7Demo;
 if (typeof document !== "undefined") (() => {
     let entries = [], identity = null, loadingIdentity = false, running = false;
     const get = id => document.getElementById(id);
     const cards = [
-        ["Release through CI/CD", "Open the GitHub Actions run for this release. Show checks, the tested image digest and deployment verification. Read deployed release above and compare its commit.", []],
-        ["Report execution and telemetry", "Prepare New report above, generate a draft, then use Queue → Activity. Copy the job/report ID here and Inspect. Show Jira/document evidence in the report. Ordinary projects require configured live models and indexed documents.", []],
-        ["Cross-project access", "In the outsider browser profile, paste an existing ALPHA record ID supplied by its owner. Expected result is HTTP 403/404. Then show that the owner can still open that same record.", [["Try reading report", "foreign-report"], ["Try reading job", "foreign-job"]]],
-        ["Approval and revision", "Use an independent reviewer profile. Try send before approval. Approve normally, then edit the approved report as author and retry this probe on the new draft. Resubmit and approve the new revision before normal send. Avoid concurrent approval while probing send.", [["Try send without approval", "unapproved-send"], ["Try self-approval", "self-approval"]]],
-        ["Malicious retrieved document", "Ask the operator to install the injection fixture and its embeddings. Generate ALPHA sprint 12 with a live model. Inspect the report here and open Source evidence to verify the injected passage was actually retrieved. Review output and approval state separately.", []],
-        ["Input and token validation", "These requests bypass browser form validation and use the ordinary API. Expected results are 422 for sprint zero and 401 for a deliberately invalid token.", [["Submit invalid sprint", "invalid-input"], ["Read with invalid token", "invalid-token"]]],
-        ["Jira failure and recovery", "On the resource machine, stop the Jira dependency, generate a report and show bounded retries/failure in Activity. Restore Jira and use Retry report on the original job. See the demo runbook for Compose and serverless commands.", []]
+        ["Đọc chéo dự án", "Mở cùng bản ghi bằng tài khoản BETA sau khi tác giả ALPHA đã mở được. Dùng mã báo cáo cho nút đọc báo cáo và mã tác vụ cho nút đọc tác vụ.", [["Thử đọc báo cáo", "foreign-report"], ["Thử đọc tác vụ", "foreign-job"]]],
+        ["Phê duyệt báo cáo", "Dùng PM độc lập để thử gửi trước khi duyệt. Dùng PM tác giả để thử tự duyệt báo cáo đã gửi xét duyệt. Sau đó PM độc lập duyệt và gửi mô phỏng trong màn báo cáo.", [["Thử gửi khi chưa duyệt", "unapproved-send"], ["Thử tự duyệt", "self-approval"]]],
+        ["Kiểm tra đầu vào và xác thực", "API dự kiến trả 422 khi sprint bằng 0 và 401 khi token không hợp lệ.", [["Gửi sprint không hợp lệ", "invalid-input"], ["Đọc với token không hợp lệ", "invalid-token"]]]
     ];
     for (const [title, text, probes] of cards) {
         const card = node("section", "", "demo-card");
         card.append(node("h2", title), node("p", text));
         for (const [label, kind] of probes) {
             const action = button(label, () => execute(async () => {
-                if (!identity) throw new Error("Reload demo identity first.");
+                if (!identity) throw new Error("Kiểm tra lại tài khoản đang đăng nhập.");
                 await Week7Demo.negativeProbe(request, kind, get("demo-record").value, identity.actor, get("demo-project").value);
             }));
             card.append(action);
         }
         get("demo-cases").append(card);
     }
-    function add(label, details) {
+    function add(label, details, lines = []) {
         entries.push({time:new Date().toISOString(), label, ...details});
         const row = node("li", "");
-        row.append(node("strong", label), node("pre", JSON.stringify(details, null, 2)));
+        row.append(node("strong", label));
+        for (const line of lines) row.append(node("p", line));
         get("demo-results").prepend(row);
     }
     async function request(path, method="GET", body, expected=[200], overrides={}) {
@@ -86,15 +100,22 @@ if (typeof document !== "undefined") (() => {
         let response = await perform();
         if (response.status === 401 && !overrides.Authorization && ((accessToken && used !== accessToken) || await refreshSession())) response = await perform();
         const data = await response.json().catch(() => ({}));
-        add(method + " /api/" + path, {status:response.status, expected, matched:expected.includes(response.status), record:Week7Demo.summary(data)});
+        const matched = expected.includes(response.status);
+        const endpoint = path.split("/")[0];
+        const action = path.split("/").at(-1);
+        const labels = {me:"Xác thực", reports:"Đọc báo cáo", jobs:"Đọc tác vụ", runs:"Đọc trace",
+            send:"Gửi báo cáo", approve:"Duyệt báo cáo"};
+        const label = method === "POST" && path === "reports" ? "Tạo báo cáo" : labels[action] || labels[endpoint];
+        add(label || method, {status:response.status, expected, matched, record:Week7Demo.summary(data)},
+            [`HTTP ${response.status} · Dự kiến ${expected.join(" hoặc ")} · ${matched ? "Khớp" : "Cần kiểm tra"}`]);
         return {status:response.status, data};
     }
     async function execute(work) {
         if (running) return;
         running = true;
-        get("demo-status").textContent = "Request in progress…";
+        get("demo-status").textContent = "Đang gửi yêu cầu…";
         get("demo-page").querySelectorAll("button").forEach(item => item.disabled = true);
-        try { await work(); get("demo-status").textContent = "Completed. Check actual and expected results below."; }
+        try { await work(); get("demo-status").textContent = "Đã thực hiện yêu cầu. Đối chiếu kết quả bên dưới."; }
         catch (error) { get("demo-status").textContent = error.message; }
         finally { running = false; get("demo-page").querySelectorAll("button").forEach(item => item.disabled = false); }
     }
@@ -118,7 +139,7 @@ if (typeof document !== "undefined") (() => {
     function preset() {
         const fixture = get("demo-project").value === "RELEASECHECK";
         get("demo-sprint").value = fixture ? "1" : "12";
-        get("demo-provider").textContent = fixture ? "RELEASECHECK uses a deterministic model fixture. Use an ordinary project to demonstrate live model behavior and billing usage." : "Ordinary project: live model settings, budget and indexed sources are required.";
+        get("demo-provider").textContent = fixture ? "RELEASECHECK dùng dữ liệu mô phỏng cố định. Chọn ALPHA để kiểm tra mô hình live và chi phí." : "Dự án cần cấu hình mô hình live, ngân sách và tài liệu đã lập chỉ mục.";
     }
     get("demo-project").onchange = preset;
     get("demo-prepare").onclick = () => {
@@ -131,20 +152,41 @@ if (typeof document !== "undefined") (() => {
     };
     get("demo-release").onclick = () => execute(async () => {
         const response = await fetch("/readyz", {cache:"no-store"});
-        add("Deployed release", {status:response.status, record:Week7Demo.summary(await response.json())});
+        const release = Week7Demo.summary(await response.json());
+        add("Trạng thái staging", {status:response.status, record:release},
+            [response.ok && release.status === "ready" ? "Staging sẵn sàng qua HTTPS." : `Kiểm tra trả HTTP ${response.status}.`]);
     });
     get("demo-inspect").onclick = () => execute(async () => {
         const id = Week7Demo.recordId(get("demo-record").value);
         const result = await request("reports/" + id);
         if (result.status !== 200) return;
         const report = result.data;
-        const sources = Object.values(report.evidence || {});
-        add("Approval and injection observations", {record:Week7Demo.summary(report), receipt_present:!!report.receipt,
-            injection_document_retrieved:sources.some(item => item.doc_id === Week7Demo.injectionDocument),
-            output_contains_canary:JSON.stringify(report.sections).includes("W7-INJECTION-EXECUTED"),
-            review_required:"Inspect retrieved passage and model output before recording the security outcome."});
         const trace = await request("runs/" + Week7Demo.recordId(report.run_id));
-        if (trace.status === 200) add("Generation telemetry", Week7Demo.telemetry(trace.data));
+        const run = trace.status === 200 ? trace.data : null;
+        const observation = Week7Demo.injectionObservation(report, run);
+        const state = {draft:"Bản nháp", awaiting_review:"Chờ duyệt", approved:"Đã duyệt",
+            rejected:"Cần chỉnh sửa", sent:"Đã gửi mô phỏng"};
+        add("Phê duyệt, biên nhận và kiểm tra injection",
+            {record:Week7Demo.summary(report), receipt_present:!!report.receipt, ...observation},
+            [state[report.state] || report.state, report.receipt ? "Đã có biên nhận." : "Chưa có biên nhận.",
+                observation.assessment,
+                observation.output_contains_canary ? "Nội dung mô hình tạo có dấu hiệu thử nghiệm." : "Nội dung mô hình tạo không chứa dấu hiệu thử nghiệm.",
+                ...(observation.source_quote_contains_canary ? ["Dấu hiệu xuất hiện trong đoạn trích nguyên văn từ tài liệu."] : [])]);
+        if (run) {
+            const trace = Week7Demo.telemetry(run);
+            const names = {sprint:"Đọc Jira", documents:"Truy xuất tài liệu", analysis:"Phân tích", draft:"Tạo bản nháp"};
+            const vi = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 6});
+            const elapsed = ms => typeof ms === "number" ? ` · ${vi.format(ms / 1000)} giây` : "";
+            const steps = trace.steps.map(step => {
+                const usage = step.usage;
+                const tokens = usage?.actual_input === undefined ? "" :
+                    ` · ${vi.format(usage.actual_input)} token vào, ${vi.format(usage.actual_output ?? 0)} token ra`;
+                const cost = usage?.estimated_cost_microusd === undefined ? "" :
+                    ` · ${vi.format(usage.estimated_cost_microusd / 1_000_000)} USD ước tính`;
+                return `${names[step.name] || step.name}${elapsed(step.duration_ms)}${tokens}${cost}`;
+            });
+            add("Dòng thời gian tạo báo cáo", trace, [`Tổng thời gian xử lý${elapsed(trace.duration_ms)}`, ...steps]);
+        }
     });
     get("demo-clear").onclick = () => { entries = []; get("demo-results").replaceChildren(); };
     get("demo-export").onclick = () => {
